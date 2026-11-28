@@ -1,9 +1,25 @@
-# Nabu Engine Lab — static Pages review
+# Nabu Pages — reading workspace
 
-This repository hosts a standalone engineering preview, not the full Nabu app or a production release. It is intentionally separate from the product interface and exercise implementation.
+This public preview contains the standalone Nabu push/pull workspace: reading, contextual help, optional saving, optional practice, an evidence record and return to the exact passage. Browser data stays on the current device unless deliberately exported.
 
-The graph explorer uses the existing MIT-licensed typed incidence kernel with twelve small, newly authored and explicitly unreviewed illustrations. It performs real local association queries and exposes witnesses, not linguistic inference or learner mastery. The history-generation demonstration is a synthetic in-memory reducer, not an authenticated sync test. No credentials, private language packs, user records, backend source or dictionary shards are included. The static site has no network requests, persistent storage, analytics or external dependencies.
+## Current build
 
-Historical test totals and synthetic calibration results are taken from the previous local engineering candidate; they are not tests of this Pages deployment. Hosting requires GitHub Pages to be configured to deploy from main / (root). The original full browser distribution and private server are not included in this standalone lab.
+- Release: `nabu-pages-20261128-r1`
+- Source review commit: `31d6e531d1266626729ad2ed801189cac6b9800e` in `hasan1s7/nabu-december`
+- Build bytes and input hashes: [`release.json`](release.json)
+- Publishing branch: `release/pages-push-pull-2026-11-28`, repository root
+- Intended Pages URL: https://hasan1s7.github.io/nabu-december-pages/
 
-Graph kernel origin: the existing Nabu static-distribution kernel (Git blob 3d7c82bc94e4f4bb00b6ff8b4d086aa3b5677f48). The associated MIT license is included. Native acceptance, production security, qualified linguistic review, and human calibration remain open. Do not represent this preview as an accepted release.
+The former engineering preview is preserved byte-for-byte at [`engine-lab/`](engine-lab/). Its original license and documentation remain beside it. Original root asset URLs are retained.
+
+## Verification
+
+Round one passed 139 component/registry tests, including four controller recovery cases. Production-registry coverage includes 12 languages and 24 fixed reading cases, with missing fixtures for a new registry entry rejected. These are software tests, not counts of learners. Dated release records are under [`releases/`](releases/).
+
+The [`layout inspection page`](qa/viewport.html) displays the same app at fixed frame widths; it is not an installed-phone test.
+
+## Scope
+
+Twenty-three passages and all exercises/explanations are authored examples. One Russian passage is an attributed Poor Folk excerpt. Independent language review, real elapsed retention, native-client acceptance and production integration remain open. Journey levels describe activity; an encounter, save, assistance, skip or missing response does not establish mastery.
+
+The public files contain no backend, account credentials, private packs, analytics or learner data. This is a browser-local preview, not the full server-backed Nabu application.

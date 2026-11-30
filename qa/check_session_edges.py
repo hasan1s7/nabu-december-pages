@@ -296,6 +296,39 @@ class SessionEdges(unittest.TestCase):
                 self.assertEqual((restored["sessionId"],restored["events"]),(saved["sessionId"],saved["events"]))
             self.assertEqual(self.record(b)["events"],second["events"])
 
+    def test_source_selection_matches_only_the_authored_occurrence(self):
+        p = self.page("#read=picture-water")
+        p.locator(".passage-library summary").click()
+        look = p.locator("#look-up-selection")
+
+        def select(element):
+            element.evaluate("""el => { const r = document.createRange(); r.selectNodeContents(el);
+                const s = getSelection(); s.removeAllRanges(); s.addRange(r); }""")
+
+        count = 0
+        languages = p.locator("#language-select option").evaluate_all("rows => rows.map(o => o.value)")
+        for language in languages:
+            p.locator("#language-select").select_option(language)
+            ids = p.locator("#case-list [data-case-id]").evaluate_all("rows => rows.map(r => r.dataset.caseId)")
+            for case in ids:
+                with self.subTest(language=language, case=case):
+                    p.locator(f'#case-list [data-case-id="{case}"]').click()
+                    select(p.locator("#passage"))
+                    look.click()
+                    expect(p.locator("#selection-result")).to_contain_text("No authored clue")
+                    expect(p.locator("#help-content")).to_be_hidden()
+                    select(p.locator("#selected-word"))
+                    look.click()
+                    expect(p.locator("#help-content")).to_be_visible()
+                    expect(p.locator("#selection-result")).to_be_hidden()
+                    p.locator("#close-help").click()
+                    expect(p.locator("#selected-word")).to_be_focused()
+                    count += 1
+        self.assertEqual(count, 31)
+        self.assertEqual(len(languages), 14)
+        self.assertEqual(len([e for e in self.record(p)["events"] if e["event"]["type"] == "help_opened"]), count)
+        self.assertEqual(p.evaluate("NabuLocal.getState().evidence.length"), 0)
+
     def test_all_catalog_occurrences_and_fresh_results(self):
         p = self.page("#read=picture-water")
         p.locator(".passage-library summary").click()

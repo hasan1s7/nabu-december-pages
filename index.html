@@ -19,13 +19,14 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 <link rel="stylesheet" href="./reader.css">
+<link rel="stylesheet" href="./welcome/deck.css">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-symbol" aria-hidden="true">n</span><span class="wordmark">nabu</span></div><div class="header-tools"><button id="import-session" class="quiet small">Import<span class="text-label"> session</span></button><button id="export-session" class="quiet small">Export<span class="text-label"> session</span></button><button id="reset" class="quiet small">Reset</button></div></div></header>
 <main>
 <section class="hero reader-hero" aria-labelledby="reader-heading">
-<div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Open a picture to read its word in a sentence. Tap the word for a clue, then try it in a new passage.</p><a class="bridge-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./water/">Water word profile</a></div>
+<div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Open a picture to read its word in a sentence. Tap the word for a clue, then try it in a new passage.</p><a class="bridge-link" id="intro-entry" href="#start">Find my first step</a> <a class="profile-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./water/">Water word profile</a></div>
 <div class="picture-collection" role="group" aria-label="Illustrated Mandarin passages"><button type="button" class="picture picture-water" data-picture="water" aria-label="Open the water passage"><img src="./art/water.svg" alt="" width="72" height="72"><span>Water</span></button><button type="button" class="picture picture-book" data-picture="book" aria-label="Open the book passage"><img src="./art/book.svg" alt="" width="72" height="72"><span>Book</span></button><button type="button" class="picture picture-house" data-picture="house" aria-label="Open the house passage"><img src="./art/house.svg" alt="" width="72" height="72"><span>House</span></button><button type="button" class="picture picture-sun" data-picture="sun" aria-label="Open the sun passage"><img src="./art/sun.svg" alt="" width="72" height="72"><span>Sun</span></button><button type="button" class="picture picture-bank" data-picture="bank" aria-label="Open the bank passage"><img src="./art/bank.svg" alt="" width="72" height="72"><span>Bank</span></button></div>
 </section>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -36,7 +37,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <section id="view-read" data-panel="read" aria-label="Reading workspace">
 <div class="workspace"><div class="reading-stack">
 <details class="panel passage-library"><summary>Browse passages <span class="catalog-size"><span id="catalog-total"></span> · <span id="language-total"></span></span></summary><div class="library-controls"><label class="control language-control">Language<select id="language-select" aria-label="Reading language"></select></label><label class="control search-wrap">Find a case<input id="case-search" type="search" placeholder="Search passages or clues" autocomplete="off"></label></div><div id="case-list" class="case-list"></div><p id="case-count" class="case-count"></p></details>
-<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><div id="reading-source" class="reading-source"></div></article>
+<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><div id="reading-source" class="reading-source"></div></article>
 <div class="panel queue-preview"><div class="callout"><div><h3 id="queue-preview-title">Practice stays optional.</h3><p id="queue-preview-description">Add a check when you want to come back to it.</p></div><button id="start-next" class="small" disabled>Try next due</button></div></div>
 </div><aside class="stack side-stack">
 <section class="panel context-panel" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title">The useful clue</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p>The passage comes first.</p><p class="small-copy">Tap the highlighted word when you want a hand.</p></div><div id="help-content" hidden><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section>
@@ -52,14 +53,22 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <details class="feed-help"><summary>Use the feed URL</summary><p>On a computer, open Google Calendar, choose <strong>Other calendars → From URL</strong>, and paste this address.</p><input id="feed-url" type="url" aria-label="Public team calendar feed" readonly><a href="./schedule/team.ics">Open calendar file</a></details>
 <div id="team-weeks" class="team-weeks"></div></section></div></section>
 <dialog id="review-time-dialog" aria-labelledby="review-time-title"><form id="review-time-form"><h2 id="review-time-title">Change review time</h2><p id="review-time-case"></p><label class="control">Local date and time<input id="review-time" type="datetime-local" required></label><p id="review-time-status" role="status"></p><div class="actions"><button class="primary">Save time</button><button type="button" id="cancel-review-time">Cancel</button></div></form></dialog>
-<footer class="footer"><div><p id="persistence">Session stored only in this browser.</p><p style="margin-top:.4rem"><span id="build-id" data-build-id="nabu-pages-water-schedule-v1">Water profile and schedule · 30 November 2026</span>. Authored reading fixtures plus one attributed Russian excerpt. Language review and installed-client integration remain open.</p></div><div class="footer-links"><a href="./art/">Illustration credits</a><a href="./engine-lab/">Engine Lab</a><button id="about" class="quiet small">About this build</button></div></footer>
+<footer class="footer"><div><p id="persistence">Session stored only in this browser.</p><p style="margin-top:.4rem"><span id="build-id" data-build-id="nabu-pages-first-step-v1">Illustrated first steps · 30 November 2026</span>. Authored reading fixtures plus one attributed Russian excerpt. Language review and installed-client integration remain open.</p></div><div class="footer-links"><a href="./art/">Illustration credits</a><a href="./engine-lab/">Engine Lab</a><button id="about" class="quiet small">About this build</button></div></footer>
 </main>
 <input id="session-file" class="visually-hidden" type="file" accept="application/json,.json" aria-label="Select a session JSON file">
 <dialog id="exercise-dialog" aria-labelledby="exercise-title"><div class="dialog-top"><div><div id="exercise-language" class="eyebrow"></div><h2 id="exercise-title">Try it in another sentence.</h2></div><button id="close-exercise" class="quiet small" aria-label="Close unfinished check">Close</button></div><p id="exercise-source" class="small-copy"></p><p id="question-sentence" class="question-sentence"></p><p id="question-text" class="question-text"></p><form id="answer-form"><fieldset aria-describedby="question-text attempt-condition" style="border:0;padding:0;margin:0"><legend class="visually-hidden">Choose an interpretation</legend><div id="choices" class="choice-list"></div></fieldset><div id="exercise-hint" class="hint" aria-live="polite" hidden></div><div id="answer-result" class="answer-result" aria-live="polite" hidden><h3 id="answer-heading"></h3><p id="answer-detail"></p></div><div id="before-answer" class="dialog-actions"><button id="submit-answer" type="submit" class="primary">Check answer</button><button id="need-hint" type="button" aria-expanded="false" aria-controls="exercise-hint">Show a clue</button><button id="uncertain-answer" type="button">Not sure</button><button id="skip-check" type="button" class="quiet">Skip</button></div><div id="after-answer" class="dialog-actions" hidden><button id="back-source" type="button" class="primary">Back to the passage</button><button id="finish-next" type="button">Next queued check</button></div></form><p id="attempt-condition" class="attempt-condition" role="status" aria-live="polite" aria-atomic="true"></p></dialog>
 <dialog id="import-dialog" aria-labelledby="import-title"><div class="dialog-top"><h2 id="import-title">Restore this session?</h2><button id="cancel-import" class="quiet small">Cancel</button></div><p class="small-copy">The record was replayed against this build’s exact reading items. The current session stays intact until you restore.</p><div id="import-summary" class="import-summary"></div><p id="import-recovery" class="small-copy"></p><div class="dialog-actions"><button id="confirm-import" class="primary">Restore session</button><button id="export-before-import">Export current session</button></div></dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Start a fresh local session?</h2><p class="reset-note">This clears the current page’s activity, saves and queue. Export first if you want to keep them.</p><div class="dialog-actions"><button id="confirm-reset" class="danger">Reset session</button><button id="cancel-reset" class="primary" autofocus>Keep this session</button><button id="export-before-reset">Export first</button></div></dialog>
+<dialog id="intro-deck" aria-labelledby="intro-title" aria-describedby="intro-description">
+<div class="intro-plate" aria-hidden="true"><div class="intro-still"><div class="intro-card back"><img id="intro-back" alt=""></div><div class="intro-card front"><img id="intro-front" alt=""></div></div></div>
+<div class="intro-body"><div class="intro-top"><span class="wordmark">nabu</span><button id="intro-skip" type="button" class="quiet small">Skip to reader</button></div>
+<div id="intro-progress" class="intro-progress" aria-hidden="true"></div><p id="intro-kicker" class="intro-kicker"></p>
+<h2 id="intro-title" tabindex="-1"></h2><p id="intro-description"></p>
+<form id="intro-form"><div id="intro-fields"></div><div class="intro-actions"><button type="button" id="intro-back-button">Back</button><button type="submit" class="primary" id="intro-next">Continue</button></div></form></div></dialog>
 <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-top"><h2 id="about-title">What runs here</h2><button id="close-about" class="quiet small">Close</button></div><div class="stack"><p>Contextual reading, separate saving and practice, a multi-item queue, in-tab invitations and exact passage return share one event record.</p><p>Export and restore replay that record. Imported counts and knowledge claims are never trusted. Closing an unfinished check preserves it as missing.</p><p>Browse passages by language or open one of the five illustrated Mandarin passages. The sentence bridge replays fictional evidence in a separate tab-scoped session. The Russian <em>Poor Folk</em> excerpt retains its source attribution.</p><p class="small-copy">No background notifications, social messages, other-app blocking or production Nabu connection. Reading data is kept in this browser unless you export it. Source links open their external website when clicked.</p></div></dialog>
 <script type="module">
+import {createDeck} from './welcome/deck.mjs';
+import {validPreferences, recommend} from './welcome/recommend.mjs';
 import {reviewDraft, localInput, showTeamPlan} from './schedule/calendar.mjs';
 const Engine=(()=>{
 
@@ -1351,7 +1360,7 @@ function validateEventRecord(entry,index,catalog,now,exportedAt){
 }
 
 /** Use state.eventLog. The exporter includes event outcomes, never derived state. */
-function createSessionEnvelope({events,catalogVersion,config={},sessionId='local-session',exportedAt=Date.now()}={}){
+function createSessionEnvelope({events,catalogVersion,config={},preferences=null,sessionId='local-session',exportedAt=Date.now()}={}){
   if(!Array.isArray(events)||events.length>MAX_EVENTS+1)fail('event_count_limit','At most 1,000 events plus one recorded recovery may be exported.');
   if(!nonempty(catalogVersion,128)||!nonempty(sessionId,256)||!integer(exportedAt))fail('invalid_export_metadata','Export metadata is invalid.');
   safeTree(events);safeTree(config);
@@ -1362,6 +1371,11 @@ function createSessionEnvelope({events,catalogVersion,config={},sessionId='local
     return {event:clone(entry.event),status:entry.status,reason:entry.reason};
   });
   const envelope={format:FORMAT,version:VERSION,catalogVersion,sessionId,exportedAt,config:clone(config),events:records};
+  if (preferences !== null) {
+    safeTree(preferences);
+    if (!validPreferences(preferences, Catalog.LANGUAGE_REGISTRY)) fail('invalid_preferences','Starting preferences are invalid.');
+    envelope.preferences=clone(preferences);
+  }
   // A current export must remain exportable after recording interruption recovery.
   return parseBounded(envelope,hasInterruptedAttempt(records)?DEFAULT_MAX_BYTES-RECOVERY_BYTE_RESERVE:DEFAULT_MAX_BYTES);
 }
@@ -1373,7 +1387,8 @@ function restoreSessionEnvelope(input,{catalog,now,maxBytes}={}){
   try{
     if(!integer(now))fail('restore_time_required','Supply the actual restore time as integer milliseconds.');
     const envelope=parseBounded(input,maxBytes);
-    exactKeys(envelope,['format','version','catalogVersion','sessionId','exportedAt','config','events'],['format','version','catalogVersion','sessionId','exportedAt','config','events'],'invalid_envelope');
+    exactKeys(envelope,['format','version','catalogVersion','sessionId','exportedAt','config','events','preferences'],['format','version','catalogVersion','sessionId','exportedAt','config','events'],'invalid_envelope');
+    if (own(envelope,'preferences') && !validPreferences(envelope.preferences, Catalog.LANGUAGE_REGISTRY)) fail('invalid_preferences','Starting preferences are invalid.');
     if(envelope.format!==FORMAT)fail('unsupported_format','This is not a Nabu session envelope.');
     if(envelope.version!==VERSION)fail('unsupported_version','This session version is not supported.');
     if(!nonempty(envelope.catalogVersion,128)||!nonempty(envelope.sessionId,256))fail('invalid_envelope','Session metadata is invalid.');
@@ -1412,7 +1427,7 @@ function restoreSessionEnvelope(input,{catalog,now,maxBytes}={}){
     report.catalogVersion=bound.version;report.sessionId=envelope.sessionId;report.exportedAt=envelope.exportedAt;
     report.originalConfig=clone(envelope.config);
     const exportCheck=createSessionEnvelope({events:state.eventLog,catalogVersion:bound.version,sessionId:envelope.sessionId,
-      config:envelope.config,exportedAt:report.recoveryEvents.length?now:envelope.exportedAt});
+      config:envelope.config,preferences:envelope.preferences,exportedAt:report.recoveryEvents.length?now:envelope.exportedAt});
     report.exportableBytes=new TextEncoder().encode(JSON.stringify(exportCheck)).length;
     return {ok:true,state,events:clone(state.eventLog),report};
   }catch(error){
@@ -1441,6 +1456,7 @@ const languageFor = id => LANGUAGE_REGISTRY.find(l => l.id === id);
 const uniqueId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
 const tabId = uniqueId();
 const firstCase = CASES.find(c => c.item.id === 'ru-knigi-context-1') || CASES[0];
+let preferences = null;
 let sessionId = uniqueId(), sessionStart = Date.now(), sequence = 0;
 let state = createState({ now: sessionStart, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York' });
 let selectedCase = firstCase, selectedView = 'read', selectedLanguage = firstCase.language;
@@ -1486,7 +1502,7 @@ function checkOwnership() {
 }
 function envelope() {
   return createSessionEnvelope({ events: state.eventLog, catalogVersion: CATALOG_VERSION,
-    config: { ...state.config, now: sessionStart }, sessionId, exportedAt: Date.now() });
+    config: { ...state.config, now: sessionStart }, preferences, sessionId, exportedAt: Date.now() });
 }
 function persist() {
   if (writing || storageConflict) return false;
@@ -1519,7 +1535,7 @@ function emit(type, payload = {}) {
     const next = applyEvent(state, event);
     // Do not let the live session grow beyond what can be exported and replayed.
     createSessionEnvelope({events:next.eventLog,catalogVersion:CATALOG_VERSION,
-      config:{...next.config,now:sessionStart},sessionId,exportedAt:Date.now()});
+      config:{...next.config,now:sessionStart},preferences,sessionId,exportedAt:Date.now()});
     state = next;
     const persisted = persist();
     render();
@@ -1548,6 +1564,7 @@ function adoptRestored(result, { preserveSelection = false } = {}) {
   generation++;
   if ($('exercise-dialog').open) $('exercise-dialog').close();
   state = result.state;
+  preferences = (result.record?.envelope || result.envelope)?.preferences ?? null;
   sessionStart = result.record?.envelope?.config?.now ?? result.envelope?.config?.now ?? 0;
   sessionId = result.record?.envelope?.sessionId || result.envelope?.sessionId || uniqueId();
   sequence = state.eventLog.length;
@@ -1632,6 +1649,10 @@ function setView(view, save = true) {
 }
 function refreshPassage() {
   const c = selectedCase, language = languageFor(c.language);
+  $('intro-entry').textContent = preferences ? 'Change my first step' : 'Find my first step';
+  const appliedGoal = preferences?.target === c.language && ['speak','write'].includes(preferences.goal);
+  $('intro-tip').hidden = !appliedGoal;
+  $('intro-tip').textContent = appliedGoal ? recommend(preferences, [c]).instruction : '';
   $('reading-language').textContent = language.name + ' · ' + language.nativeName;
   $('context-language').textContent = language.nativeName;
   $('water-profile-link').hidden = c.id !== 'picture-water';
@@ -1991,6 +2012,10 @@ function confirmImport() {
   const result = pendingImport;
   adoptRestored(result);
   pendingImport = null; $('import-dialog').close();
+  if (new URLSearchParams(location.hash.slice(1)).has('read')) {
+    const target = new URLSearchParams({read:selectedCase.id, rev:selectedCase.source.revision, anchor:selectedCase.source.anchor});
+    history.replaceState(null, '', '#' + target);
+  }
   if (!state.currentSource) emit('source_opened',{source:selectedCase.source});
   persist(); render();
   showRecovery('Session restored.', 'Saved passages, the queue and exact response conditions were reconstructed. This is a local record, not independent proof of learner outcomes.');
@@ -2001,6 +2026,8 @@ function resetSession() {
   generation++; if ($('exercise-dialog').open) $('exercise-dialog').close();
   $('reset-dialog').close(); if ($('import-dialog').open) $('import-dialog').close();
   state = createState({now:Date.now(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone || 'America/New_York'});
+  preferences = null;
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   sessionStart = state.clock; sessionId = uniqueId(); sequence = 0; attemptId = null; attemptCase = null; pendingImport = null;
   submitted = false; invitationVisible = false; helpVisible = false; storageConflict = false;
   lastSerialized = readStored(); $('recovery-banner').hidden = true;
@@ -2066,7 +2093,27 @@ $('review-time-form').addEventListener('submit',e=>{
     $('review-time-dialog').close(); announceAction('Review time saved in Nabu.');
   }
 });
+const intro = createDeck({
+  languages: LANGUAGE_REGISTRY.filter(l => CASES.some(c => c.language === l.id)), cases: CASES,
+  getPreferences: () => preferences, getAttempts: () => Object.values(state.attempts),
+  onSkip() {
+    if (location.hash === '#start') history.replaceState(null, '', location.pathname + location.search);
+    setView('read'); $('intro-entry').focus();
+  },
+  onLaunch(draft, pick) {
+    if (!checkOwnership()) return;
+    const prior = preferences;
+    preferences = structuredClone(draft);
+    if (!chooseCase(pick.c, {focus:pick.mode !== 'check'})) { preferences = prior; return; }
+    const route = new URLSearchParams({read:pick.c.id, rev:pick.c.source.revision, anchor:pick.c.source.anchor});
+    history.replaceState(null, '', '#' + route);
+    if (['guided','picture'].includes(pick.mode)) showHelp();
+    if (pick.mode === 'check') beginCheck(pick.c);
+  }
+});
 function followLink(){
+  if (location.hash === '#start' && !storageConflict && !attemptId) { intro.open(); return true; }
+  if ($('intro-deck').open) $('intro-deck').close();
   if(location.hash==='#schedule'){setView('schedule',false);return true;}
   const route=new URLSearchParams(location.hash.slice(1));
   if(!route.has('read'))return false;
@@ -2078,7 +2125,10 @@ function followLink(){
 }
 const restored = restoreOnLoad();
 refreshPassage(); renderCaseList(); setView(selectedView,false);
-if (!followLink() && !restored && !storageConflict) emit('source_opened',{source:selectedCase.source});
+if (!followLink() && !restored && !storageConflict) {
+  if (!location.hash) intro.open();
+  else emit('source_opened',{source:selectedCase.source});
+}
 window.addEventListener('hashchange',followLink);
 if (restoredMessage) showRecovery('Welcome back.',restoredMessage);
 render();

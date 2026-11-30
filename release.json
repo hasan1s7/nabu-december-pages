@@ -1,9 +1,9 @@
 {
-  "id": "nabu-pages-water-schedule-v1",
+  "id": "nabu-pages-first-step-v1",
   "date": "2026-11-30",
-  "label": "Water word profile and schedule",
-  "htmlSha256": "9b803b43e7b8c474a07881bac3aded3e1c9c334edab98cc7df5eb62e1b9a9240",
-  "previousRelease": "nabu-pages-picture-bridge-v1",
+  "label": "Illustrated learner introduction and personal first steps",
+  "htmlSha256": "130e808b8357ffd41aa220acbc0256fd6dc394045599d74f5c4eb3c3adf26ab9",
+  "previousRelease": "nabu-pages-water-schedule-v1",
   "bridgeCommit": "842b2be50854bd3777b07bf7fd55c945f1b74fd2",
   "passages": 31,
   "readerLanguages": 14,
@@ -16,8 +16,8 @@
     "art/index.html": "87e3462d5377c7e14ea548f2705f6752f52ac6b8513fa753cd81a5a55cd7a985",
     "art/sun.svg": "cf039475b1c737bd355572478013138e602814dae141928f7d50d819080ac4ab",
     "art/water.svg": "ec3895fbd78797679bad1be852d05e659977a010764a7b049822ef7c687ae18c",
-    "index.html": "9b803b43e7b8c474a07881bac3aded3e1c9c334edab98cc7df5eb62e1b9a9240",
-    "qa/viewport.html": "f3c8852e3f453e9077080e27d7718dc873f2495e4a3736ac3574c91723a5a906",
+    "index.html": "130e808b8357ffd41aa220acbc0256fd6dc394045599d74f5c4eb3c3adf26ab9",
+    "qa/viewport.html": "55607f66509ed8816839511c3d56083fbbad3ad5f2e564c7595666f572e3c543",
     "reader.css": "6f3f93059a41f5a3313044a7e2a2dcd6c505938bb811a031c6f98aef65e9c24a",
     "schedule/calendar.mjs": "a6e8d78216d422b6c6f68e303ddcdd3c31dfd30cb44a953e6b04170e41321799",
     "schedule/project.json": "7ac2cf3ce0acb5550c7e6c1d72e62a9a70c0e9aabdce5e9e92b9b836db2bb2e9",
@@ -29,6 +29,9 @@
     "water/index.html": "843509c3dd193e78faff893eb50b452c9b806a669476cb4b298fa73213d2658a",
     "water/profile.css": "02e811d84290bdf43567b9bcc81645d71f59e2812ff857df95ccbb0adb1c1db2",
     "water/profile.js": "40be7f4ca3d6f913b30e4f6c4540ac4352dab30a1bfc7bd796dac62a5dda401a",
-    "water/water-profile.jpg": "868b04b0b1a039a096e7c5a4313db8260594d574bfad0f03dc49eadbcb02f114"
+    "water/water-profile.jpg": "868b04b0b1a039a096e7c5a4313db8260594d574bfad0f03dc49eadbcb02f114",
+    "welcome/deck.css": "f3d916de12f964e00515ec14f0d147e06c8c96f7387a4eb7bf58278ad1c7bd7c",
+    "welcome/deck.mjs": "83ed26e39bf77b3ef2669e897bf62a67fc2c24c3e97c215e74a0589bbe6af2df",
+    "welcome/recommend.mjs": "4c1881cc6ffd3ac740c1d2de67e6b373b5354e3852f65bebe6b104f7ae8d3f8a"
   }
 }

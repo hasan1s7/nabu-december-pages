@@ -73,6 +73,97 @@ def check_water_and_schedule(page, base, temp):
     print("PASS exported schedule restored, calendar return resolved and narrow layout fits")
 
 
+def check_intro(page, base, temp):
+    def fill(motive, target, known, level, goal):
+        page.goto(base + "#start")
+        expect(page.locator("#intro-deck")).to_be_visible()
+        page.locator(f'[name=motive][value={motive}]').check()
+        page.locator("#intro-next").click()
+        page.locator("#intro-target").select_option(target)
+        page.locator("#intro-known").fill(known)
+        page.locator("#intro-next").click()
+        page.locator(f'[name=level][value={level}]').check()
+        page.locator("#intro-next").click()
+        page.locator(f'[name=goal][value={goal}]').check()
+        page.locator("#intro-next").click()
+
+    page.goto(base + "#schedule")
+    page.locator("#reset").click()
+    page.locator("#confirm-reset").click()
+    initial = page.evaluate("NabuLocal.getEvents()")
+    fill("travel", "zh", "Arabic، English", "new", "read")
+    expect(page.locator("#intro-next")).to_have_text("Open with a clue")
+    assert page.evaluate("NabuLocal.getEvents()") == initial
+    for width in [320, 390, 1100]:
+        page.set_viewport_size({"width": width, "height": 740})
+        assert page.locator("#intro-deck").evaluate("e=>e.scrollWidth<=e.clientWidth")
+    page.locator("#intro-next").click()
+    expect(page.locator("#help-content")).to_be_visible()
+    expect(page.locator("#selected-word")).to_have_text("水")
+    assert page.evaluate("NabuLocal.getState().evidence.length") == 0
+    assert page.evaluate("NabuLocal.getEvents().at(-1).event.type") == "help_opened"
+    prefs = page.evaluate("NabuLocal.exportRecord().preferences")
+    assert prefs["known"] == ["Arabic","English"]
+    page.reload()
+    expect(page.locator("#intro-deck")).to_be_hidden()
+    assert page.evaluate("NabuLocal.exportRecord().preferences") == prefs
+    with page.expect_download() as dl:
+        page.locator("#export-session").click()
+    path = Path(temp) / "learner-start.json"
+    dl.value.save_as(path)
+    print("PASS beginner gets an exact illustrated passage, recorded help and zero assessment")
+    fill("stories","ru","English","reader","read")
+    expect(page.locator("#intro-title")).to_contain_text("Poor Folk")
+    page.locator("#intro-back-button").click()
+    expect(page.locator("input[name=goal]:checked")).to_have_value("read")
+    page.locator("#intro-next").click()
+    page.locator("#intro-next").click()
+    expect(page.locator("#help-content")).to_be_hidden()
+    assert page.evaluate("NabuLocal.getSelection().caseId") == "ru-poor-folk-books"
+    print("PASS reader with a literature goal reaches Dostoevsky without opening a clue")
+    for goal in ["speak","write"]:
+        fill("people","he","العربية","new",goal)
+        page.locator("#intro-next").click()
+        expect(page.locator("#intro-tip")).to_contain_text("unscored")
+        expect(page.locator("#passage")).to_have_attribute("dir","rtl")
+        assert page.evaluate("NabuLocal.getState().evidence.length") == 0
+    print("PASS spoken and written goals reach an unscored source activity in the selected language")
+    fill("people","he","العربية","words","check")
+    page.get_by_role("button",name="Read the original passage first").click()
+    expect(page.locator("#selected-word")).to_be_focused()
+    expect(page.locator("#exercise-dialog")).to_be_hidden()
+    assert page.evaluate("NabuLocal.getState().evidence.length") == 0
+    print("PASS learner can bypass an English-language check and open the original source")
+    fill("people","he","English","words","check")
+    expect(page.locator("#intro-next")).to_have_text("Start the reading check")
+    page.locator("#intro-next").click()
+    expect(page.locator("#exercise-dialog")).to_be_visible()
+    assert page.evaluate("NabuLocal.getState().evidence.length") == 0
+    page.locator("#answer-form input[type=radio]").first.check()
+    page.locator("#submit-answer").click()
+    page.locator("#back-source").click()
+    expect(page.locator("#selected-word")).to_be_focused()
+    assert page.evaluate("NabuLocal.getState().evidence.length") == 1
+    fill("people","he","English","words","check")
+    expect(page.locator("#intro-description")).to_contain_text("every available check")
+    expect(page.locator("#intro-next")).to_have_text("Open the passage")
+    page.keyboard.press("Escape")
+    print("PASS only a submitted fresh response adds evidence and an exhausted check falls back to reading")
+    page.locator("#session-file").set_input_files(path)
+    page.locator("#confirm-import").click()
+    page.reload()
+    page.wait_for_function("Boolean(window.NabuLocal)")
+    assert page.evaluate("NabuLocal.exportRecord().preferences") == prefs
+    assert page.evaluate("NabuLocal.getSelection().caseId") == "picture-water"
+    assert page.evaluate("NabuLocal.getState().evidence.length") == 0
+    page.goto(base + "#start")
+    expect(page.locator("input[name=motive]:checked")).to_have_value("travel")
+    page.locator("#intro-next").click()
+    expect(page.locator("#intro-known")).to_have_value("Arabic, English")
+    page.keyboard.press("Escape")
+    print("PASS preferences reopen, survive export/import and remain isolated to the restored learner session")
+
+
 def check(chromium=None, url=None, previous=None):
     base = url.rstrip("/") + "/" if url else "https://nabu.test/"
     packs = json.loads((ROOT / "sentences/replay.json").read_text())
@@ -87,7 +178,7 @@ def check(chromium=None, url=None, previous=None):
                     ROOT,
                     ROOT / "art",
                     ROOT / "sentences",
-                    ROOT / "engine-lab", ROOT / "schedule", ROOT / "water",
+                    ROOT / "engine-lab", ROOT / "schedule", ROOT / "water", ROOT / "welcome",
                 ]
                 for path in root.iterdir()
                 if path.is_file()
@@ -127,6 +218,9 @@ def check(chromium=None, url=None, previous=None):
             print("PASS prior-release saved passage and event history restored")
         else:
             page.goto(base)
+            expect(page.locator("#intro-deck")).to_be_visible()
+            assert page.evaluate("NabuLocal.getEvents()") == []
+            page.locator("#intro-skip").click()
         expect(
             page.get_by_role("button", name="Open the water passage")
         ).to_be_visible()
@@ -220,7 +314,8 @@ def check(chromium=None, url=None, previous=None):
         assert not errors, errors
         print("PASS sentence replay isolated from reader history; no JavaScript errors")
         check_water_and_schedule(page,base,temp)
-        assert not errors,errors
+        check_intro(page, base, temp)
+        assert not errors, errors
         browser.close()
 
 

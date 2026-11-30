@@ -6,6 +6,14 @@ The reader includes 31 passages in 14 languages. Select Water, Book, House, Sun 
 
 The sentence bridge replays the verified sentence-level decisions from backend revision `842b2be50854bd3777b07bf7fd55c945f1b74fd2`. Change Susan’s starting evidence or language direction. Help and return precede the fresh recognition check. Each answer leads to its recorded outcome and the original span. The fictional replay resumes within its tab. The public release contains synthetic fixture outputs only. The reader keeps its own browser-local evidence, saves and portable session exports.
 
+## First steps
+
+[Open the four-slide introduction](https://hasan1s7.github.io/nabu-december-pages/#start). New sessions see it on the home page. Returning learners can reopen it with **Find my first step** or **Change my first step**. Direct links to a passage or schedule still work on a first visit.
+
+The reader uses self-reported motivation, target language, known languages, reading comfort and immediate goal to choose a source and action from the current catalog. Try travel, Mandarin, English, just starting, and understand a passage to open 水 with a clue. Try stories, Russian, comfortable reading, and understand a passage to open *Poor Folk*. Reading checks use the existing item and exact return. Speaking and writing are self-guided. Preferences travel with the local session export. Only the reader’s response pipeline can create assessment evidence.
+
+Run `node qa/check_start.mjs` for the recommendation matrix and `python qa/check_reader.py --chromium /path/to/chromium` for the browser walkthrough.
+
 ## Water word profile and calendars
 
 [Open the water profile](https://hasan1s7.github.io/nabu-december-pages/water/) to inspect recognition, recall and production. The pictured English word has fictional evidence. A separate link opens the Mandarin passage in the reader. The supplied original image is available at full size.

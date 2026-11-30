@@ -12,13 +12,74 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_water_and_schedule(page, base, temp):
+    from datetime import datetime, timedelta, timezone
+    from urllib.parse import parse_qs
+
+    page.get_by_role("link", name="Water word profile").click()
+    expect(page.get_by_role("heading", name="Water", exact=True)).to_be_visible()
+    for skill, result in [("Recognize", "8 of 10"), ("Recall", "1 of 4"), ("Produce", "With help")]:
+        page.get_by_role("button", name=skill, exact=True).click()
+        expect(page.locator("#detail .stat")).to_have_text(result)
+    expect(page.locator("#detail")).to_contain_text("Unaided production is not assessed")
+    expect(page.get_by_role("link", name="View the original illustration")).to_have_attribute("href", "water-profile.jpg")
+    print("PASS original Water diagram and three separate skill conditions")
+    page.get_by_role("link", name="Schedule", exact=True).click()
+    expect(page.locator("#view-schedule")).to_be_visible()
+    expect(page.locator("#review-agenda")).to_contain_text("No reviews scheduled")
+    expect(page.locator("#team-weeks li")).to_have_count(21)
+    assert parse_qs(urlsplit(page.locator("#team-google").get_attribute("href")).query)["cid"][0].endswith("/schedule/team.ics")
+    print("PASS distinct empty personal agenda and proposed 21-day team plan")
+    page.goto(base+"#read=picture-water")
+    expect(page.locator("#selected-word")).to_have_text("水")
+    page.locator("#add-practice").click()
+    page.get_by_role("button",name="Schedule",exact=True).click()
+    expect(page.locator("#review-agenda")).to_contain_text("A glass of water")
+    page.get_by_role("button",name="Change time").click()
+    day=page.evaluate("new Date(Date.now()+3*86400000).toISOString().slice(0,10)")
+    local=day+"T15:30"
+    page.locator("#review-time").fill(local)
+    page.get_by_role("button",name="Save time").click()
+    expect(page.locator("#review-time-dialog")).not_to_be_visible()
+    page.reload()
+    expect(page.locator("#view-schedule")).to_be_visible()
+    row=page.locator("#review-agenda [data-case-id='picture-water']")
+    href=row.get_by_role("link",name="Add to Google Calendar").get_attribute("href")
+    params=parse_qs(urlsplit(href).query)
+    assert (urlsplit(href).netloc, params["action"])==("calendar.google.com",["TEMPLATE"])
+    start=datetime.fromtimestamp(page.evaluate("value=>new Date(value).getTime()",local)/1000,timezone.utc)
+    assert params["dates"]==[start.strftime("%Y%m%dT%H%M%SZ")+"/"+(start+timedelta(minutes=10)).strftime("%Y%m%dT%H%M%SZ")]
+    event=page.evaluate("NabuLocal.getEvents().filter(x=>x.event.type==='practice_rescheduled').at(-1)")
+    assert event["status"]=="applied" and event["event"]["dueAt"]==int(start.timestamp()*1000)
+    assert set(params)=={"action","text","details","dates"}
+    link=params["details"][0].removeprefix("Open the passage: ")
+    assert parse_qs(urlsplit(link).fragment)["read"]==["picture-water"]
+    print("PASS saved local review time, UTC Google Calendar draft and exact source link")
+    with page.expect_download() as download:
+        page.locator("#export-session").click()
+    archive=Path(temp)/"rescheduled.json"
+    download.value.save_as(archive)
+    page.locator("#session-file").set_input_files(archive)
+    page.locator("#confirm-import").click()
+    assert page.evaluate("NabuLocal.getEvents().find(e=>e.event.type==='practice_rescheduled').event.dueAt")==int(start.timestamp()*1000)
+    assert page.evaluate("NabuLocal.getState().evidence.length")==0
+    page.goto(link)
+    expect(page.locator("#selected-word")).to_be_focused()
+    expect(page.locator("#selected-word")).to_have_text("水")
+    page.goto(base+"#schedule")
+    for width in [320,390,1280]:
+        page.set_viewport_size({"width":width,"height":820})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    print("PASS exported schedule restored, calendar return resolved and narrow layout fits")
+
+
 def check(chromium=None, url=None, previous=None):
     base = url.rstrip("/") + "/" if url else "https://nabu.test/"
     packs = json.loads((ROOT / "sentences/replay.json").read_text())
     errors = []
     with sync_playwright() as pw, TemporaryDirectory() as temp:
         browser = pw.chromium.launch(executable_path=chromium)
-        ctx = browser.new_context(accept_downloads=True)
+        ctx = browser.new_context(accept_downloads=True, timezone_id="America/Detroit")
         if not url:
             allowed = {
                 str(path.relative_to(ROOT)): path
@@ -26,11 +87,11 @@ def check(chromium=None, url=None, previous=None):
                     ROOT,
                     ROOT / "art",
                     ROOT / "sentences",
-                    ROOT / "engine-lab",
+                    ROOT / "engine-lab", ROOT / "schedule", ROOT / "water",
                 ]
                 for path in root.iterdir()
                 if path.is_file()
-                and path.suffix in {".html", ".svg", ".css", ".json", ".js"}
+                and path.suffix in {".html", ".svg", ".css", ".json", ".js", ".mjs", ".jpg", ".ics"}
             }
 
             def asset(route):
@@ -154,9 +215,12 @@ def check(chromium=None, url=None, previous=None):
                 language,
             )
         page.get_by_role("link", name="Back to reader").click()
+        page.wait_for_function("Boolean(window.NabuLocal)")
         assert page.evaluate("NabuLocal.getEvents()") == saved_state
         assert not errors, errors
         print("PASS sentence replay isolated from reader history; no JavaScript errors")
+        check_water_and_schedule(page,base,temp)
+        assert not errors,errors
         browser.close()
 
 

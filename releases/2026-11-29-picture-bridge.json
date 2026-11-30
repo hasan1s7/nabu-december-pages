@@ -1,0 +1,27 @@
+{
+  "id": "nabu-pages-picture-bridge-v1",
+  "date": "2026-11-29",
+  "label": "Illustrated reader and sentence bridge",
+  "htmlSha256": "4b57f2d3801f61fffd1f9721ef27fc4fa1ff23eb49e8a4fa253f986f749c789a",
+  "previousRelease": "nabu-pages-20261128-r3",
+  "bridgeCommit": "842b2be50854bd3777b07bf7fd55c945f1b74fd2",
+  "passages": 31,
+  "readerLanguages": 14,
+  "bridgeDirections": 14,
+  "assets": {
+    "index.html": "4b57f2d3801f61fffd1f9721ef27fc4fa1ff23eb49e8a4fa253f986f749c789a",
+    "reader.css": "2c34f294bbce0f0d0e1ce19e8f6f3affda511f587954f84c8a35bae72f01b581",
+    "qa/viewport.html": "aaee0f3561ca0329ef41231ca33cd1cc128f200a78e9c4be35225b3c297a65e0",
+    "art/bank.svg": "83c3f48f749099fbd3a523c25e551df55ee4e17bd4e94f971f3652d79ae969b1",
+    "art/book.svg": "12ceb88b0c0b0fd7c5ff65956f106d598e5d44536f7934e7d22937e291665753",
+    "art/credits.json": "b1d90872be437368fe9210c8f9ceb353ba0d490a939cd8ca5bc202a52f904170",
+    "art/house.svg": "edfb5e77a7d324526f76295c0b3eb913006fd0424a0ee3dd0f12b0824225568f",
+    "art/index.html": "87e3462d5377c7e14ea548f2705f6752f52ac6b8513fa753cd81a5a55cd7a985",
+    "art/sun.svg": "cf039475b1c737bd355572478013138e602814dae141928f7d50d819080ac4ab",
+    "art/water.svg": "ec3895fbd78797679bad1be852d05e659977a010764a7b049822ef7c687ae18c",
+    "sentences/index.html": "126d844bea84eea979f4a12665ea5f190d62f8f0d823581a0f4f26f39bfd2abc",
+    "sentences/replay.json": "f7c1a6b8a11391706d5936f9d46b3e0f6c87384a32254f57b53b9541bb78967d",
+    "sentences/sentences.css": "93fa64679c549cabcf3eada777585d18c5d5dc85e605fdf44cdcde3fc0996e56",
+    "sentences/sentences.js": "be32218d6cdc440732b5949b14c28f9f8f70fd6ddf2c1d177fd830978a1a1740"
+  }
+}

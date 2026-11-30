@@ -1,0 +1,134 @@
+{
+  "timezone": "America/New_York",
+  "weeks": [
+    {
+      "id": "week-1",
+      "title": "Connect one complete journey",
+      "start": "2026-11-30",
+      "end": "2026-12-06",
+      "days": [
+        {
+          "date": "2026-11-30",
+          "title": "Pick the first useful slice",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-01",
+          "title": "Match screens to real data",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-02",
+          "title": "Connect the first screen action",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "Make Lexa’s role explicit",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Review the whole loop",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-05",
+          "title": "Open buffer",
+          "kind": "buffer"
+        },
+        {
+          "date": "2026-12-06",
+          "title": "Reset the plan",
+          "kind": "review"
+        }
+      ]
+    },
+    {
+      "id": "week-2",
+      "title": "Make progress understandable",
+      "start": "2026-12-07",
+      "end": "2026-12-13",
+      "days": [
+        {
+          "date": "2026-12-07",
+          "title": "Decide what progress means",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-08",
+          "title": "Make the next step explainable",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-09",
+          "title": "Connect the personal map",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-10",
+          "title": "Close one meaningful gap",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-11",
+          "title": "Review progress and evidence",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-12",
+          "title": "Open buffer",
+          "kind": "buffer"
+        },
+        {
+          "date": "2026-12-13",
+          "title": "Reset the plan",
+          "kind": "review"
+        }
+      ]
+    },
+    {
+      "id": "week-3",
+      "title": "Prepare a controlled private trial",
+      "start": "2026-12-14",
+      "end": "2026-12-20",
+      "days": [
+        {
+          "date": "2026-12-14",
+          "title": "Set the trial boundary",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-15",
+          "title": "Check access and recovery",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Make the trial reproducible",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-17",
+          "title": "Resolve one readiness blocker",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-18",
+          "title": "Make a readiness decision",
+          "kind": "work"
+        },
+        {
+          "date": "2026-12-19",
+          "title": "Open buffer",
+          "kind": "buffer"
+        },
+        {
+          "date": "2026-12-20",
+          "title": "Plan the next cycle",
+          "kind": "review"
+        }
+      ]
+    }
+  ]
+}

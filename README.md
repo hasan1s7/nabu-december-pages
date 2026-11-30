@@ -6,6 +6,14 @@ The reader includes 31 passages in 14 languages. Select Water, Book, House, Sun 
 
 The sentence bridge replays the verified sentence-level decisions from backend revision `842b2be50854bd3777b07bf7fd55c945f1b74fd2`. Change Susan’s starting evidence or language direction. Help and return precede the fresh recognition check. Each answer leads to its recorded outcome and the original span. The fictional replay resumes within its tab. The public release contains synthetic fixture outputs only. The reader keeps its own browser-local evidence, saves and portable session exports.
 
+## Water word profile and calendars
+
+[Open the water profile](https://hasan1s7.github.io/nabu-december-pages/water/) to inspect recognition, recall and production. The pictured English word has fictional evidence. A separate link opens the Mandarin passage in the reader. The supplied original image is available at full size.
+
+[Open Schedule](https://hasan1s7.github.io/nabu-december-pages/#schedule) for the current browser’s opted-in reviews and the team plan. Personal review times follow the practice queue. Changing the time appends an event to the portable session. Adding a review to Google opens an editable ten-minute event with a link back to its exact source revision. Subsequent edits to that calendar copy are independent.
+
+The public team calendar contains the three suggested weeks from the Nov 30–Dec 20 founder plan. Entries are transparent, tentative, all-day blocks. The page reads `schedule/project.json`. Run `python schedule/build_feed.py` after changing the plan, retain stable event UIDs and refresh the release digests before publishing. Google Calendar subscribers receive the hosted feed on Google’s refresh schedule.
+
 ## Verify
 
 Serve the release directory with a static web server. For example, run `python -m http.server 8000 --bind 127.0.0.1`. The public site uses the existing Pages publishing branch. The previous [Engine Lab](engine-lab/) remains accessible.

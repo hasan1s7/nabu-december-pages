@@ -34,3 +34,5 @@ python qa/check_reader.py --chromium /path/to/chromium --url https://hasan1s7.gi
 ```
 
 The first command uses disposable browser storage and local static files. Pass `--previous-index previous-release.html` to exercise migration of a saved passage. The second command tests the published site. Both exercise the five picture routes, all 14 sentence directions, reload, exact return, and export/import. The viewport inspection page is in [qa](qa/viewport.html). Release metadata and public asset digests are in [release.json](release.json).
+
+The session edge suite opens real tabs with isolated browser storage. It covers stale resets, live and interrupted checks, refused imports, source anchors, the keyboard-only introduction and all 31 passages. For Chromium run `NABU_CHROMIUM=/path/to/chromium python qa/check_session_edges.py`. With Playwright’s Firefox or WebKit installed, set `NABU_QA_BROWSER=firefox` or `NABU_QA_BROWSER=webkit`. Set `NABU_QA_BASE` to a hosted reader URL to exercise that deployment. The local suite starts a loopback server on a free port.

@@ -164,12 +164,12 @@ def check_intro(page, base, temp):
     print("PASS preferences reopen, survive export/import and remain isolated to the restored learner session")
 
 
-def check(chromium=None, url=None, previous=None):
+def check(chromium=None, url=None, previous=None, browser_name="chromium"):
     base = url.rstrip("/") + "/" if url else "https://nabu.test/"
     packs = json.loads((ROOT / "sentences/replay.json").read_text())
     errors = []
     with sync_playwright() as pw, TemporaryDirectory() as temp:
-        browser = pw.chromium.launch(executable_path=chromium)
+        browser = getattr(pw, browser_name).launch(executable_path=chromium if browser_name == "chromium" else None)
         ctx = browser.new_context(accept_downloads=True, timezone_id="America/Detroit")
         if not url:
             allowed = {
@@ -208,6 +208,9 @@ def check(chromium=None, url=None, previous=None):
                 ),
             )
             page.goto(base)
+            page.wait_for_function("Boolean(window.NabuLocal)")
+            if page.locator("#intro-deck").is_visible():
+                page.locator("#intro-skip").click()
             page.locator("#save").click()
             old_events = page.evaluate("NabuLocal.getEvents()")
             page.unroute(base)
@@ -321,8 +324,9 @@ def check(chromium=None, url=None, previous=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browser", choices=["chromium", "firefox", "webkit"], default="chromium")
     parser.add_argument("--chromium")
     parser.add_argument("--url")
     parser.add_argument("--previous-index")
     args = parser.parse_args()
-    check(args.chromium, args.url, args.previous_index)
+    check(args.chromium, args.url, args.previous_index, args.browser)

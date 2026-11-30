@@ -30,7 +30,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <div class="picture-collection" role="group" aria-label="Illustrated Mandarin passages"><button type="button" class="picture picture-water" data-picture="water" aria-label="Open the water passage"><img src="./art/water.svg" alt="" width="72" height="72"><span>Water</span></button><button type="button" class="picture picture-book" data-picture="book" aria-label="Open the book passage"><img src="./art/book.svg" alt="" width="72" height="72"><span>Book</span></button><button type="button" class="picture picture-house" data-picture="house" aria-label="Open the house passage"><img src="./art/house.svg" alt="" width="72" height="72"><span>House</span></button><button type="button" class="picture picture-sun" data-picture="sun" aria-label="Open the sun passage"><img src="./art/sun.svg" alt="" width="72" height="72"><span>Sun</span></button><button type="button" class="picture picture-bank" data-picture="bank" aria-label="Open the bank passage"><img src="./art/bank.svg" alt="" width="72" height="72"><span>Bank</span></button></div>
 </section>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
-<div id="storage-conflict" class="banner" hidden><strong>This session changed in another tab.</strong><p class="small-copy">Your work here is paused so neither version is overwritten.</p><div class="actions"><button id="conflict-export" class="small">Export this tab</button><button id="conflict-reload" class="small primary">Load saved session</button></div></div>
+<div id="storage-conflict" class="banner" hidden><strong id="conflict-title">This session changed in another tab.</strong><p class="small-copy" id="conflict-detail">Your work here is paused so neither version is overwritten.</p><div class="actions"><button id="conflict-export" class="small">Export this tab</button><button id="conflict-reload" class="small primary">Load saved session</button></div></div>
 <div id="recovery-banner" class="banner" hidden><strong id="recovery-title">Session recovered.</strong><p id="recovery-detail" class="small-copy"></p><button id="dismiss-recovery" class="quiet small">Dismiss</button></div>
 <nav class="nav" aria-label="Workspace"><button data-view="read" aria-current="page">Read</button><button data-view="saved">Saved <span id="saved-badge" class="count">0</span></button><button data-view="practice">Practice <span id="queue-badge" class="count">0</span></button><button data-view="evidence">Evidence</button><button data-view="schedule">Schedule</button></nav>
 <div id="practice-invitation" class="invitation" hidden><strong>A short check is ready.</strong><p id="invitation-description"></p><div class="actions"><button id="accept-invitation">Try it now</button><button id="snooze-invitation" class="quiet">In 10 minutes</button><button id="dismiss-invitation" class="quiet">Dismiss</button></div></div>
@@ -53,7 +53,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <details class="feed-help"><summary>Use the feed URL</summary><p>On a computer, open Google Calendar, choose <strong>Other calendars → From URL</strong>, and paste this address.</p><input id="feed-url" type="url" aria-label="Public team calendar feed" readonly><a href="./schedule/team.ics">Open calendar file</a></details>
 <div id="team-weeks" class="team-weeks"></div></section></div></section>
 <dialog id="review-time-dialog" aria-labelledby="review-time-title"><form id="review-time-form"><h2 id="review-time-title">Change review time</h2><p id="review-time-case"></p><label class="control">Local date and time<input id="review-time" type="datetime-local" required></label><p id="review-time-status" role="status"></p><div class="actions"><button class="primary">Save time</button><button type="button" id="cancel-review-time">Cancel</button></div></form></dialog>
-<footer class="footer"><div><p id="persistence">Session stored only in this browser.</p><p style="margin-top:.4rem"><span id="build-id" data-build-id="nabu-pages-first-step-v1">Illustrated first steps · 30 November 2026</span>. Authored reading fixtures plus one attributed Russian excerpt. Language review and installed-client integration remain open.</p></div><div class="footer-links"><a href="./art/">Illustration credits</a><a href="./engine-lab/">Engine Lab</a><button id="about" class="quiet small">About this build</button></div></footer>
+<footer class="footer"><div><p id="persistence">Session stored only in this browser.</p><p style="margin-top:.4rem"><span id="build-id" data-build-id="nabu-pages-session-qa-v1">Reader session reliability · 30 November 2026</span>. Authored reading fixtures plus one attributed Russian excerpt. Language review and installed-client integration remain open.</p></div><div class="footer-links"><a href="./art/">Illustration credits</a><a href="./engine-lab/">Engine Lab</a><button id="about" class="quiet small">About this build</button></div></footer>
 </main>
 <input id="session-file" class="visually-hidden" type="file" accept="application/json,.json" aria-label="Select a session JSON file">
 <dialog id="exercise-dialog" aria-labelledby="exercise-title"><div class="dialog-top"><div><div id="exercise-language" class="eyebrow"></div><h2 id="exercise-title">Try it in another sentence.</h2></div><button id="close-exercise" class="quiet small" aria-label="Close unfinished check">Close</button></div><p id="exercise-source" class="small-copy"></p><p id="question-sentence" class="question-sentence"></p><p id="question-text" class="question-text"></p><form id="answer-form"><fieldset aria-describedby="question-text attempt-condition" style="border:0;padding:0;margin:0"><legend class="visually-hidden">Choose an interpretation</legend><div id="choices" class="choice-list"></div></fieldset><div id="exercise-hint" class="hint" aria-live="polite" hidden></div><div id="answer-result" class="answer-result" aria-live="polite" hidden><h3 id="answer-heading"></h3><p id="answer-detail"></p></div><div id="before-answer" class="dialog-actions"><button id="submit-answer" type="submit" class="primary">Check answer</button><button id="need-hint" type="button" aria-expanded="false" aria-controls="exercise-hint">Show a clue</button><button id="uncertain-answer" type="button">Not sure</button><button id="skip-check" type="button" class="quiet">Skip</button></div><div id="after-answer" class="dialog-actions" hidden><button id="back-source" type="button" class="primary">Back to the passage</button><button id="finish-next" type="button">Next queued check</button></div></form><p id="attempt-condition" class="attempt-condition" role="status" aria-live="polite" aria-atomic="true"></p></dialog>
@@ -1381,7 +1381,7 @@ function createSessionEnvelope({events,catalogVersion,config={},preferences=null
 }
 
 /** Transactional replay: failure never returns or adopts a partial state. */
-function restoreSessionEnvelope(input,{catalog,now,maxBytes}={}){
+function restoreSessionEnvelope(input,{catalog,now,maxBytes,recoverActive=true}={}){
   const report={format:FORMAT,version:VERSION,derivedStateTrusted:false,authenticity:'not_verified',origin:'imported_local_event_log',
     importedEvents:0,replayedApplied:0,replayedRejected:0,retainedCatalogRejections:0,recoveryEvents:[],returnSourceResolvable:false};
   try{
@@ -1412,7 +1412,7 @@ function restoreSessionEnvelope(input,{catalog,now,maxBytes}={}){
       if(outcome.status==='applied')report.replayedApplied++;else report.replayedRejected++;
       if(violations[index].length)report.retainedCatalogRejections++;
     }
-    if(state.activeAttemptId){
+    if(recoverActive && state.activeAttemptId){
       let suffix=0;let id;
       do{id=`recovery-abandon-${now}-${suffix++}`;}while(ids.has(id));
       const event={id,type:'practice_abandoned',at:now,attemptId:state.activeAttemptId};
@@ -1550,17 +1550,41 @@ function emit(type, payload = {}) {
     return false;
   }
 }
-function replayStored(raw) {
+function replayStored(raw, recoverActive = true) {
   if (!raw) return null;
   try {
     if (new TextEncoder().encode(raw).length > 2_500_000) return { ok: false, error: 'Saved session is too large.' };
     const record = JSON.parse(raw);
     if (record?.version !== 2 || !record.envelope) return { ok: false, error: 'Unrecognized saved session.' };
-    const result = restoreSessionEnvelope(record.envelope, { catalog: sessionCatalog, now: Date.now() });
+    const result = restoreSessionEnvelope(record.envelope, { catalog: sessionCatalog, now: Date.now(), recoverActive });
     return { ...result, record };
   } catch { return { ok: false, error: 'Saved session could not be parsed.' }; }
 }
+const checkLockName = id => 'nabu.reader.check.' + id;
+let releaseLiveCheck = null, pausedAttempt = '';
+function releaseCheck() {
+  releaseLiveCheck?.();
+  releaseLiveCheck = null;
+}
+async function inspectStored(raw, explicitRecovery = false) {
+  const snapshot = replayStored(raw, false);
+  if (!snapshot?.ok || !snapshot.state.activeAttemptId) return snapshot;
+
+  // A second document can read an open check while its owner is answering.
+  let owner = 'unconfirmed';
+  if (navigator.locks) {
+    try {
+      const locks = await navigator.locks.query();
+      const name = checkLockName(snapshot.record.envelope.sessionId);
+      owner = locks.held.some(lock => lock.name === name) ? 'live' : 'closed';
+    } catch { /* Storage can remain available when Web Locks are disabled. */ }
+  }
+  if (owner === 'closed' || (owner === 'unconfirmed' && explicitRecovery)) return replayStored(raw);
+  return {...snapshot, pausedAttempt:owner};
+}
 function adoptRestored(result, { preserveSelection = false } = {}) {
+  releaseCheck();
+  pausedAttempt = result.pausedAttempt || '';
   generation++;
   if ($('exercise-dialog').open) $('exercise-dialog').close();
   state = result.state;
@@ -1586,16 +1610,18 @@ function adoptRestored(result, { preserveSelection = false } = {}) {
   setView(selectedView, false);
   render();
 }
-function restoreOnLoad() {
+async function restoreOnLoad() {
   lastSerialized = readStored();
   if (lastSerialized) {
-    const result = replayStored(lastSerialized);
+    const result = await inspectStored(lastSerialized);
     if (result?.ok) {
+      if (result.pausedAttempt) storageConflict = true;
       adoptRestored(result);
       const recovered = result.report?.recoveryEvents?.length || result.report?.recoveredActiveAttempt || result.report?.interruptedAttempt ||
         result.state.eventLog.length > result.record.envelope.events.length;
       restoredMessage = recovered ? 'An unfinished check was kept as an unanswered attempt. No response was invented.' : 'Your passages, queue and response conditions were restored from their event record.';
-      persist();
+      if (result.pausedAttempt) restoredMessage = null;
+      if (recovered) persist();
       return true;
     }
     storageConflict = true;
@@ -1686,11 +1712,14 @@ function chooseCase(c, { focus = false, preserveScroll = false } = {}) {
   selectedCase = c; selectedLanguage = c.language; helpVisible = false;
   $('language-select').value = selectedLanguage; $('case-search').value = '';
   refreshPassage(); renderCaseList(); setView('read');
-  if (focus) requestAnimationFrame(() => {
+  if (focus) focusSource(preserveScroll);
+  return true;
+}
+function focusSource(preserveScroll = false) {
+  requestAnimationFrame(() => {
     if (!preserveScroll) $('reading-title').scrollIntoView({ block: 'start', behavior: 'auto' });
     $('selected-word').focus({ preventScroll: true });
   });
-  return true;
 }
 function renderCaseList() {
   const query = $('case-search').value.trim().toLocaleLowerCase();
@@ -1887,6 +1916,10 @@ function render() {
     $('practice-invitation').hidden = !invitationVisible;
     if (view.nextPractice) $('invitation-description').textContent = (caseForItem(view.nextPractice)?.title || 'A saved reading check') + ' · Return to its exact passage afterward.';
     $('storage-conflict').hidden = !storageConflict;
+    $('conflict-title').textContent = pausedAttempt ? 'A reading check is open.' : 'This session changed in another tab.';
+    $('conflict-detail').textContent = pausedAttempt === 'live' ? 'Finish the check in its original tab, or close that tab before loading the saved session.' :
+      pausedAttempt ? 'If you closed the original tab, recover the check here as unanswered.' : 'Your work here is paused so neither version is overwritten.';
+    $('conflict-reload').textContent = pausedAttempt === 'unconfirmed' ? 'Recover unfinished check' : 'Load saved session';
   } finally { renderInProgress = false; }
 }
 function showHelp() {
@@ -1895,6 +1928,7 @@ function showHelp() {
   if (innerWidth <= 760) $('context-title').scrollIntoView({ block:'start', behavior:'auto' });
 }
 function pauseCheckForRecovery() {
+  releaseCheck();
   // Leaving a blocked modal is a UI action. Keep its exact event record and
   // active attempt untouched until the user exports, reloads or resets.
   if ($('exercise-dialog').open) $('exercise-dialog').close();
@@ -1909,6 +1943,7 @@ function pauseCheckForRecovery() {
 function sourceReturn(message = 'Back at the same passage and selected word.') {
   const boundAttempt = attemptId, boundCase = attemptCase, currentGeneration = generation;
   if (!emit('return_to_source', { ...(boundAttempt ? {attemptId:boundAttempt} : {}) })) { pauseCheckForRecovery(); return false; }
+  releaseCheck();
   const target = state.returnTarget || boundCase?.source || selectedCase.source;
   const targetCase = caseForSource(target);
   if (!targetCase) { announce('The exact source revision is unavailable. The original binding has been retained.',true); return false; }
@@ -1927,6 +1962,16 @@ function sourceReturn(message = 'Back at the same passage and selected word.') {
   announceAction(message); return true;
 }
 function beginCheck(c = selectedCase) {
+  if (!navigator.locks) { openCheck(c); return; }
+  const openingGeneration = generation;
+  navigator.locks.request(checkLockName(sessionId), {ifAvailable:true}, async lock => {
+    if (generation !== openingGeneration || attemptId || !checkOwnership()) return;
+    if (!lock) { announce('A reading check is already open in another tab.',true); return; }
+    openCheck(c);
+    if (attemptId) await new Promise(resolve => { releaseLiveCheck = resolve; });
+  }).catch(() => announce('The browser could not open the reading check. Try again.',true));
+}
+function openCheck(c) {
   if (attemptId || !c || !checkOwnership()) return;
   if (!state.currentSource || sourceIdOf(state.currentSource) !== sourceIdOf(c.source)) {
     if (!chooseCase(c)) return;
@@ -1968,6 +2013,7 @@ function finishAnswer(response, uncertain = false) {
   $('answer-result').hidden = false; $('before-answer').hidden = true; $('after-answer').hidden = false;
   $('choices').querySelectorAll('input').forEach(input => { input.disabled = true; });
   $('finish-next').disabled = !getNextPractice(state,{now:Date.now()});
+  releaseCheck();
   $('back-source').focus(); render();
 }
 function leaveCheck(kind = 'practice_abandoned') {
@@ -2007,21 +2053,34 @@ async function prepareImport(file) {
     $('import-dialog').showModal();
   } catch { announce('Import refused: the file is not a valid session record. Your current session is unchanged.',true); }
 }
+function syncRestoredRoute() {
+  if (!location.hash) return;
+  let hash = '';
+  if (selectedView === 'read') {
+    hash = '#' + new URLSearchParams({read:selectedCase.id, rev:selectedCase.source.revision, anchor:selectedCase.source.anchor});
+    focusSource();
+  } else if (selectedView === 'schedule') hash = '#schedule';
+  history.replaceState(null, '', location.pathname + location.search + hash);
+}
 function confirmImport() {
   if (!pendingImport || !checkOwnership()) return;
   const result = pendingImport;
   adoptRestored(result);
   pendingImport = null; $('import-dialog').close();
-  if (new URLSearchParams(location.hash.slice(1)).has('read')) {
-    const target = new URLSearchParams({read:selectedCase.id, rev:selectedCase.source.revision, anchor:selectedCase.source.anchor});
-    history.replaceState(null, '', '#' + target);
-  }
+  syncRestoredRoute();
   if (!state.currentSource) emit('source_opened',{source:selectedCase.source});
   persist(); render();
   showRecovery('Session restored.', 'Saved passages, the queue and exact response conditions were reconstructed. This is a local record, not independent proof of learner outcomes.');
   announceAction('Imported session restored.');
 }
 function resetSession() {
+  const current = readStored();
+  if (pausedAttempt || (!storageUnavailable && current !== lastSerialized)) {
+    storageConflict = true; $('reset-dialog').close(); render();
+    announce('The saved session changed. Load it before resetting.', true);
+    return;
+  }
+  releaseCheck();
   // The user chooses Reset explicitly; keep the old v1 record unchanged.
   generation++; if ($('exercise-dialog').open) $('exercise-dialog').close();
   $('reset-dialog').close(); if ($('import-dialog').open) $('import-dialog').close();
@@ -2030,7 +2089,7 @@ function resetSession() {
   if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   sessionStart = state.clock; sessionId = uniqueId(); sequence = 0; attemptId = null; attemptCase = null; pendingImport = null;
   submitted = false; invitationVisible = false; helpVisible = false; storageConflict = false;
-  lastSerialized = readStored(); $('recovery-banner').hidden = true;
+  lastSerialized = current; $('recovery-banner').hidden = true;
   selectedCase = firstCase; selectedLanguage = firstCase.language; $('language-select').value = selectedLanguage; $('case-search').value = '';
   refreshPassage(); renderCaseList(); setView('read',false);
   emit('source_opened',{source:selectedCase.source}); announceAction('Fresh session started.');
@@ -2066,7 +2125,19 @@ $('session-file').addEventListener('change',event=>prepareImport(event.currentTa
 $('confirm-import').addEventListener('click',confirmImport); $('cancel-import').addEventListener('click',()=>{pendingImport=null;$('import-dialog').close();});
 $('import-dialog').addEventListener('cancel',()=>{pendingImport=null;});
 $('reset').addEventListener('click',()=>$('reset-dialog').showModal()); $('confirm-reset').addEventListener('click',resetSession); $('cancel-reset').addEventListener('click',()=>$('reset-dialog').close());
-$('conflict-reload').addEventListener('click',()=>{const raw=readStored(),result=replayStored(raw);if(!result?.ok){announce('The saved record could not be validated. It was not loaded or overwritten.',true);return;}lastSerialized=raw;storageConflict=false;adoptRestored(result);persist();showRecovery('Loaded the saved session.','This tab now follows the latest validated local record.');announceAction('Saved session loaded.');});
+$('conflict-reload').addEventListener('click',async () => {
+  const raw = readStored(), result = await inspectStored(raw, true);
+  if (!result?.ok || raw !== readStored()) {
+    announce('The saved record changed or could not be validated. Load it again.',true); return;
+  }
+  if (result.pausedAttempt) {
+    pausedAttempt = result.pausedAttempt; render(); announce('Finish the check in its original tab first.',true); return;
+  }
+  lastSerialized = raw; storageConflict = false; adoptRestored(result); syncRestoredRoute();
+  if (result.report.recoveryEvents.length) persist();
+  showRecovery('Loaded the saved session.','This tab now follows the latest validated local record.');
+  announceAction('Saved session loaded.');
+});
 $('dismiss-recovery').addEventListener('click',()=>{$('recovery-banner').hidden=true;});
 $('about').addEventListener('click',()=>$('about-dialog').showModal()); $('close-about').addEventListener('click',()=>$('about-dialog').close());
 window.addEventListener('storage',event=>{if(event.key===storageKey&&event.newValue!==lastSerialized){storageConflict=true;render();announce('Another tab changed this session. Your work here is paused.',true);}});
@@ -2111,7 +2182,7 @@ const intro = createDeck({
     if (pick.mode === 'check') beginCheck(pick.c);
   }
 });
-function followLink(){
+function followLink({restoring=false} = {}){
   if (location.hash === '#start' && !storageConflict && !attemptId) { intro.open(); return true; }
   if ($('intro-deck').open) $('intro-deck').close();
   if(location.hash==='#schedule'){setView('schedule',false);return true;}
@@ -2121,11 +2192,14 @@ function followLink(){
   if(!c || (route.has('rev') && c.source.revision!==route.get('rev')) || (route.has('anchor') && c.source.anchor!==route.get('anchor'))){
     announce('This linked passage revision is unavailable.',true);return true;
   }
-  chooseCase(c,{focus:true});return true;
+  if (restoring && !storageConflict && state.currentSource && sourceIdOf(state.currentSource) === sourceIdOf(c.source)) {
+    setView('read',false); focusSource();
+  } else chooseCase(c,{focus:true});
+  return true;
 }
-const restored = restoreOnLoad();
+const restored = await restoreOnLoad();
 refreshPassage(); renderCaseList(); setView(selectedView,false);
-if (!followLink() && !restored && !storageConflict) {
+if (!followLink({restoring:restored}) && !restored && !storageConflict) {
   if (!location.hash) intro.open();
   else emit('source_opened',{source:selectedCase.source});
 }

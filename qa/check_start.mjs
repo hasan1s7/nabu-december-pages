@@ -9,17 +9,30 @@ const catalogCode = html.slice(html.indexOf('const Catalog=(()=>{'), html.indexO
 const { LANGUAGE_REGISTRY: languages, CASES: cases } = runInNewContext(catalogCode + '\nCatalog', {URL});
 let combinations = 0;
 for (const {id: target} of languages) {
+  const available = cases.filter(c => c.language === target);
+  const asAttempt = c => ({source:c.source, itemId:c.item.id, itemRevision:c.item.revision});
+  const histories = [[], available.slice(0,1).map(asAttempt), available.map(asAttempt)];
   for (const motive of Object.keys(motives)) for (const level of Object.keys(levels)) for (const goal of Object.keys(goals)) {
-    const p = {target, motive, level, goal, known:['English']};
-    assert(validPreferences(p, languages));
-    const {c, mode} = recommend(p, cases);
-    assert(cases.includes(c) && c.language === target && c.source.anchor && c.source.revision);
-    assert(c.item.modality === 'reading');
-    if (goal !== 'read') assert.equal(mode, goal);
-    combinations++;
+    for (const known of [[], ['English'], ['العربية']]) for (const history of histories) {
+      const p = {target, motive, level, goal, known};
+      assert(validPreferences(p, languages));
+      const {c, mode, label, reason} = recommend(p, cases, history);
+      assert(available.includes(c) && c.source.anchor && c.source.revision && label && reason);
+      assert.equal(c.item.modality, 'reading');
+      if (goal === 'check') {
+        const fresh = available.filter(item => !history.some(attempt => attempt.source === item.source));
+        assert.equal(mode, fresh.length ? 'check' : 'read');
+        if (fresh.length) assert(fresh.includes(c));
+      } else if (goal !== 'read') {
+        assert.equal(mode, goal);
+      } else if (level === 'new' || level === 'unsure') {
+        assert.equal(mode, known[0] !== 'العربية' ? 'guided' : c.id.startsWith('picture-') ? 'picture' : 'read');
+      } else assert.equal(mode, 'read');
+      combinations++;
+    }
   }
 }
-console.log('PASS', combinations, 'preference combinations reach existing sources in', languages.length, 'languages');
+console.log('PASS', combinations, 'preference, language-support and item-history combinations across', languages.length, 'languages');
 const base = {target:'zh', motive:'travel', level:'new', goal:'read', known:['English']};
 assert.equal(recommend(base, cases).mode, 'guided');
 assert.equal(recommend({...base, known:['Français']}, cases).mode, 'picture');

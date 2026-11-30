@@ -178,7 +178,7 @@ def check(chromium=None, url=None, previous=None, browser_name="chromium"):
                     ROOT,
                     ROOT / "art",
                     ROOT / "sentences",
-                    ROOT / "engine-lab", ROOT / "schedule", ROOT / "water", ROOT / "welcome",
+                    ROOT / "engine-lab", ROOT / "schedule", ROOT / "water", ROOT / "welcome", ROOT / "vocabulary",
                 ]
                 for path in root.iterdir()
                 if path.is_file()

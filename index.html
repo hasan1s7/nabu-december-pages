@@ -21,7 +21,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <link rel="stylesheet" href="./reader.css">
 <link rel="stylesheet" href="./welcome/deck.css">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
-</head>
+<link rel="stylesheet" href="./vocabulary/profile.css"></head>
 <body>
 <header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-symbol" aria-hidden="true">n</span><span class="wordmark">nabu</span></div><div class="header-tools"><button id="import-session" class="quiet small">Import<span class="text-label"> session</span></button><button id="export-session" class="quiet small">Export<span class="text-label"> session</span></button><button id="reset" class="quiet small">Reset</button></div></div></header>
 <main>
@@ -32,12 +32,12 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <div id="storage-conflict" class="banner" hidden><strong id="conflict-title">This session changed in another tab.</strong><p class="small-copy" id="conflict-detail">Your work here is paused so neither version is overwritten.</p><div class="actions"><button id="conflict-export" class="small">Export this tab</button><button id="conflict-reload" class="small primary">Load saved session</button></div></div>
 <div id="recovery-banner" class="banner" hidden><strong id="recovery-title">Session recovered.</strong><p id="recovery-detail" class="small-copy"></p><button id="dismiss-recovery" class="quiet small">Dismiss</button></div>
-<nav class="nav" aria-label="Workspace"><button data-view="read" aria-current="page">Read</button><button data-view="saved">Saved <span id="saved-badge" class="count">0</span></button><button data-view="practice">Practice <span id="queue-badge" class="count">0</span></button><button data-view="evidence">Evidence</button><button data-view="schedule">Schedule</button></nav>
+<nav class="nav" aria-label="Workspace"><button data-view="read" aria-current="page">Read</button><button data-view="saved">Saved <span id="saved-badge" class="count">0</span></button><button data-view="practice">Practice <span id="queue-badge" class="count">0</span></button><button data-view="evidence">Evidence</button><button data-view="schedule">Schedule</button><button data-view="vocabulary">Vocabulary</button></nav>
 <div id="practice-invitation" class="invitation" hidden><strong>A short check is ready.</strong><p id="invitation-description"></p><div class="actions"><button id="accept-invitation">Try it now</button><button id="snooze-invitation" class="quiet">In 10 minutes</button><button id="dismiss-invitation" class="quiet">Dismiss</button></div></div>
 <section id="view-read" data-panel="read" aria-label="Reading workspace">
 <div class="workspace"><div class="reading-stack">
 <details class="panel passage-library"><summary>Browse passages <span class="catalog-size"><span id="catalog-total"></span> · <span id="language-total"></span></span></summary><div class="library-controls"><label class="control language-control">Language<select id="language-select" aria-label="Reading language"></select></label><label class="control search-wrap">Find a case<input id="case-search" type="search" placeholder="Search passages or clues" autocomplete="off"></label></div><div id="case-list" class="case-list"></div><p id="case-count" class="case-count"></p></details>
-<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><div id="reading-source" class="reading-source"></div></article>
+<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><div id="reading-source" class="reading-source"></div></article>
 <div class="panel queue-preview"><div class="callout"><div><h3 id="queue-preview-title">Practice stays optional.</h3><p id="queue-preview-description">Add a check when you want to come back to it.</p></div><button id="start-next" class="small" disabled>Try next due</button></div></div>
 </div><aside class="stack side-stack">
 <section class="panel context-panel" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title">The useful clue</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p>The passage comes first.</p><p class="small-copy">Tap the highlighted word, or select text in the passage to look it up.</p></div><div id="help-content" hidden><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section>
@@ -47,6 +47,21 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <section id="view-saved" data-panel="saved" hidden><div class="panel"><div class="section-head"><div class="eyebrow">Your reading shelf</div><h2>Saved for later</h2><p class="small-copy">Return to the same passage and selected word. Saving never adds practice automatically.</p></div><div id="saved-rows" class="rows"></div></div></section>
 <section id="view-practice" data-panel="practice" hidden><div class="panel"><div class="spread section-head"><div><div class="eyebrow">A little, when you choose</div><h2>Your practice queue</h2><p class="small-copy" id="queue-summary"></p></div><button id="queue-start-next" class="primary">Try next due</button></div><div id="queue-rows" class="rows"></div><section class="settings" aria-label="Practice invitations"><label class="setting-toggle"><input id="reminders" type="checkbox"><span><strong>Invite me while this page is open</strong><span class="small-copy" style="display:block">Optional in-tab invitations. You can always start a check yourself.</span></span></label><div class="quiet-settings"><label class="control">Quiet from<input id="quiet-start" type="time" value="22:00"></label><label class="control">Until<input id="quiet-end" type="time" value="08:00"></label><button id="save-quiet-hours" class="small">Save quiet hours</button></div><p id="reminder-status" class="reminder-status"></p></section></div></section>
 <section id="view-evidence" data-panel="evidence" hidden><div class="section-head"><div class="eyebrow">Keep the evidence honest</div><h2>What your responses show</h2><p class="small-copy">Exact reading items, with assistance and exposure preserved. Journey levels describe activity, not language proficiency.</p></div><div class="stat-grid"><div class="stat"><strong id="fresh-correct">0</strong><span>Fresh unaided · correct</span></div><div class="stat"><strong id="fresh-incorrect">0</strong><span>Fresh unaided · incorrect</span></div><div class="stat"><strong id="help-responses">0</strong><span>Responses with help</span></div><div class="stat"><strong id="uncertain-missing">0</strong><span>Uncertain or unfinished</span></div></div><div class="stack"><section class="panel"><h3 style="margin-bottom:.8rem">Response history</h3><div class="table-wrap"><table><thead><tr><th>Reading check</th><th>Response</th><th>Help during check</th><th>Earlier exposure</th></tr></thead><tbody id="evidence-rows"></tbody></table></div><p id="evidence-empty" class="empty">No responses yet. A passage encounter, a save or an ignored invitation does not create a response.</p></section><div class="two-panels"><section class="panel"><h3>By language</h3><div class="table-wrap"><table><thead><tr><th>Language</th><th>Fresh unaided</th><th>With help</th><th>Repeat</th></tr></thead><tbody id="language-evidence"></tbody></table></div></section><section class="panel"><h3>What remains unknown</h3><p class="small-copy" style="margin-top:.8rem">These checks record reading responses. Listening, speaking and writing have no evidence here. A correct item does not establish proficiency or delayed retention.</p><p class="small-copy">Source help viewed before a check stays visible as prior context. Help during the response is recorded separately.</p><details style="margin-top:1rem"><summary>Activity record</summary><ol id="activity" class="activity"></ol></details></section></div></div></section>
+<section id="view-vocabulary" data-panel="vocabulary" hidden aria-label="Vocabulary">
+<div class="v-shell"><p id="v-status" role="status"></p><a id="v-recover" href="#word=food.water&amp;lang=en" hidden>Open vocabulary</a>
+<div id="v-content" hidden><div class="v-top"><div id="v-identity"><h2 id="v-name" dir="auto"></h2><p id="v-meta"></p></div><div class="v-switch"><label for="v-language">Word language</label><div><select id="v-language"></select><button id="v-swap" type="button" hidden></button></div></div></div>
+<div class="v-layout"><figure><div class="v-map" id="v-map">
+<svg viewBox="0 0 360 240" aria-hidden="true"><g stroke="#63796c" opacity=".65"><path data-spoke="0" d="M180 130L61 40"/><path data-spoke="1" d="M180 130L300 42"/><path data-spoke="2" d="M180 130L64 198"/><path data-spoke="3" d="M180 130L300 198"/></g>
+<circle cx="180" cy="127" r="63" fill="#102b24" stroke="#52695b"/><g transform="rotate(-87 180 127)" fill="none" stroke-width="5" stroke-linecap="round">
+<circle data-ring="recognition" cx="180" cy="127" r="63" pathLength="360" stroke-dasharray="110 250"/>
+<circle data-ring="recall" cx="180" cy="127" r="63" pathLength="360" stroke-dasharray="110 250" transform="rotate(120 180 127)"/>
+<circle data-ring="production" cx="180" cy="127" r="63" pathLength="360" stroke-dasharray="110 250" transform="rotate(240 180 127)"/></g></svg>
+<span id="v-center" dir="auto"></span><a data-neighbor="0"></a><a data-neighbor="1"></a><a data-neighbor="2"></a><a data-neighbor="3"></a></div>
+<figcaption id="v-map-caption"></figcaption><small id="v-provenance"></small><a id="v-original" href="./water/" hidden>Original Water illustration</a></figure>
+<div class="v-evidence"><p class="v-session-label">This reader session</p><div class="v-skills" role="group" aria-label="Choose a skill"><button data-v-skill="recognition">Recognize</button><button data-v-skill="recall">Recall</button><button data-v-skill="production">Produce</button></div>
+<div aria-live="polite" aria-atomic="true"><h3 id="v-dimension"></h3><p id="v-score"></p><p id="v-detail"></p></div><ul id="v-history"></ul><div id="v-sources"></div><button type="button" id="v-practice" hidden>Try a new sentence</button></div></div>
+<div class="v-directory"><label for="v-search">Find a word</label><input id="v-search" type="search" placeholder="Word or sense" autocomplete="off"><ul id="v-list"></ul><div class="v-pages"><button id="v-prev">Previous</button><span id="v-count"></span><button id="v-next">Next</button></div></div>
+</div><p id="v-announcement" class="visually-hidden" aria-live="polite"></p></div></section>
 <section id="view-schedule" data-panel="schedule" hidden aria-labelledby="schedule-title"><h2 id="schedule-title">Schedule</h2>
 <div class="schedule-grid"><section class="panel"><h3>Your reviews</h3><p class="small-copy">Times are local. Google Calendar opens a one-time, editable 10-minute event.</p><div id="review-agenda" class="rows"></div></section>
 <section class="panel"><h3>Nabu team plan</h3><p class="small-copy">Proposed workdays, Nov 30 – Dec 20, 2026. Weekend blocks are optional.</p><a id="team-google" class="bridge-link" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/">Subscribe in Google Calendar</a>
@@ -67,6 +82,8 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <form id="intro-form"><div id="intro-fields"></div><div class="intro-actions"><button type="button" id="intro-back-button">Back</button><button type="submit" class="primary" id="intro-next">Continue</button></div></form></div></dialog>
 <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-top"><h2 id="about-title">What runs here</h2><button id="close-about" class="quiet small">Close</button></div><div class="stack"><p>Contextual reading, separate saving and practice, a multi-item queue, in-tab invitations and exact passage return share one event record.</p><p>Export and restore replay that record. Imported counts and knowledge claims are never trusted. Closing an unfinished check preserves it as missing.</p><p>Browse passages by language or open one of the five illustrated Mandarin passages. The sentence bridge replays fictional evidence in a separate tab-scoped session. The Russian <em>Poor Folk</em> excerpt retains its source attribution.</p><p class="small-copy">No background notifications, social messages, other-app blocking or production Nabu connection. Reading data is kept in this browser unless you export it. Source links open their external website when clicked.</p></div></dialog>
 <script type="module">
+import {createVocabulary} from './vocabulary/view.mjs';
+import {conceptFor,wordHref} from './vocabulary/model.mjs';
 import {passageSelection} from './selection.mjs';
 import {createDeck} from './welcome/deck.mjs';
 import {validPreferences, recommend} from './welcome/recommend.mjs';
@@ -1656,11 +1673,20 @@ async function restoreOnLoad() {
   return false;
 }
 function setView(view, save = true) {
+  if (selectedView === 'vocabulary' && view !== selectedView) {
+    vocab.leave();
+    if(new URLSearchParams(location.hash.slice(1)).has('word'))history.replaceState(null,'',location.pathname+location.search);
+  }
   if (view !== selectedView) clearPassageSelection();
   const previousPanel = document.querySelector('[data-panel]:not([hidden])');
   const moveFocus = selectedView !== view && previousPanel?.contains(document.activeElement);
   if (save && view === 'read' && !state.currentSource && !storageConflict) emit('source_opened',{source:selectedCase.source});
   selectedView = view;
+  if(view==='vocabulary'){
+    const route=new URLSearchParams(location.hash.slice(1));
+    if(!route.has('word')){route.set('word','food.water');route.set('lang','en');history.replaceState(null,'','#'+route);}
+    vocab.open(route);
+  }
   if (view === 'schedule') showTeamPlan();
   if (save && view === 'schedule' && location.hash !== '#schedule') history.replaceState(null,'','#schedule');
   if (save && view !== 'schedule' && (location.hash === '#schedule' || (view !== 'read' && new URLSearchParams(location.hash.slice(1)).has('read')))) history.replaceState(null,'',location.pathname + location.search);
@@ -1686,6 +1712,7 @@ function refreshPassage() {
   $('reading-language').textContent = language.name + ' · ' + language.nativeName;
   $('context-language').textContent = language.nativeName;
   $('water-profile-link').hidden = c.id !== 'picture-water';
+  $('word-profile').href=wordHref(conceptFor(c),c.language);
   $('reading-title').textContent = c.title;
   $('source-kind').textContent = c.sourceUrl ? 'Attributed excerpt' : 'Authored passage';
   $('passage').lang = c.language; $('passage').dir = language.dir || 'ltr';
@@ -1910,6 +1937,7 @@ function render() {
     $('milestones').querySelectorAll('[data-step]').forEach(li => { const done = Boolean(view.journey.completed[li.dataset.step]); li.classList.toggle('complete',done); li.querySelector('.check').textContent = done ? '✓' : '○'; });
     const opened = new Set(state.encounters.map(e => sourceIdOf(e.source))).size;
     $('session-mini').textContent = opened + ' passage' + (opened === 1 ? '' : 's') + ' opened · ' + view.counts.completedAttempts + ' completed response' + (view.counts.completedAttempts === 1 ? '' : 's');
+    if(selectedView==='vocabulary')vocab.refresh();
     renderSaved(); renderQueue(view); renderEvidence(); if(selectedView==='schedule') renderReviewAgenda();
     if (!view.reminders.enabled || view.activeAttempt || !view.nextPractice || view.reminders.quiet || view.reminders.reasons.some(r => ['snoozed','dismissal_cooldown'].includes(r))) invitationVisible = false;
     if (view.reminders.eligible && !invitationVisible && !storageConflict) {
@@ -2227,6 +2255,7 @@ function followLink({restoring=false} = {}){
   if ($('intro-deck').open) $('intro-deck').close();
   if(location.hash==='#schedule'){setView('schedule',false);return true;}
   const route=new URLSearchParams(location.hash.slice(1));
+  if(route.has('word')){setView('vocabulary',false);return true;}
   if(!route.has('read'))return false;
   const c=CASES.find(item=>item.id===route.get('read'));
   if(!c || (route.has('rev') && c.source.revision!==route.get('rev')) || (route.has('anchor') && c.source.anchor!==route.get('anchor'))){
@@ -2237,6 +2266,7 @@ function followLink({restoring=false} = {}){
   } else chooseCase(c,{focus:true});
   return true;
 }
+const vocab = createVocabulary({root:$('view-vocabulary'), cases:CASES, onPractice:c=>{if(chooseCase(c,{focus:true}))beginCheck(c);}, session:()=>({state,identity:sessionId,blocked:storageConflict})});
 const restored = await restoreOnLoad();
 refreshPassage(); renderCaseList(); setView(selectedView,false);
 if (!followLink({restoring:restored}) && !restored && !storageConflict) {

@@ -1,0 +1,200 @@
+[
+  [
+    "passage.en-river-bank",
+    "edge of a river",
+    "word",
+    "reader",
+    {
+      "en": "bank",
+      "ar": "ضفة نهر",
+      "zh-CN": "河岸",
+      "fr": "berge",
+      "ru": "берег реки",
+      "es": "orilla de un río",
+      "de": "Flussufer",
+      "it": "riva del fiume",
+      "ja": "川岸",
+      "ko": "강둑",
+      "pt": "margem de um rio",
+      "tr": "nehir kıyısı",
+      "sw": "ukingo wa mto",
+      "he": "גדת נהר"
+    }
+  ],
+  [
+    "reader.two-books",
+    "two books or volumes",
+    "expression",
+    "reader",
+    {
+      "en": "two books",
+      "ar": "كتابان",
+      "zh-CN": "两本",
+      "fr": "deux livres",
+      "ru": "две книги",
+      "es": "dos libros",
+      "de": "zwei Bücher",
+      "it": "due libri",
+      "ja": "二冊",
+      "ko": "두 권",
+      "pt": "dois livros",
+      "tr": "iki kitap",
+      "sw": "vitabu viwili",
+      "he": "שני ספרים"
+    }
+  ],
+  [
+    "passage.fr-negation",
+    "does not drink",
+    "expression",
+    "reader",
+    {
+      "en": "does not drink",
+      "ar": "لا تشرب",
+      "zh-CN": "不喝",
+      "fr": "ne boit pas",
+      "ru": "не пьёт",
+      "es": "no bebe",
+      "de": "trinkt nicht",
+      "it": "non beve",
+      "ja": "飲まない",
+      "ko": "마시지 않는다",
+      "pt": "não bebe",
+      "tr": "içmez",
+      "sw": "hanywi",
+      "he": "לא שותה"
+    }
+  ],
+  [
+    "passage.es-letter",
+    "a written letter",
+    "word",
+    "reader",
+    {
+      "en": "letter",
+      "ar": "رسالة",
+      "zh-CN": "信",
+      "fr": "lettre",
+      "ru": "письмо",
+      "es": "carta",
+      "de": "Brief",
+      "it": "lettera",
+      "ja": "手紙",
+      "ko": "편지",
+      "pt": "carta",
+      "tr": "mektup",
+      "sw": "barua",
+      "he": "מכתב"
+    }
+  ],
+  [
+    "passage.es-no-hay",
+    "there is no",
+    "expression",
+    "reader",
+    {
+      "en": "there is no",
+      "ar": "لا يوجد",
+      "zh-CN": "没有",
+      "fr": "il n’y a pas de",
+      "ru": "нет",
+      "es": "No hay",
+      "de": "es gibt kein",
+      "it": "non c’è",
+      "ja": "～はない",
+      "ko": "없다",
+      "pt": "não há",
+      "tr": "yok",
+      "sw": "hakuna",
+      "he": "אין"
+    }
+  ],
+  [
+    "reader.three-books",
+    "three books or volumes",
+    "expression",
+    "reader",
+    {
+      "en": "three books",
+      "ar": "ثلاثة كتب",
+      "zh-CN": "三本书",
+      "fr": "trois livres",
+      "ru": "три книги",
+      "es": "tres libros",
+      "de": "drei Bücher",
+      "it": "tre libri",
+      "ja": "三冊",
+      "ko": "책 세 권",
+      "pt": "três livros",
+      "tr": "üç kitap",
+      "sw": "vitabu vitatu",
+      "he": "שלושה ספרים"
+    }
+  ],
+  [
+    "passage.de-without",
+    "without",
+    "word",
+    "reader",
+    {
+      "en": "without",
+      "ar": "بدون",
+      "zh-CN": "没有",
+      "fr": "sans",
+      "ru": "без",
+      "es": "sin",
+      "de": "ohne",
+      "it": "senza",
+      "ja": "～なしで",
+      "ko": "없이",
+      "pt": "sem",
+      "tr": "olmadan",
+      "sw": "bila",
+      "he": "בלי"
+    }
+  ],
+  [
+    "reader.i-dont-drink",
+    "I do not drink",
+    "expression",
+    "reader",
+    {
+      "en": "I do not drink",
+      "ar": "لا أشرب",
+      "zh-CN": "我不喝",
+      "fr": "je ne bois pas",
+      "ru": "я не пью",
+      "es": "no bebo",
+      "de": "ich trinke nicht",
+      "it": "Non bevo",
+      "ja": "私は飲まない",
+      "ko": "나는 마시지 않는다",
+      "pt": "não bebo",
+      "tr": "içmem",
+      "sw": "sinywi",
+      "he": "אני לא שותה"
+    }
+  ],
+  [
+    "bridge.black-tea",
+    "black tea",
+    "word",
+    "reader",
+    {
+      "en": "black tea",
+      "ar": "شاي أسود",
+      "zh-CN": "红茶",
+      "fr": "thé noir",
+      "ru": "чёрный чай",
+      "es": "té negro",
+      "de": "Schwarztee",
+      "it": "tè nero",
+      "ja": "紅茶",
+      "ko": "홍차",
+      "pt": "chá preto",
+      "tr": "siyah çay",
+      "sw": "chai nyeusi",
+      "he": "תה שחור"
+    }
+  ]
+]

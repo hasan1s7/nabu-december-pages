@@ -38,3 +38,11 @@ The first command uses disposable browser storage and local static files. Pass `
 The session edge suite opens real tabs with isolated browser storage. It covers stale resets, live and interrupted checks, refused imports, source anchors, the keyboard-only introduction and all 31 passages. For Chromium run `NABU_CHROMIUM=/path/to/chromium python qa/check_session_edges.py`. With Playwright’s Firefox or WebKit installed, set `NABU_QA_BROWSER=firefox` or `NABU_QA_BROWSER=webkit`. Set `NABU_QA_BASE` to a hosted reader URL to exercise that deployment. The local suite starts a loopback server on a free port.
 
 In Read, select text and choose **Look up selection**. The authored clue opens only for its exact occurrence. Other selections report that a clue is unavailable. A lookup records assistance for its source occurrence. Only a completed check can add response evidence.
+
+## Word profiles
+
+Choose **Vocabulary**, or open **Word profile** under a passage. The language selector keeps the same sense and selected skill. The adjacent switch returns to the preceding language. The directory covers 900 word senses, 126 phrases and expressions, and nine additional reader senses in Arabic, Chinese, English, French, German, Hebrew, Italian, Japanese, Korean, Portuguese, Russian, Spanish, Swahili and Turkish. The original Water illustration remains accessible from its profile.
+
+Profiles read the current local reader session. Each independent recognition result must match the authored source, revision, exact occurrence, task and skill. Assisted responses, repeats and compound checks have their own history. Recall and production show “Not assessed” until suitable assessments exist. Hebrew and Swahili equivalents are authored drafts. The same-language neighbours use multilingual embedding similarity for 360 concepts and authored links where available elsewhere. Language switches create no learning events.
+
+Run `node qa/check_word_profiles.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_word_switch.py`. The builder accepts the connected Nabu source directory as its argument.

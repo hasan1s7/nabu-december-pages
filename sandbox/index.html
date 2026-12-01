@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Patrick’s sandbox · Nabu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4ef;color:#183d32;font:17px/1.5 system-ui,sans-serif}header{padding:16px 5vw;background:#193e34;color:white;font:24px Georgia,serif}
+form{margin:10vh auto;padding:clamp(20px,5vw,36px);max-width:420px;width:92%;background:#fffefa;border:1px solid #c6d1c8;border-radius:14px}
+h1{font:normal 41px/1.08 Georgia,serif;margin:22px 0}label,input{display:block;width:100%}input,button{font:inherit;border-radius:8px;padding:10px 14px;margin-top:6px}
+input{border:1px solid #9daf9e}button{border:0;background:#215541;color:white;cursor:pointer;margin-top:14px}a{color:#235741}p:empty{display:none}
+</style></head><body><header>nabu / studio</header>
+<form><a href="../">Back to Nabu</a><h1>Patrick’s sandbox</h1><label for="pass">Sandbox password</label>
+<input id="pass" type="password" autocomplete="current-password" maxlength="256" required><button>Open sandbox</button><p role="status"></p></form>
+<script>
+'use strict';
+const apiRoot='https://nabu-studio-handoffs.workspace-490678.chatgpt.site/api/';
+document.querySelector('form').onsubmit=async event=>{
+  event.preventDefault();
+  const form=event.currentTarget,button=form.querySelector('button'),message=form.querySelector('p');
+  button.disabled=true;message.textContent='Opening…';
+  try{
+    const login=await fetch(apiRoot+'login',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:form.querySelector('input').value}),credentials:'omit',cache:'no-store'});
+    if(!login.ok)throw Error((await login.json()).error || 'Sign-in failed.');
+    const {token}=await login.json();form.querySelector('input').value='';
+    const response=await fetch(apiRoot+'ui',{headers:{Authorization:'Bearer '+token},credentials:'omit',cache:'no-store'});
+    if(!response.ok)throw Error('The studio could not load. Try again.');
+    const studio=await response.json();
+    const body=new DOMParser().parseFromString(studio.html,'text/html').body;
+    document.body.replaceChildren(...Array.from(body.children).filter(el=>el.tagName!=='SCRIPT'));
+    const style=document.createElement('style');style.textContent=studio.css;document.head.querySelector('style')?.remove();document.head.append(style);
+    for(const src of studio.scripts){const script=document.createElement('script');script.textContent=src;document.body.append(script);script.remove();}
+    document.dispatchEvent(new CustomEvent('nabu-studio-open',{detail:token}));
+  }catch(e){message.textContent=e.message==='Failed to fetch'?'Could not reach the studio. Check your connection and try again.':e.message;}
+  finally{button.disabled=false;}
+};
+</script></body></html>

@@ -1,0 +1,9 @@
+.guide-row {padding:.5rem 0;border-block-end:1px solid var(--line, #ccd9d2)}
+.guide-row small {display:block;color:var(--muted, #536c63);margin-block-end:.25rem}
+.guide-text {line-height:1.8}
+.guide-text button {font-size:1.05rem;min-height:40px;padding:.2rem .45rem;border-color:transparent}
+.guide-text button[aria-pressed=true] {background:#d7eee2;border-color:#347258;box-shadow:inset 0 -2px #347258}
+
+.guide-text button{color:inherit;cursor:pointer;border:1px solid transparent;background:transparent;border-radius:.45rem;font-family:inherit}
+.guide-text button[aria-pressed=true]{background:#d7eee2;color:#133d30;border-color:#347258}
+.guide-text button:focus-visible{outline:2px solid #30775b;outline-offset:2px}

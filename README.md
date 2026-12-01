@@ -46,3 +46,35 @@ Choose **Vocabulary**, or open **Word profile** under a passage. The language se
 Profiles read the current local reader session. Each independent recognition result must match the authored source, revision, exact occurrence, task and skill. Assisted responses, repeats and compound checks have their own history. Recall and production show “Not assessed” until suitable assessments exist. Hebrew and Swahili equivalents are authored drafts. The same-language neighbours use multilingual embedding similarity for 360 concepts and authored links where available elsewhere. Language switches create no learning events.
 
 Run `node qa/check_word_profiles.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_word_switch.py`. The builder accepts the connected Nabu source directory as its argument.
+
+## Local map and aligned readings
+
+Run `python -m http.server 8000 --bind 127.0.0.1` in this folder and open
+`http://127.0.0.1:8000/#read=he-tea`. Choose **See the pieces**, then select
+**al p’nei**. Switch the language picker to **العربية** and select **على**.
+Open a fresh check to see earlier reading help in Evidence. From the same
+page open **See the Arabic example** for overlapping alignments, or
+**Vocabulary map** for the 3D catalog. The map uses fictional learner profiles.
+
+The 31 passage guides are keyed by the original revision, anchor and text.
+English meaning spans and romanized readings are authored. Other interface
+and phrase-gloss packs are draft M2M100-418M outputs with targeted editorial
+overrides. Phrase glosses can follow different orders or share source pieces.
+The Hebrew example includes 14 explicit alignments. Isolated word equivalents
+come from the existing sense catalog. Generated readings use pypinyin,
+pykakasi, Hangul romanization and letter transliteration. Arabic and Hebrew
+letter readings can omit short vowels. Latin-script sources have optional
+draft IPA generated with eSpeak NG for readers using another script.
+
+The learner-facing pages offer 14 interface languages. Technical messages and
+the wording of scored checks retain English where localized assessments are
+unavailable. The studio is a separate private application. None of the
+language packs needs a translation service at runtime.
+
+Run `node qa/check_alignments.mjs`, `node qa/check_start.mjs` and
+`node qa/check_word_profiles.mjs` for the data checks. With Playwright
+installed, run `python qa/check_aligned.py Aligned`, `python qa/check_reader.py`,
+`python qa/check_word_switch.py` and
+`python -m unittest discover -s qa -p check_session_edges.py`.
+Point NABU_CHROMIUM (or check_reader's --chromium flag) at your Chromium
+executable if using a system browser.

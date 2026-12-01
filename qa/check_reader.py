@@ -80,7 +80,11 @@ def check_intro(page, base, temp):
         page.locator(f'[name=motive][value={motive}]').check()
         page.locator("#intro-next").click()
         page.locator("#intro-target").select_option(target)
-        page.locator("#intro-known").fill(known)
+        page.locator("#intro-known").select_option("en")
+        for button in page.locator('[data-remove-known]').all():
+            button.click()
+        if "Arabic" in known or "العربية" in known:
+            page.locator("#intro-add-language").select_option("ar")
         page.locator("#intro-next").click()
         page.locator(f'[name=level][value={level}]').check()
         page.locator("#intro-next").click()
@@ -103,7 +107,7 @@ def check_intro(page, base, temp):
     assert page.evaluate("NabuLocal.getState().evidence.length") == 0
     assert page.evaluate("NabuLocal.getEvents().at(-1).event.type") == "help_opened"
     prefs = page.evaluate("NabuLocal.exportRecord().preferences")
-    assert prefs["known"] == ["Arabic","English"]
+    assert prefs["known"] == ["en","ar"]
     page.reload()
     expect(page.locator("#intro-deck")).to_be_hidden()
     assert page.evaluate("NabuLocal.exportRecord().preferences") == prefs
@@ -159,7 +163,7 @@ def check_intro(page, base, temp):
     page.goto(base + "#start")
     expect(page.locator("input[name=motive]:checked")).to_have_value("travel")
     page.locator("#intro-next").click()
-    expect(page.locator("#intro-known")).to_have_value("Arabic, English")
+    expect(page.locator("#intro-known")).to_have_value("en")
     page.keyboard.press("Escape")
     print("PASS preferences reopen, survive export/import and remain isolated to the restored learner session")
 
@@ -176,13 +180,13 @@ def check(chromium=None, url=None, previous=None, browser_name="chromium"):
                 str(path.relative_to(ROOT)): path
                 for root in [
                     ROOT,
-                    ROOT / "art",
+                    ROOT / "art", ROOT / "reading", ROOT / "locale", ROOT / "vocabulary-map",
                     ROOT / "sentences",
                     ROOT / "engine-lab", ROOT / "schedule", ROOT / "water", ROOT / "welcome", ROOT / "vocabulary",
                 ]
                 for path in root.iterdir()
                 if path.is_file()
-                and path.suffix in {".html", ".svg", ".css", ".json", ".js", ".mjs", ".jpg", ".ics"}
+                and path.suffix in {".html", ".svg", ".css", ".json", ".js", ".mjs", ".jpg", ".ics", ".bin"}
             }
 
             def asset(route):

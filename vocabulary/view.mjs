@@ -1,3 +1,4 @@
+import {wordGuide} from '../reading/profile.mjs';
 import {catalogIndex, profileEvidence, sourceHref, wordHref} from './model.mjs';
 
 const names={en:'English',ar:'العربية','zh-CN':'中文',fr:'Français',ru:'Русский',es:'Español',de:'Deutsch',it:'Italiano',ja:'日本語',ko:'한국어',pt:'Português',tr:'Türkçe',he:'עברית',sw:'Kiswahili'};
@@ -129,6 +130,7 @@ export function createVocabulary({root,cases,session,onPractice}) {
     get('swap').textContent=previousLang?'↔ '+(names[previousLang]||data.languages[previousLang]):'';
     get('swap').setAttribute('aria-label','Switch back to '+(data.languages[previousLang]||''));
     get('name').textContent=word.terms[lang] || word.sense;
+    wordGuide(get('reading'),id,lang,word.terms[lang]);
     get('name').lang=word.terms[lang]?lang:'en';get('name').dir='auto';
     get('meta').textContent=data.languages[lang]+' · '+word.sense+(word.terms[lang]?'':' · Translation unavailable');
     get('provenance').textContent=data.near[entry.id]?'Shipped multilingual graph · authored vocabulary.':'Authored vocabulary.';

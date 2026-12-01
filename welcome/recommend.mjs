@@ -40,7 +40,7 @@ export function englishListed(known) {
   return known.some(language => englishNames.has(language.toLocaleLowerCase()));
 }
 export function validPreferences(p, languages) {
-  return Boolean(p && Object.keys(p).length === 5 &&
+  return Boolean(p && ((!Object.hasOwn(p,'base') && Object.keys(p).length === 5) || (Object.keys(p).length === 6 && typeof p.base === 'string' && languages.some(l=>l.id===p.base) && Array.isArray(p.known) && p.known.includes(p.base))) &&
     languages.some(l => l.id === p.target) &&
     typeof p.motive === 'string' && Object.hasOwn(motives, p.motive) &&
     typeof p.level === 'string' && Object.hasOwn(levels, p.level) && typeof p.goal === 'string' && Object.hasOwn(goals, p.goal) &&
@@ -65,7 +65,7 @@ export function recommend(p, catalog, attempts = []) {
   let mode = p.goal;
   if (mode === 'check' && !fresh.length) mode = 'read';
   if (mode === 'read' && ['new', 'unsure'].includes(p.level) && p.goal !== 'check') mode = 'guided';
-  const sourceFirst = mode === 'guided' && p.known.length > 0 && !englishListed(p.known);
+  const sourceFirst = mode === 'guided' && !p.base && p.known.length > 0 && !englishListed(p.known);
   if (sourceFirst) mode = c.id.startsWith('picture-') ? 'picture' : 'read';
   const match = tags.includes(c.id);
   let reason = match ? 'Your interest points to ' + scenes[p.motive] + '.'
@@ -77,6 +77,6 @@ export function recommend(p, catalog, attempts = []) {
   const [label, baseInstruction] = actions[mode];
   let instruction = baseInstruction;
   if (mode === 'speak' && p.level === 'new') instruction = 'Start by saying the highlighted word, then read the line aloud. This speaking activity is unscored.';
-  if (mode === 'write' && p.level === 'new') instruction = 'Copy the line on paper. Change one detail to make it yours. This writing activity is unscored.';
+  if (mode === 'write' && p.level === 'new') instruction = 'Look at the reading and meaning first. Then try writing one part. Writing is unscored.';
   return {c, mode, label, instruction, reason};
 }

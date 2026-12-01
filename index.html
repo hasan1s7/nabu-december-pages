@@ -21,12 +21,12 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <link rel="stylesheet" href="./reader.css">
 <link rel="stylesheet" href="./welcome/deck.css">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./vocabulary/profile.css"></head>
+<link rel="stylesheet" href="./vocabulary/profile.css"><link rel="stylesheet" href="./reading/guide.css"></head>
 <body>
-<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-symbol" aria-hidden="true">n</span><span class="wordmark">nabu</span></div><div class="header-tools"><button id="import-session" class="quiet small">Import<span class="text-label"> session</span></button><button id="export-session" class="quiet small">Export<span class="text-label"> session</span></button><button id="reset" class="quiet small">Reset</button></div></div></header>
+<header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-symbol" aria-hidden="true">n</span><span class="wordmark">nabu</span></div><div class="header-tools"><select class="locale-control" data-interface-language aria-label="Menus and meanings"></select><button id="import-session" class="quiet small">Import<span class="text-label"> session</span></button><button id="export-session" class="quiet small">Export<span class="text-label"> session</span></button><button id="reset" class="quiet small">Reset</button></div></div></header>
 <main>
 <section class="hero reader-hero" aria-labelledby="reader-heading">
-<div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Open a picture to read its word in a sentence. Tap the word for a clue, then try it in a new passage.</p><a class="bridge-link" id="intro-entry" href="#start">Find my first step</a> <a class="profile-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./water/">Water word profile</a></div>
+<div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Open a picture to read its word in a sentence. Tap the word for a clue, then try it in a new passage.</p><a class="bridge-link" id="intro-entry" href="#start">Find my first step</a> <a class="profile-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./vocabulary-map/">Vocabulary map</a> <a class="profile-link" href="./water/">Water word profile</a></div>
 <div class="picture-collection" role="group" aria-label="Illustrated Mandarin passages"><button type="button" class="picture picture-water" data-picture="water" aria-label="Open the water passage"><img src="./art/water.svg" alt="" width="72" height="72"><span>Water</span></button><button type="button" class="picture picture-book" data-picture="book" aria-label="Open the book passage"><img src="./art/book.svg" alt="" width="72" height="72"><span>Book</span></button><button type="button" class="picture picture-house" data-picture="house" aria-label="Open the house passage"><img src="./art/house.svg" alt="" width="72" height="72"><span>House</span></button><button type="button" class="picture picture-sun" data-picture="sun" aria-label="Open the sun passage"><img src="./art/sun.svg" alt="" width="72" height="72"><span>Sun</span></button><button type="button" class="picture picture-bank" data-picture="bank" aria-label="Open the bank passage"><img src="./art/bank.svg" alt="" width="72" height="72"><span>Bank</span></button></div>
 </section>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
@@ -37,7 +37,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <section id="view-read" data-panel="read" aria-label="Reading workspace">
 <div class="workspace"><div class="reading-stack">
 <details class="panel passage-library"><summary>Browse passages <span class="catalog-size"><span id="catalog-total"></span> · <span id="language-total"></span></span></summary><div class="library-controls"><label class="control language-control">Language<select id="language-select" aria-label="Reading language"></select></label><label class="control search-wrap">Find a case<input id="case-search" type="search" placeholder="Search passages or clues" autocomplete="off"></label></div><div id="case-list" class="case-list"></div><p id="case-count" class="case-count"></p></details>
-<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><div id="reading-source" class="reading-source"></div></article>
+<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-tools"><button id="guide-toggle" type="button" aria-expanded="false" aria-controls="reading-guide">See the pieces</button><div id="reading-guide" hidden></div></div><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a class="profile-link" href="./reading/">See the Arabic example</a> <a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><div id="reading-source" class="reading-source"></div></article>
 <div class="panel queue-preview"><div class="callout"><div><h3 id="queue-preview-title">Practice stays optional.</h3><p id="queue-preview-description">Add a check when you want to come back to it.</p></div><button id="start-next" class="small" disabled>Try next due</button></div></div>
 </div><aside class="stack side-stack">
 <section class="panel context-panel" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title">The useful clue</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p>The passage comes first.</p><p class="small-copy">Tap the highlighted word, or select text in the passage to look it up.</p></div><div id="help-content" hidden><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section>
@@ -48,8 +48,8 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <section id="view-practice" data-panel="practice" hidden><div class="panel"><div class="spread section-head"><div><div class="eyebrow">A little, when you choose</div><h2>Your practice queue</h2><p class="small-copy" id="queue-summary"></p></div><button id="queue-start-next" class="primary">Try next due</button></div><div id="queue-rows" class="rows"></div><section class="settings" aria-label="Practice invitations"><label class="setting-toggle"><input id="reminders" type="checkbox"><span><strong>Invite me while this page is open</strong><span class="small-copy" style="display:block">Optional in-tab invitations. You can always start a check yourself.</span></span></label><div class="quiet-settings"><label class="control">Quiet from<input id="quiet-start" type="time" value="22:00"></label><label class="control">Until<input id="quiet-end" type="time" value="08:00"></label><button id="save-quiet-hours" class="small">Save quiet hours</button></div><p id="reminder-status" class="reminder-status"></p></section></div></section>
 <section id="view-evidence" data-panel="evidence" hidden><div class="section-head"><div class="eyebrow">Keep the evidence honest</div><h2>What your responses show</h2><p class="small-copy">Exact reading items, with assistance and exposure preserved. Journey levels describe activity, not language proficiency.</p></div><div class="stat-grid"><div class="stat"><strong id="fresh-correct">0</strong><span>Fresh unaided · correct</span></div><div class="stat"><strong id="fresh-incorrect">0</strong><span>Fresh unaided · incorrect</span></div><div class="stat"><strong id="help-responses">0</strong><span>Responses with help</span></div><div class="stat"><strong id="uncertain-missing">0</strong><span>Uncertain or unfinished</span></div></div><div class="stack"><section class="panel"><h3 style="margin-bottom:.8rem">Response history</h3><div class="table-wrap"><table><thead><tr><th>Reading check</th><th>Response</th><th>Help during check</th><th>Earlier exposure</th></tr></thead><tbody id="evidence-rows"></tbody></table></div><p id="evidence-empty" class="empty">No responses yet. A passage encounter, a save or an ignored invitation does not create a response.</p></section><div class="two-panels"><section class="panel"><h3>By language</h3><div class="table-wrap"><table><thead><tr><th>Language</th><th>Fresh unaided</th><th>With help</th><th>Repeat</th></tr></thead><tbody id="language-evidence"></tbody></table></div></section><section class="panel"><h3>What remains unknown</h3><p class="small-copy" style="margin-top:.8rem">These checks record reading responses. Listening, speaking and writing have no evidence here. A correct item does not establish proficiency or delayed retention.</p><p class="small-copy">Source help viewed before a check stays visible as prior context. Help during the response is recorded separately.</p><details style="margin-top:1rem"><summary>Activity record</summary><ol id="activity" class="activity"></ol></details></section></div></div></section>
 <section id="view-vocabulary" data-panel="vocabulary" hidden aria-label="Vocabulary">
-<div class="v-shell"><p id="v-status" role="status"></p><a id="v-recover" href="#word=food.water&amp;lang=en" hidden>Open vocabulary</a>
-<div id="v-content" hidden><div class="v-top"><div id="v-identity"><h2 id="v-name" dir="auto"></h2><p id="v-meta"></p></div><div class="v-switch"><label for="v-language">Word language</label><div><select id="v-language"></select><button id="v-swap" type="button" hidden></button></div></div></div>
+<div class="v-shell"><a class="profile-link" href="./vocabulary-map/">Explore the full vocabulary map</a><p id="v-status" role="status"></p><a id="v-recover" href="#word=food.water&amp;lang=en" hidden>Open vocabulary</a>
+<div id="v-content" hidden><div class="v-top"><div id="v-identity"><h2 id="v-name" dir="auto"></h2><div id="v-reading"></div><p id="v-meta"></p></div><div class="v-switch"><label for="v-language">Word language</label><div><select id="v-language"></select><button id="v-swap" type="button" hidden></button></div></div></div>
 <div class="v-layout"><figure><div class="v-map" id="v-map">
 <svg viewBox="0 0 360 240" aria-hidden="true"><g stroke="#63796c" opacity=".65"><path data-spoke="0" d="M180 130L61 40"/><path data-spoke="1" d="M180 130L300 42"/><path data-spoke="2" d="M180 130L64 198"/><path data-spoke="3" d="M180 130L300 198"/></g>
 <circle cx="180" cy="127" r="63" fill="#102b24" stroke="#52695b"/><g transform="rotate(-87 180 127)" fill="none" stroke-width="5" stroke-linecap="round">
@@ -76,12 +76,15 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Start a fresh local session?</h2><p class="reset-note">This clears the current page’s activity, saves and queue. Export first if you want to keep them.</p><div class="dialog-actions"><button id="confirm-reset" class="danger">Reset session</button><button id="cancel-reset" class="primary" autofocus>Keep this session</button><button id="export-before-reset">Export first</button></div></dialog>
 <dialog id="intro-deck" aria-labelledby="intro-title" aria-describedby="intro-description">
 <div class="intro-plate" aria-hidden="true"><div class="intro-still"><div class="intro-card back"><img id="intro-back" alt=""></div><div class="intro-card front"><img id="intro-front" alt=""></div></div></div>
-<div class="intro-body"><div class="intro-top"><span class="wordmark">nabu</span><button id="intro-skip" type="button" class="quiet small">Skip to reader</button></div>
+<div class="intro-body"><div class="intro-top"><span class="wordmark">nabu</span><select class="locale-control" data-interface-language aria-label="Menus and meanings"></select><button id="intro-skip" type="button" class="quiet small">Skip to reader</button></div>
 <div id="intro-progress" class="intro-progress" aria-hidden="true"></div><p id="intro-kicker" class="intro-kicker"></p>
 <h2 id="intro-title" tabindex="-1"></h2><p id="intro-description"></p>
 <form id="intro-form"><div id="intro-fields"></div><div class="intro-actions"><button type="button" id="intro-back-button">Back</button><button type="submit" class="primary" id="intro-next">Continue</button></div></form></div></dialog>
 <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-top"><h2 id="about-title">What runs here</h2><button id="close-about" class="quiet small">Close</button></div><div class="stack"><p>Contextual reading, separate saving and practice, a multi-item queue, in-tab invitations and exact passage return share one event record.</p><p>Export and restore replay that record. Imported counts and knowledge claims are never trusted. Closing an unfinished check preserves it as missing.</p><p>Browse passages by language or open one of the five illustrated Mandarin passages. The sentence bridge replays fictional evidence in a separate tab-scoped session. The Russian <em>Poor Folk</em> excerpt retains its source attribution.</p><p class="small-copy">No background notifications, social messages, other-app blocking or production Nabu connection. Reading data is kept in this browser unless you export it. Source links open their external website when clicked.</p></div></dialog>
 <script type="module">
+import {drawGuide,forPassage} from './reading/guide.mjs';
+import {translatedLines,phonetics,termFor} from './reading/terms.mjs';
+import {interfaceLanguage,chooseLanguage,script} from './locale/settings.mjs';
 import {createVocabulary} from './vocabulary/view.mjs';
 import {conceptFor,wordHref} from './vocabulary/model.mjs';
 import {passageSelection} from './selection.mjs';
@@ -1484,6 +1487,10 @@ let returnScroll = 0, invitationVisible = false, pendingImport = null, lastSeria
 let storageUnavailable = false, storageConflict = false, writing = false, restoredMessage = null;
 let renderInProgress = false, noticeTimer = null;
 
+window.addEventListener('nabu-language',()=>{if(!$('intro-deck').open && preferences?.base && preferences.base!==interfaceLanguage() && checkOwnership()){
+    const known=[interfaceLanguage(),...preferences.known.filter(c=>c!==interfaceLanguage())];
+    if(known.length<=16){preferences={...preferences,base:interfaceLanguage(),known};persist();}
+  }});
 function announce(text, error = false) {
   $('notice').textContent = text;
   $('notice').classList.toggle('error', error);
@@ -1602,12 +1609,14 @@ async function inspectStored(raw, explicitRecovery = false) {
   return {...snapshot, pausedAttempt:owner};
 }
 function adoptRestored(result, { preserveSelection = false } = {}) {
+  closeGuide();
   releaseCheck();
   pausedAttempt = result.pausedAttempt || '';
   generation++;
   if ($('exercise-dialog').open) $('exercise-dialog').close();
   state = result.state;
   preferences = (result.record?.envelope || result.envelope)?.preferences ?? null;
+  if(preferences?.base && preferences.base!==interfaceLanguage())chooseLanguage(preferences.base);
   sessionStart = result.record?.envelope?.config?.now ?? result.envelope?.config?.now ?? 0;
   sessionId = result.record?.envelope?.sessionId || result.envelope?.sessionId || uniqueId();
   sequence = state.eventLog.length;
@@ -1702,7 +1711,51 @@ function setView(view, save = true) {
     if (heading) { heading.tabIndex = -1; heading.focus(); }
   }
 }
+let guideCase = null, guideTicket = 0;
+function closeGuide(){
+  guideCase=null;guideTicket++;$('reading-guide').hidden=true;
+  $('guide-toggle').setAttribute('aria-expanded','false');$('guide-toggle').textContent='See the pieces';
+}
+async function paintGuide(){
+  const c=selectedCase, ticket=++guideTicket, line=forPassage(c);
+  if(!line || guideCase!==c)return;
+  let tr={};
+  if(interfaceLanguage()!=='en'){
+    try {tr=(await translatedLines())[c.id]||{};} catch {}
+  }
+  let ipa=null;
+  if(!line.pronunciation && script(c.language)!==script(interfaceLanguage())){
+    try {ipa=(await phonetics())[c.id];}catch{}
+  }
+  const base=interfaceLanguage(), sense=conceptFor(c);
+  if(base!=='en' && c.id!=='he-tea' && !sense.startsWith('reader.') && !sense.startsWith('passage.')){
+    const start=c.passage.before.length,end=start+c.passage.target.length;
+    let offset=0;
+    const focus=line.parts.findIndex(part=>{
+      const left=offset;offset+=part.length;
+      return left===start && left+part.trim().replace(/[.,。?!…]+$/u,'').length===end;
+    });
+    const index=line.translation.findIndex(t=>t.ids.length===1&&t.ids[0]===focus);
+    const English=await termFor(sense,'en').catch(()=>null);
+    const gloss=line.translation[index]?.text.toLowerCase().replace(/[.!?]+$/,'');
+    if(index>=0 && English?.toLowerCase()===gloss && tr[base]?.[index]){
+      const term=await termFor(sense,base).catch(()=>null);
+      if(term)tr={...tr,[base]:tr[base].map((row,i)=>i===index?{...row,text:term}:row)};
+    }
+  }
+  if(guideTicket!==ticket || guideCase!==c)return;
+  drawGuide($('reading-guide'),line,c.language,languageFor(c.language).dir,{translations:tr,target:c.passage.target,phonetic:ipa});
+  $('reading-guide').hidden=false;
+}
+$('guide-toggle').addEventListener('click',()=>{
+  if(guideCase===selectedCase){closeGuide();return;}
+  if(attemptId || !forPassage(selectedCase)||!emit('help_opened',{source:selectedCase.source,kind:'aligned_reading'}))return;
+  guideCase=selectedCase;$('guide-toggle').textContent='Hide the pieces';$('guide-toggle').setAttribute('aria-expanded','true');paintGuide();
+});
+window.addEventListener('nabu-language',()=>{paintGuide();if(selectedView==='vocabulary')vocab.open(new URLSearchParams(location.hash.slice(1)));});
 function refreshPassage() {
+  if(guideCase!==selectedCase)closeGuide();
+  $('guide-toggle').hidden=!forPassage(selectedCase);
   clearPassageSelection();
   const c = selectedCase, language = languageFor(c.language);
   $('intro-entry').textContent = preferences ? 'Change my first step' : 'Find my first step';
@@ -1917,7 +1970,7 @@ function renderEvidence() {
   $('activity').replaceChildren(...state.eventLog.slice(-60).reverse().map(r => {
     const li = document.createElement('li'), at = document.createElement('time'), text = document.createElement('span');
     at.textContent = new Date(r.event.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-    text.textContent = r.status === 'rejected' ? 'Rejected: ' + r.reason.replaceAll('_',' ') : labels[r.event.type] || r.event.type;
+    text.textContent = r.status === 'rejected' ? 'Rejected: ' + r.reason.replaceAll('_',' ') : r.event.kind==='aligned_reading' ? 'Opened the aligned reading' : labels[r.event.type] || r.event.type;
     if (r.status === 'rejected') text.className = 'rejected'; li.append(at,text); return li;
   }));
 }
@@ -2009,6 +2062,7 @@ function openCheck(c) {
     if (!chooseCase(c)) return;
   } else if (selectedCase.id !== c.id) { selectedCase = c; refreshPassage(); }
   setView('read');
+  closeGuide();
   returnScroll = window.scrollY;
   const id = sessionId + ':attempt:' + uniqueId();
   if (!emit('practice_offered', {item:c.item})) return;
@@ -2106,6 +2160,7 @@ function confirmImport() {
   announceAction('Imported session restored.');
 }
 function resetSession() {
+  closeGuide();
   const current = readStored();
   if (pausedAttempt || (!storageUnavailable && current !== lastSerialized)) {
     storageConflict = true; $('reset-dialog').close(); render();
@@ -2242,6 +2297,7 @@ const intro = createDeck({
   onLaunch(draft, pick) {
     if (!checkOwnership()) return;
     const prior = preferences;
+    if(draft.base!==interfaceLanguage())chooseLanguage(draft.base);
     preferences = structuredClone(draft);
     if (!chooseCase(pick.c, {focus:pick.mode !== 'check'})) { preferences = prior; return; }
     const route = new URLSearchParams({read:pick.c.id, rev:pick.c.source.revision, anchor:pick.c.source.anchor});
@@ -2282,5 +2338,5 @@ globalThis.NabuLocal = Object.freeze({ build:$('build-id').dataset.buildId || 'u
   getSelection:()=>({caseId:selectedCase.id,view:selectedView,language:selectedLanguage}),exportRecord:()=>structuredClone(envelope()) });
 
 </script>
-</body>
+<script type="module" src="./locale/interface.mjs"></script></body>
 </html>

@@ -1,0 +1,11 @@
+// Hand-edited navigation. The longer interface packs are machine translations.
+const keys=['Read','Saved','Practice','Evidence','Schedule','Vocabulary','Vocabulary map','Menus and meanings','See the pieces','Hide the pieces','Original','Latin reading','Meaning','Open word profile','Languages I already use','Continue','Try a new sentence','Back to reader','First language','Add another language','Find my first step'];
+const rows={
+ ar:'قراءة|المحفوظات|تدريب|سجل الإجابات|الجدول|المفردات|خريطة المفردات|لغة القوائم والمعاني|اعرض أجزاء العبارة|أخفِ الأجزاء|النص الأصلي|القراءة بالحروف اللاتينية|المعنى|افتح ملف الكلمة|اللغات التي أستخدمها|متابعة|جرّب جملة جديدة|العودة إلى القراءة|اللغة الأولى|أضف لغة أخرى|اختر خطوتي الأولى',
+ he:'קריאה|שמורים|תרגול|תוצאות|לוח זמנים|אוצר מילים|מפת אוצר המילים|שפת התפריטים והפירושים|הצגת חלקי המשפט|הסתרת החלקים|מקור|תעתיק לטיני|משמעות|פתיחת פרופיל המילה|השפות שאני משתמש בהן|המשך|לנסות משפט חדש|חזרה לקריאה|שפה ראשונה|הוספת שפה|בחירת צעד ראשון',
+ es:'Leer|Guardados|Practicar|Resultados|Calendario|Vocabulario|Mapa de vocabulario|Idioma de los menús y significados|Ver por partes|Ocultar las partes|Original|Lectura en alfabeto latino|Significado|Abrir ficha de la palabra|Idiomas que ya uso|Continuar|Probar otra frase|Volver a la lectura|Primer idioma|Añadir otro idioma|Elegir mi primer paso',
+ fr:'Lire|Enregistrés|Exercices|Résultats|Calendrier|Vocabulaire|Carte du vocabulaire|Langue des menus et des explications|Voir les groupes de sens|Masquer les groupes|Original|Lecture en alphabet latin|Sens|Ouvrir la fiche du mot|Langues que je pratique|Continuer|Essayer une autre phrase|Retour à la lecture|Première langue|Ajouter une langue|Choisir ma première étape',
+ zh:'阅读|已收藏|练习|学习记录|日程|词汇|词汇地图|菜单和释义语言|分段查看|收起分段|原文|拉丁字母注音|释义|查看词条|我使用的语言|继续|试读新句子|返回阅读|第一语言|添加语言|选择第一步',
+ ru:'Читать|Сохранённое|Практика|Результаты|Расписание|Словарь|Карта слов|Язык меню и пояснений|Разобрать по смыслу|Скрыть разбор|Оригинал|Чтение латиницей|Значение|Открыть карточку слова|Языки, которыми я пользуюсь|Продолжить|Попробовать новое предложение|Вернуться к чтению|Первый язык|Добавить язык|Выбрать первый шаг'
+};
+export const primary=Object.fromEntries(Object.entries(rows).map(([code,row])=>[code,Object.fromEntries(row.split('|').map((v,i)=>[keys[i],v]))]));

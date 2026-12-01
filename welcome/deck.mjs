@@ -1,4 +1,5 @@
-import {motives, levels, goals, recommend, englishListed} from './recommend.mjs';
+import {knownLanguages, shipped, chooseLanguage, interfaceLanguage, nativeName, languageSelect} from '../locale/settings.mjs';
+import {motives, levels, goals, recommend} from './recommend.mjs';
 
 const slides = [
   ['Motivation', 'What brings you here?', 'Read a passage, tap a word for a clue, then try it in a new sentence.', motives, 'motive'],
@@ -16,10 +17,6 @@ function element(tag, text, cls) {
   if (cls) el.className = cls;
   return el;
 }
-function knownList(text) {
-  const parts = text.normalize('NFC').split(/[,،、;；，]/u).map(x => x.trim()).filter(Boolean);
-  return parts.filter((s, i) => parts.findIndex(t => t.toLocaleLowerCase() === s.toLocaleLowerCase()) === i);
-}
 export function createDeck({languages, cases, getPreferences, getAttempts, onLaunch, onSkip}) {
   const footer = document.querySelector('.footer-links');
   if (footer && !footer.querySelector('a[href="./sandbox/"]')) {
@@ -28,7 +25,7 @@ export function createDeck({languages, cases, getPreferences, getAttempts, onLau
     footer.prepend(studio);
   }
   const dialog = $('intro-deck'), fields = $('intro-fields'), form = $('intro-form'), title = $('intro-title');
-  let page = 0, draft, pick, languageText = '';
+  let page = 0, draft, pick;
   function choices(data, key) {
     const group = element('fieldset', '', 'intro-choices');
     group.append(element('legend', slides[page][1], 'visually-hidden'));
@@ -50,14 +47,32 @@ export function createDeck({languages, cases, getPreferences, getAttempts, onLau
     target.value = draft.target || '';
     target.addEventListener('change', () => { draft.target = target.value; });
     const targetLabel = element('label', 'I want to learn'); targetLabel.htmlFor = target.id;
-    const known = element('input');
-    known.id = 'intro-known'; known.type = 'text'; known.maxLength = 300; known.dir = 'auto';
-    known.placeholder = 'e.g. Arabic, English'; known.value = languageText;
-    known.addEventListener('input', () => { languageText = known.value; known.setCustomValidity(''); });
-    const knownLabel = element('label', 'Languages I already use (optional)'); knownLabel.htmlFor = known.id;
-    const note = element('p', 'Include any languages, separated by commas. The reader currently gives clues in English.', 'intro-note');
-    note.id = 'intro-language-note'; known.setAttribute('aria-describedby', note.id);
-    fields.append(targetLabel, target, knownLabel, known, note);
+    const known = element('select'); known.id='intro-known';known.required=true;
+    const options=shipped;
+    languageSelect(known,options,draft.base||'','Select a language');
+    const knownLabel=element('label','Languages I already use');knownLabel.htmlFor=known.id;
+    const other=element('select');other.id='intro-add-language';
+    const otherLabel=element('label','Add another language');otherLabel.htmlFor=other.id;
+    const chosen=element('div','','intro-note');
+    function sync() {
+      languageSelect(other,[...new Set([...knownLanguages(),...draft.known])].filter(code=>!draft.known.includes(code)),'','Add another language');
+      other.disabled=draft.known.length>=16;
+      chosen.replaceChildren(...draft.known.map(code=>{
+        if(code===draft.base)return element('span',nativeName(code)+' ');
+        const remove=element('button',nativeName(code)+' ×');remove.type='button';
+        remove.setAttribute('aria-label','Remove '+nativeName(code));remove.dataset.removeKnown=code;remove.translate=false;
+        remove.addEventListener('click',()=>{draft.known=draft.known.filter(item=>item!==code);sync();});
+        return remove;
+      }));
+    }
+    known.addEventListener('change',()=>{
+      draft.base=known.value;
+      if(!draft.known.includes(draft.base) && draft.known.length>=16){known.value=draft.base=draft.known[0];return;}
+      draft.known=[...new Set([draft.base,...draft.known])];
+      chooseLanguage(draft.base);sync();
+    });
+    other.addEventListener('change',()=>{if(other.value)draft.known.push(other.value);sync();});
+    fields.append(targetLabel,target,knownLabel,known,element('small','Menus and meanings'),otherLabel,other,chosen);sync();
   }
   function result() {
     pick = recommend(draft, cases, getAttempts());
@@ -79,14 +94,11 @@ export function createDeck({languages, cases, getPreferences, getAttempts, onLau
     }
     source.append(element('p', pick.instruction));
     fields.append(source);
-    if (draft.known.length && !englishListed(draft.known)) {
-      fields.append(element('p', 'Clues and check questions are in English.', 'intro-note'));
-      if (pick.mode === 'check') {
-        const sourceFirst = element('button', 'Read the original passage first', 'intro-alternative');
-        sourceFirst.type = 'button';
-        sourceFirst.addEventListener('click', () => { dialog.close(); onLaunch(draft, {...pick, mode:'read'}); });
-        fields.append(sourceFirst);
-      }
+    if (pick.mode==='check'){
+      const sourceFirst=element('button','Read the original passage first','intro-alternative');
+      sourceFirst.type='button';
+      sourceFirst.addEventListener('click',()=>{dialog.close();onLaunch(draft,{...pick,mode:'read'});});
+      fields.append(sourceFirst);
     }
     $('intro-next').textContent = pick.label;
   }
@@ -116,7 +128,11 @@ export function createDeck({languages, cases, getPreferences, getAttempts, onLau
     if (dialog.open) return;
     const saved = getPreferences();
     draft = saved ? structuredClone(saved) : {motive:'', target:'', known:[], level:'', goal:''};
-    languageText = draft.known.join(', '); pick = null; page = 0;
+    // Migrate previously typed language names when the learner edits them.
+    const normalize=name=>shipped.find(code=>[code,nativeName(code),languages.find(l=>l.id===code)?.name].some(n=>n?.toLocaleLowerCase()===name.toLocaleLowerCase()))||name;
+    draft.known=[...new Set(draft.known.map(normalize))];
+    draft.base=draft.base || draft.known.find(code=>shipped.includes(code)) || '';
+    pick=null;page=0;
     dialog.showModal(); render();
   }
   function skip() { dialog.close(); onSkip(); }
@@ -125,12 +141,7 @@ export function createDeck({languages, cases, getPreferences, getAttempts, onLau
   $('intro-back-button').addEventListener('click', () => { if (page > 0) { page--; render(); } });
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (page === 1) {
-      draft.known = knownList(languageText);
-      if (draft.known.length > 16 || draft.known.some(s => s.length > 60 || /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(s))) {
-        const input = $('intro-known'); input.setCustomValidity('Use up to 16 language names, each 60 characters or fewer.'); input.reportValidity(); return;
-      }
-    }
+    if (page===1 && (!draft.base||!draft.known.includes(draft.base)))return;
     if (page < slides.length) { page++; render(); return; }
     if (pick) { dialog.close(); onLaunch(draft, pick); }
   });

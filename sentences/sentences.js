@@ -1,3 +1,4 @@
+import {showBridge} from '../reading/bridge.mjs';
 const card = document.querySelector('#card');
 const language = document.querySelector('#language');
 const scenario = document.querySelector('#scenario');
@@ -102,6 +103,7 @@ function draw(focus = false) {
     const translation = node('p',pack.translation,'translation'); translation.lang = pack.helpLanguage;
     card.append(translation);
     if (state.phase === 'help') {
+      const guide=node('div');card.append(guide);showBridge(guide,pack);
       const gloss=node('p',pack.target.meaning); gloss.lang=pack.helpLanguage; card.append(gloss);
       controls.append(action('return','Return to '+source.span.text,() => go('returned')));
     } else if (state.phase === 'returned') {
@@ -129,3 +131,5 @@ async function start() {
   save(); draw();
 }
 start().catch(error=>card.replaceChildren(node('p',error.message)));
+
+window.addEventListener('nabu-language',()=>{if(pack)draw();});

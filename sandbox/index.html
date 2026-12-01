@@ -9,13 +9,23 @@ h1{font:normal 41px/1.08 Georgia,serif;margin:22px 0}label,input{display:block;w
 input{border:1px solid #9daf9e}button{border:0;background:#215541;color:white;cursor:pointer;margin-top:14px}a{color:#235741}p:empty{display:none}
 </style></head><body><header>nabu / studio</header>
 <form><a href="../">Back to Nabu</a><h1>Patrick’s sandbox</h1><label for="pass">Sandbox password</label>
-<input id="pass" type="password" autocomplete="current-password" maxlength="256" required><button>Open sandbox</button><p role="status"></p></form>
+<input id="pass" type="password" autocomplete="current-password" maxlength="256" required><button>Open sandbox</button><p id="connection" role="status">Connecting to studio…</p><p id="login-result" role="status"></p></form>
 <script>
 'use strict';
 const apiRoot='https://nabu-studio-handoffs.workspace-490678.chatgpt.site/api/';
+async function checkConnection() {
+  const status=document.getElementById('connection');
+  try {
+    const response=await fetch(new URL('../health',apiRoot),{headers:{'X-Studio-Revision':'0'},credentials:'omit',cache:'no-store'});
+    const result=await response.json();
+    if(!response.ok||result.online!==true)throw Error();
+    status.textContent='Studio online';
+  }catch{status.textContent='Studio connection unavailable. You can retry with Open sandbox.';}
+}
+checkConnection();
 document.querySelector('form').onsubmit=async event=>{
   event.preventDefault();
-  const form=event.currentTarget,button=form.querySelector('button'),message=form.querySelector('p');
+  const form=event.currentTarget,button=form.querySelector('button'),message=form.querySelector('#login-result');
   button.disabled=true;message.textContent='Opening…';
   try{
     const login=await fetch(apiRoot+'login',{method:'POST',headers:{'Content-Type':'application/json'},

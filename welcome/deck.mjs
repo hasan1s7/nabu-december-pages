@@ -21,6 +21,12 @@ function knownList(text) {
   return parts.filter((s, i) => parts.findIndex(t => t.toLocaleLowerCase() === s.toLocaleLowerCase()) === i);
 }
 export function createDeck({languages, cases, getPreferences, getAttempts, onLaunch, onSkip}) {
+  const footer = document.querySelector('.footer-links');
+  if (footer && !footer.querySelector('a[href="./sandbox/"]')) {
+    const studio = element('a', 'Patrick’s sandbox');
+    studio.href = './sandbox/';
+    footer.prepend(studio);
+  }
   const dialog = $('intro-deck'), fields = $('intro-fields'), form = $('intro-form'), title = $('intro-title');
   let page = 0, draft, pick, languageText = '';
   function choices(data, key) {

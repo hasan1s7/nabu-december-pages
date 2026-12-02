@@ -48,3 +48,11 @@ Choose **Vocabulary**, or open **Word profile** under a passage. The language se
 Profiles read the current local reader session. Each independent recognition result must match the authored source, revision, exact occurrence, task and skill. Assisted responses, repeats and compound checks have their own history. Recall and production show “Not assessed” until suitable assessments exist. Hebrew and Swahili equivalents are authored drafts. The same-language neighbours use multilingual embedding similarity for 360 concepts and authored links where available elsewhere. Language switches create no learning events.
 
 Run `node qa/check_word_profiles.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_word_switch.py`. The builder accepts the connected Nabu source directory as its argument.
+
+## Media and source review pilot
+
+Open **Media & source review** from the reader entrance. A learner can immediately save a timed external source and open the provider link. A saved reading passage also has an optional purpose, practice goal and discovery origin. The reader records onboarding recommendations automatically. The queue counts independent discovery separately from recommended or unknown discovery.
+
+Patrick can combine voluntary reader exports in the same tab. Assign one consistent participant code per learner. A newer import under that code replaces the earlier snapshot. Source review uses distinct independent savers across segments, while lesson review uses distinct practice savers with the same written goal at the same segment. The adjustable threshold starts at three. A flag requests editorial review. Counts use currently saved segments and completed authored checks after saving. External media has no linked check. This local pilot has no shared account analytics or automatic catalog publication.
+
+Run `node qa/check_source_review.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_source_review.py Review`.

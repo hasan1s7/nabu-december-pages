@@ -2,6 +2,8 @@
 
 [Open the reader](https://hasan1s7.github.io/nabu-december-pages/) or [try the sentence bridge](https://hasan1s7.github.io/nabu-december-pages/sentences/).
 
+[Explore the 3D vocabulary map](https://nabu-vocabulary-map-1128.workspace-490678.chatgpt.site/index.html) or [follow Susan’s year](https://nabu-vocabulary-map-1128.workspace-490678.chatgpt.site/susan.html). The [runnable backend and frontend](integrations/pilot-map/) use the same pilot data and handler as the hosted replay.
+
 The reader includes 31 passages in 14 languages. Select Water, Book, House, Sun or Bank to open an illustrated Mandarin passage, with the source word selected and the contextual clue recorded. Browse passages, saved items, practice and evidence are available below the pictures. The five original OpenMoji SVGs and their attribution are in [art](art/).
 
 The sentence bridge replays the verified sentence-level decisions from backend revision `842b2be50854bd3777b07bf7fd55c945f1b74fd2`. Change Susan’s starting evidence or language direction. Help and return precede the fresh recognition check. Each answer leads to its recorded outcome and the original span. The fictional replay resumes within its tab. The public release contains synthetic fixture outputs only. The reader keeps its own browser-local evidence, saves and portable session exports.

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#103f35"><meta name="description" content="Rotate the Chinese pilot graph and follow one fictional learner from her first clue to a year of practice."><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'none'"><title>Susan’s vocabulary map · Nabu</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/susan.css"></head>
+<body><header><a class="brand" href="/index.html">nabu</a><nav aria-label="Nabu"><a href="/index.html">Vocabulary map</a> · <a href="https://hasan1s7.github.io/nabu-december-pages/">Reader</a></nav></header>
+<main><p class="eyebrow">Chinese pilot 0.8 · Fictional learner</p><h1>Susan’s vocabulary map</h1>
+<p class="intro">Follow one word from a familiar sentence into a year of practice. Pick a point in time to see what Susan has demonstrated.</p>
+<nav id="stages" aria-label="Susan’s timeline">
+<button data-stage="start">Start</button><button data-stage="help">Open a clue</button><button data-stage="check">First check</button><button data-stage="week">Week</button><button data-stage="month">Month</button><button data-stage="year">Year</button></nav>
+<p id="status" role="status">Loading the pilot…</p>
+<div class="layout" id="explorer" hidden><section class="mapbox" aria-label="Chinese pilot graph"><div class="viewport"><div class="maphead"><div><span class="eyebrow">Explored</span><strong id="count"></strong></div><div class="tools"><button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button><button id="fit">Reset view</button></div></div>
+<canvas role="img" id="map" tabindex="0" aria-label="3D graph. Drag or use arrow keys to rotate. Use plus and minus to zoom. Choose any node from the list below."></canvas><div id="labels" class="spatial-labels"></div>
+<div class="legend"><span><i></i>Explored</span><span><i class="ring"></i>On the map</span></div></div>
+<div class="ladder"><div class="ladder-title"><span>Exercise ladder</span><strong id="ladder-target" lang="zh-CN"></strong></div><div id="dimensions"></div></div>
+<div class="mapfoot">Drag to rotate · Pinch or scroll to zoom · Arrow keys to orbit</div></section>
+<aside><p id="stamp" class="eyebrow"></p><h2 id="story"></h2><p id="narrative"></p><div class="sentence"><span lang="zh-CN"><mark>谢谢</mark>老师。</span><small>Xièxie lǎoshī. · Thank you, teacher.</small></div><p id="why"></p>
+<label for="node">Inspect a node</label><select id="node"></select>
+<div id="node-title"></div><p id="translation"></p><p id="next"></p>
+<details id="proof"><summary>Show the records</summary><div id="records"></div></details>
+<details><summary>Follow a connection</summary><div id="neighbors"></div></details>
+</aside></div>
+<details class="method"><summary>How to read this map</summary><p>All 206 nodes and 424 links come from Patrick’s Chinese pilot. The original graph layout fixes each node’s horizontal and vertical position. Depth groups terms, sentences, roots and other node types. A filled dot means Susan has explored that part of the map.</p><p>The ladder shows correct / attempted on fresh, single-target, unaided checks. A clue, save or visit adds no check. Susan’s history and visit dates are fictional. Her recognition of 谢谢 is specific to reading it in context.</p><p><a href="https://hasan1s7.github.io/nabu-december-pages/sentences/">Try the sentence bridge</a></p></details>
+<noscript>Please enable JavaScript to rotate the map and read the replay.</noscript></main><script type="module" src="/susan.mjs"></script></body></html>

@@ -90,3 +90,11 @@ Choose a passage in any of the 14 bundled languages from the reader entrance. Al
 Each pack declares its language and gloss language, a stable ID, a revision, patterns, sources and readings. Each source’s pieces concatenate verbatim. The translation lists phrases in display order and points to zero or more source-piece indices. Source pieces with no direct translation can remain unreferenced. Each reading binds a term sense and pattern to one source and its selected piece indices. Update the revision when the authored content changes. Optional `queries` and `features` supply search aliases. A pack can add `questionFrames` containing `{language}`, `{feature}` and `{term}` in any order, and `languageNames` for localized names. Uncovered questions return an empty result.
 
 Run `node --test qa/check_grammar.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_grammar_reader.py Grammar` to replay the grammar cases and browser walkthroughs.
+
+## Media and source review pilot
+
+Open **Media & source review** from the reader entrance. A learner can immediately save a timed external source and open the provider link. A saved reading passage also has an optional purpose, practice goal and discovery origin. The reader records onboarding recommendations automatically. The queue counts independent discovery separately from recommended or unknown discovery.
+
+Patrick can combine voluntary reader exports in the same tab. Assign one consistent participant code per learner. A newer import under that code replaces the earlier snapshot. Source review uses distinct independent savers across segments, while lesson review uses distinct practice savers with the same written goal at the same segment. The adjustable threshold starts at three. A flag requests editorial review. Counts use currently saved segments and completed authored checks after saving. External media has no linked check. This local pilot has no shared account analytics or automatic catalog publication.
+
+Run `node qa/check_source_review.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_source_review.py Review`.

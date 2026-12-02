@@ -44,3 +44,9 @@ body:has(#exercise-dialog[open]) .reader-hero{visibility:hidden}
 .passage-picker select{width:100%;min-width:0;font:inherit}
 .passage-picker label{font-size:.85rem;font-weight:650}
 .passage-picker button{justify-self:start;margin-top:.25rem}
+#source-review-dialog{width:min(42rem,95vw);max-height:88vh;overflow:auto;border:1px solid var(--line);border-radius:1rem;padding:1.2rem;color:var(--ink);background:var(--paper)}
+#source-review-dialog::backdrop{background:#16392c88}
+#source-review-dialog details,#review-queue article,#why-saved{margin:.8rem 0;padding:.8rem;border:1px solid var(--line);border-radius:.65rem}
+#source-review-dialog label,#save-reason label{display:grid;gap:.2rem;margin:.4rem 0}
+#source-review-dialog input,#source-review-dialog select,#save-reason select{max-width:100%;min-width:0;font:inherit}
+#review-queue article{overflow-wrap:anywhere}

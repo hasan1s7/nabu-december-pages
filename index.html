@@ -27,7 +27,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <main>
 <section class="hero reader-hero" aria-labelledby="reader-heading">
 <div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Choose a passage in your language. Tap a word for a clue or explore how the sentence works.</p><a class="bridge-link" id="intro-entry" href="#start">Find my first step</a> <a class="profile-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./vocabulary-map/">Vocabulary map</a> <a class="profile-link" href="./water/">Water word profile</a></div>
-<div class="passage-picker"><label for="entry-language">Passage language</label><select id="entry-language"></select><label for="entry-passage">Passage</label><select id="entry-passage"></select><button type="button" id="entry-open">Open passage</button></div>
+<div class="passage-picker"><label for="entry-language">Passage language</label><select id="entry-language"></select><label for="entry-passage">Passage</label><select id="entry-passage"></select><button type="button" id="entry-open">Open passage</button><button type="button" id="open-source-review">Media &amp; source review</button></div>
 </section>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <div id="storage-conflict" class="banner" hidden><strong id="conflict-title">This session changed in another tab.</strong><p class="small-copy" id="conflict-detail">Your work here is paused so neither version is overwritten.</p><div class="actions"><button id="conflict-export" class="small">Export this tab</button><button id="conflict-reload" class="small primary">Load saved session</button></div></div>
@@ -37,7 +37,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <section id="view-read" data-panel="read" aria-label="Reading workspace">
 <div class="workspace"><div class="reading-stack">
 <details class="panel passage-library"><summary>Browse passages <span class="catalog-size"><span id="catalog-total"></span> · <span id="language-total"></span></span></summary><div class="library-controls"><label class="control language-control">Language<select id="language-select" aria-label="Reading language"></select></label><label class="control search-wrap">Find a case<input id="case-search" type="search" placeholder="Search passages or clues" autocomplete="off"></label></div><div id="case-list" class="case-list"></div><p id="case-count" class="case-count"></p></details>
-<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><section class="context-panel inline-clue" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title" tabindex="-1">In this sentence</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p class="small-copy">Tap the highlighted word, or select text in the passage to look it up.</p></div><div id="help-content" hidden><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section><div class="reading-tools"><button id="guide-toggle" type="button" aria-expanded="false" aria-controls="reading-guide">See the pieces</button><button id="grammar-open" type="button" aria-haspopup="dialog">Look up grammar</button><div id="reading-guide" hidden></div></div><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a class="profile-link" href="./reading/">See the Arabic example</a> <a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><div id="reading-source" class="reading-source"></div></article>
+<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><section class="context-panel inline-clue" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title" tabindex="-1">In this sentence</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p class="small-copy">Tap the highlighted word, or select text in the passage to look it up.</p></div><div id="help-content" hidden><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section><div class="reading-tools"><button id="guide-toggle" type="button" aria-expanded="false" aria-controls="reading-guide">See the pieces</button><button id="grammar-open" type="button" aria-haspopup="dialog">Look up grammar</button><div id="reading-guide" hidden></div></div><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a class="profile-link" href="./reading/">See the Arabic example</a> <a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><details id="why-saved" hidden><summary>Why I saved this (optional)</summary><form id="save-reason"><label>Here for the content or practicing something? <select name="intent"><option value="unknown">Prefer to skip</option><option value="interest">Here for the content</option><option value="practice">Practicing a skill</option><option value="both">Both</option></select></label><label>Practice goal (optional)<input name="goal" maxlength="120" placeholder="e.g. recognize letter names"></label><label>How did you find it? <select name="origin"><option value="unknown">Unspecified</option><option value="independent">Found independently</option><option value="recommended">Recommended by Nabu</option></select></label><button>Keep my answer</button></form></details><div id="reading-source" class="reading-source"></div></article>
 <section class="panel"><h3>Illustrated Mandarin passages</h3><div class="picture-collection" role="group" aria-label="Illustrated Mandarin passages"><button type="button" class="picture picture-water" data-picture="water" aria-label="Open the water passage"><img src="./art/water.svg" alt="" width="72" height="72"><span>Water</span></button><button type="button" class="picture picture-book" data-picture="book" aria-label="Open the book passage"><img src="./art/book.svg" alt="" width="72" height="72"><span>Book</span></button><button type="button" class="picture picture-house" data-picture="house" aria-label="Open the house passage"><img src="./art/house.svg" alt="" width="72" height="72"><span>House</span></button><button type="button" class="picture picture-sun" data-picture="sun" aria-label="Open the sun passage"><img src="./art/sun.svg" alt="" width="72" height="72"><span>Sun</span></button><button type="button" class="picture picture-bank" data-picture="bank" aria-label="Open the bank passage"><img src="./art/bank.svg" alt="" width="72" height="72"><span>Bank</span></button></div></section>
 <div class="panel queue-preview"><div class="callout"><div><h3 id="queue-preview-title">Practice stays optional.</h3><p id="queue-preview-description">Add a check when you want to come back to it.</p></div><button id="start-next" class="small" disabled>Try next due</button></div></div>
 </div><aside class="stack side-stack">
@@ -82,6 +82,10 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <h2 id="intro-title" tabindex="-1"></h2><p id="intro-description"></p>
 <form id="intro-form"><div id="intro-fields"></div><div class="intro-actions"><button type="button" id="intro-back-button">Back</button><button type="submit" class="primary" id="intro-next">Continue</button></div></form></div></dialog>
 <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-top"><h2 id="about-title">What runs here</h2><button id="close-about" class="quiet small">Close</button></div><div class="stack"><p>Contextual reading, separate saving and practice, a multi-item queue, in-tab invitations and exact passage return share one event record.</p><p>Export and restore replay that record. Imported counts and knowledge claims are never trusted. Closing an unfinished check preserves it as missing.</p><p>Browse passages by language or open one of the five illustrated Mandarin passages. The sentence bridge replays fictional evidence in a separate tab-scoped session. The Russian <em>Poor Folk</em> excerpt retains its source attribution.</p><p class="small-copy">No background notifications, social messages, other-app blocking or production Nabu connection. Reading data is kept in this browser unless you export it. Source links open their external website when clicked.</p></div></dialog>
+<dialog id="source-review-dialog" aria-labelledby="review-title"><button id="close-source-review">Return to reader</button><h2 id="review-title">Media &amp; source review</h2>
+<details open><summary>Save a moment from media</summary><form id="media-segment"><label>Source link<input required type="url" name="url" maxlength="1500"></label><label>Title<input required name="title" maxlength="150"></label><label>Source language tag<input required name="language" placeholder="e.g. ar, es, zh-Hant" maxlength="64"></label><label>Start (seconds)<input name="start" type="number" min="0" max="604799" value="0" required></label><label>End (seconds)<input name="end" type="number" min="1" max="604800" required></label><label>Why save it?<select name="intent"><option value="unknown">Prefer to skip</option><option value="interest">Here for the content</option><option value="practice">Practicing a skill</option><option value="both">Both</option></select></label><label>Practice goal (optional)<input name="goal" maxlength="120"></label><label>Discovery<select name="origin"><option value="unknown">Unspecified</option><option value="independent">Found independently</option><option value="recommended">Recommended by Nabu</option></select></label><button>Save segment</button></form><p id="media-message" role="status"></p></details>
+<h3>Patrick’s review queue</h3><p>Local pilot. Each participant contributes one current snapshot. External media opens at the provider and has no linked assessment yet.</p><label>Threshold for independent source finders or savers naming the same segment goal<input id="review-threshold" type="number" min="1" max="10000" value="3"></label>
+<details><summary>Combine participant exports</summary><p>Ask participating learners to export their reader session. Use a consistent code for each person. Imported summaries stay in this tab until reload.</p><form id="review-import"><label>Participant code<input required maxlength="64" name="participant"></label><label>Reader export<input required name="file" type="file" accept=".json,application/json"></label><button>Load snapshot</button></form><p id="review-import-status" role="status"></p></details><p id="review-cohort"></p><div id="review-queue"></div></dialog>
 <dialog id="grammar-dialog" aria-labelledby="grammar-title">
   <header><h2 id="grammar-title">Grammar lookup</h2><button type="button" id="grammar-return">Return to reader</button></header>
   <form id="grammar-search">
@@ -103,6 +107,8 @@ import {interfaceLanguage,chooseLanguage,script} from './locale/settings.mjs';
 import {createVocabulary} from './vocabulary/view.mjs';
 import {conceptFor,wordHref} from './vocabulary/model.mjs';
 import {passageSelection,restorePassageSelection} from './selection.mjs';
+import {setupSourceReview} from './reading/source-review-view.mjs';
+import {validIntent,validMedia,recordedOrigin} from './reading/source-review.mjs';
 import {grammarExplorer} from './reading/grammar-view.mjs';
 import {grammarBinding,validGrammarBinding,boundTo,rangesFor} from './reading/grammar.mjs';
 import {createDeck} from './welcome/deck.mjs';
@@ -253,6 +259,14 @@ function processEvent(state, event) {
         return processEvent(state,{...event,type:'help_opened',kind:'grammar_' + event.detail});
       }
       return null;
+    }
+    case 'media_saved': return !state.activeAttemptId && validMedia(event) ? null : 'invalid_media_segment';
+    case 'save_intent': {
+      const error=sourceError(state,event.source);
+      if(error)return error;
+      const saved=state.saves[sourceKey(event.source)];
+      if(!saved?.saved || !validIntent(event))return 'invalid_save_intent';
+      Object.assign(saved,{intent:event.intent,origin:event.origin,goal:event.goal||''});return null;
     }
     case 'save': {
       const error = sourceError(state, event.source);
@@ -1260,7 +1274,8 @@ const FORBIDDEN=new Set(['__proto__','prototype','constructor']);
 const BASE=['id','type','at'];
 const FIELDS={
   grammar_lookup:['binding','detail','source'], conversation_use:['binding'],
-  source_opened:['source'], help_opened:['source','attemptId','kind'], save:['source','saved'],
+  save_intent:['source','intent','origin','goal'], media_saved:['url','title','language','start','end','intent','origin','goal'],
+  source_opened:['source','origin'], help_opened:['source','attemptId','kind'], save:['source','saved'],
   practice_added:['item','dueAt'], practice_rescheduled:['item','dueAt'], practice_removed:['item'], practice_offered:['item'],
   practice_opened:['item','attemptId'], practice_answered:['item','attemptId','response','responseState'],
   practice_skipped:['attemptId','item'], practice_abandoned:['attemptId','item'], return_to_source:['attemptId','source'],
@@ -1410,6 +1425,7 @@ function validateEventRecord(entry,index,catalog,now,exportedAt){
     if (event.source && (event.source.language!==event.binding.language || catalog.sources.get(sid(event.source))?.text!==event.binding.sentence))
       fail('catalog_source_mismatch','The grammar occurrence does not match this passage.',index);
   }
+  if(event.type==='source_opened' && own(event,'origin') && event.origin!=='recommended')fail('invalid_origin','Unknown reader entry origin.',index);
   const violations=eventCatalogViolations(event,catalog);
   // Rejected mismatch records may survive only as rejected evidence of a failed action.
   // The subsequent replay must reproduce the exact rejection without mutating state.
@@ -1804,6 +1820,8 @@ function fillEntry(language, preferred) {
   if (preferred) $('entry-passage').value=preferred;
 }
 function refreshPassage() {
+  if ($('why-saved').dataset.passage!==selectedCase.id) $('why-saved').open=false;
+  $('why-saved').dataset.passage=selectedCase.id;
   $('entry-language').value=selectedCase.language;
   fillEntry(selectedCase.language,selectedCase.id);
   if(guideCase!==selectedCase)closeGuide();
@@ -1844,9 +1862,9 @@ function refreshPassage() {
   if (c.sourceUrl) { const a = document.createElement('a'); a.href = c.sourceUrl; a.textContent = c.sourceLabel; a.target = '_blank'; a.rel = 'noopener noreferrer'; source.append(a); }
   else source.textContent = c.sourceLabel || 'Authored example for this local reading build.';
 }
-function chooseCase(c, { focus = false, preserveScroll = false } = {}) {
+function chooseCase(c, { focus = false, preserveScroll = false, recommended = false } = {}) {
   if (!c || attemptId || !checkOwnership()) return false;
-  if (!emit('source_opened', { source: c.source })) return false;
+  if (!emit('source_opened', { source: c.source,...(recommended && {origin:'recommended'}) })) return false;
   grammar.close();
   const link = new URLSearchParams(location.hash.slice(1));
   if(link.has('read') && link.get('read')!==c.id) history.replaceState(null,'',location.pathname + location.search);
@@ -2023,7 +2041,7 @@ function renderEvidence() {
       attempts.filter(a => a.source.language === l.id && a.status === 'completed' && a.repeated).length];
     values.forEach(v => { const td = document.createElement('td'); td.textContent = String(v); tr.append(td); }); return tr;
   }));
-  const labels = {grammar_lookup:'Grammar lookup',conversation_use:'Self-reported conversation use',source_opened:'Opened a passage',help_opened:'Opened a clue',save:'Changed a save',practice_added:'Added to practice',practice_removed:'Removed from practice',practice_rescheduled:'Changed a review time',practice_offered:'Offered a reading check',practice_opened:'Opened a reading check',practice_answered:'Recorded a response',practice_skipped:'Skipped a check',practice_abandoned:'Kept an unfinished check',return_to_source:'Returned to the source',reminder_opt_in:'Changed invitations',reminder_snooze:'Snoozed invitations',reminder_dismiss:'Dismissed an invitation',reminder_presented:'Showed an in-tab invitation'};
+  const labels = {save_intent:'Recorded reason for saving',media_saved:'Saved a media segment',grammar_lookup:'Grammar lookup',conversation_use:'Self-reported conversation use',source_opened:'Opened a passage',help_opened:'Opened a clue',save:'Changed a save',practice_added:'Added to practice',practice_removed:'Removed from practice',practice_rescheduled:'Changed a review time',practice_offered:'Offered a reading check',practice_opened:'Opened a reading check',practice_answered:'Recorded a response',practice_skipped:'Skipped a check',practice_abandoned:'Kept an unfinished check',return_to_source:'Returned to the source',reminder_opt_in:'Changed invitations',reminder_snooze:'Snoozed invitations',reminder_dismiss:'Dismissed an invitation',reminder_presented:'Showed an in-tab invitation'};
   $('activity').replaceChildren(...state.eventLog.slice(-60).reverse().map(r => {
     const li = document.createElement('li'), at = document.createElement('time'), text = document.createElement('span');
     at.textContent = new Date(r.event.at).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
@@ -2040,6 +2058,7 @@ function render() {
     $('saved-badge').textContent = view.counts.savedSources;
     $('queue-badge').textContent = view.counts.queuedItems;
     const saved = isSaved(selectedCase), queued = isQueued(selectedCase);
+    $('why-saved').hidden=!saved;
     $('save').textContent = saved ? 'Saved · remove' : 'Save passage'; $('save').setAttribute('aria-pressed', String(saved));
     $('add-practice').textContent = queued ? 'Queued · remove' : 'Add to practice'; $('add-practice').setAttribute('aria-pressed', String(queued));
     $('journey-level').textContent = view.journey.level;
@@ -2291,7 +2310,22 @@ $('selected-word').addEventListener('click', event => {
 $('close-help').addEventListener('click',() => { if (!emit('return_to_source',{source:selectedCase.source})) return; helpVisible = false; refreshPassage(); if (innerWidth <= 760) $('selected-word').scrollIntoView({block:'center',inline:'nearest',behavior:'auto'}); $('selected-word').focus({preventScroll:true}); announceAction('Back at the same occurrence.'); });
 $('try-check').addEventListener('click',() => beginCheck());
 $('start-next').addEventListener('click',beginNext); $('queue-start-next').addEventListener('click',beginNext); $('accept-invitation').addEventListener('click',beginNext);
-$('save').addEventListener('click',() => { const saved = isSaved(selectedCase); if (emit('save',{source:selectedCase.source,saved:!saved})) announceAction(saved ? 'Save removed. Practice is unchanged.' : 'Passage saved. Practice is unchanged.'); });
+function fillReason(){
+  const saved=state.saves[sourceIdOf(selectedCase.source)],fields=$('save-reason').elements;
+  fields.goal.value=saved?.goal||'';fields.intent.value=saved?.intent||'unknown';const origin=recordedOrigin(state,selectedCase.source);fields.origin.value=origin||saved?.origin||'unknown';fields.origin.disabled=origin==='recommended';
+}
+$('why-saved').querySelector('summary').onclick=()=>{if(!$('why-saved').open)fillReason();};
+$('save').onclick=()=>{
+  const saved=isSaved(selectedCase);
+  if(!emit('save',{source:selectedCase.source,saved:!saved}))return;
+  $('why-saved').open=!saved;fillReason();announceAction(saved?'Save removed.':'Passage saved.');
+};
+$('save-reason').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  if(emit('save_intent',{source:selectedCase.source,intent:f.get('intent'),origin:recordedOrigin(state,selectedCase.source)||f.get('origin'),goal:f.get('goal').trim()})){
+    $('why-saved').open=false;announceAction('Saved your reason.');
+  }
+};
 $('add-practice').addEventListener('click',() => { const queued = isQueued(selectedCase); if (emit(queued?'practice_removed':'practice_added',{item:selectedCase.item})) announceAction(queued ? 'Removed from practice. Your save is unchanged.' : 'Added to practice. Your save is unchanged.'); });
 $('answer-form').addEventListener('submit',event => { event.preventDefault(); const response = new FormData(event.currentTarget).get('meaning'); if (!response) { $('attempt-condition').textContent = 'Choose an interpretation, select Not sure, or skip.'; return; } finishAnswer(String(response)); });
 $('need-hint').addEventListener('click',() => { if (!attemptId || submitted || !$('exercise-hint').hidden) return; if (emit('help_opened',{source:attemptCase.source,attemptId,kind:'item_clue'})) { $('exercise-hint').hidden=false; $('need-hint').textContent='Clue shown'; $('need-hint').setAttribute('aria-expanded','true'); $('attempt-condition').textContent='Help during this response is now recorded.'; } });
@@ -2362,7 +2396,7 @@ const intro = createDeck({
     const prior = preferences;
     if(draft.base!==interfaceLanguage())chooseLanguage(draft.base);
     preferences = structuredClone(draft);
-    if (!chooseCase(pick.c, {focus:pick.mode !== 'check'})) { preferences = prior; return; }
+    if (!chooseCase(pick.c, {focus:pick.mode !== 'check',recommended:true})) { preferences = prior; return; }
     const route = new URLSearchParams({read:pick.c.id, rev:pick.c.source.revision, anchor:pick.c.source.anchor});
     history.replaceState(null, '', '#' + route);
     if (['guided','picture'].includes(pick.mode)) showHelp();
@@ -2423,6 +2457,8 @@ for (const l of LANGUAGE_REGISTRY) if (CASES.some(c=>c.language===l.id))
   $('entry-language').add(new Option(l.nativeName+' · '+l.name,l.id));
 $('entry-language').onchange=()=>fillEntry($('entry-language').value);
 $('entry-open').onclick=()=>chooseCase(CASES.find(c=>c.id===$('entry-passage').value),{focus:true});
+setupSourceReview({session:()=>({id:sessionId,state}),cases:CASES,emit,allowed:()=>!attemptId&&checkOwnership(),
+  restore:input=>restoreSessionEnvelope(input,{catalog:sessionCatalog,now:Date.now(),recoverActive:false})});
 const restored = await restoreOnLoad();
 refreshPassage(); renderCaseList(); setView(selectedView,false);
 if (!followLink({restoring:restored}) && !restored && !storageConflict) {

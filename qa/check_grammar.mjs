@@ -11,7 +11,10 @@ const html=read('index.html');
 const {CASES}=vm.runInNewContext(html.slice(html.indexOf('const Catalog=(()=>{'),html.indexOf('const Session=(()=>{'))+';Catalog',{URL});
 const fi=JSON.parse(read('reading/example-finnish.json'));
 test('every linked source round-trips against the actual reader revision, anchor and text',()=>{
-  assert.equal(new Set(rows.map(r=>r.language)).size,14);
+  for (const c of CASES) {
+    assert(rows.some(r=>boundTo(r,c)), 'Missing grammar for '+c.id);
+    assert(new Set(rows.filter(r=>r.language===c.language).map(r=>r.pattern.label)).size>=2, c.language);
+  }
   for (const r of rows) {
     assert(validGrammarBinding(grammarBinding(r)),r.id);
     if (!r.source.reader) continue;

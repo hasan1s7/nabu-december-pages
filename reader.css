@@ -40,3 +40,7 @@ body:has(#exercise-dialog[open]) .reader-hero{visibility:hidden}
 .reading-card .passage:has(+ .inline-clue #help-content:not([hidden])){min-height:0}
 .inline-clue .water-inline{margin-block:.6rem 0}
 .reading-tools > button + button{margin-inline-start:.3rem}
+.passage-picker{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding:1rem;background:#e8efe5;border-radius:.8rem}
+.passage-picker select{width:100%;min-width:0;font:inherit}
+.passage-picker label{font-size:.85rem;font-weight:650}
+.passage-picker button{justify-self:start;margin-top:.25rem}

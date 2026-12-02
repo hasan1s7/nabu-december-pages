@@ -79,3 +79,37 @@ export const bundledPacks = [spanish,french,chinese,turkish,russian,arabic,
   ]),
   linked('en','en-left-direction',pattern('imperative','Imperative','Turn begins the instruction. The addressee is understood.'),'turn.direction','turn','change direction',[1],['imperative'])
 ];
+
+// Additional constructions in the reader's original, revision-bound sentences.
+// Separate pack IDs keep previously exported occurrence histories resolvable.
+const constructions = [
+  ['ar','ar-books-number','number agreement','ثلاثة','three',1,'ثلاثة counts the plural noun كتب here.'],
+  ['de','de-without','preposition','ohne','without',3,'Ohne introduces what is excluded from the drink.'],
+  ['en','en-river-bank','prepositional phrase','on the bank','location',1,'On the bank tells us where the speakers sat.'],
+  ['es','es-letter','preterite','recibió','received',1,'Recibió marks a completed event with Marta as its subject.'],
+  ['es','es-no-hay','negative existential','No hay','there is no',0,'No hay expresses the absence of bread.'],
+  ['fr','fr-tomorrow','time reference','demain','tomorrow',3,'Demain gives a future interpretation to the present-tense allons.'],
+  ['he','he-tea','present agreement','מעדיף','prefer',1,'מעדיף is masculine singular here. אני identifies the speaker.'],
+  ['it','it-tomorrow','understood subject','Partiamo','we leave',0,'The verb ending supplies the plural subject. Domani places the event tomorrow.'],
+  ['ja','ja-three-books','counter','三冊','three volumes',2,'冊 counts bound volumes. The quantity follows 本が here.'],
+  ['ko','ko-two-books','counting unit','두 권','two volumes',2,'두 combines with 권 to count books.'],
+  ['pt','pt-three','past tense','comprou','bought',1,'Comprou places the purchase in the past with ela as subject.'],
+  ['ru','ru-tomorrow','future tense','вернёмся','will return',1,'The perfective verb gives a future reading with мы as subject.'],
+  ['sw','sw-tea','comparison','kuliko','than',2,'Kuliko introduces the alternative in this preference statement.'],
+  ['tr','tr-three','existence','var','there is or are',3,'Var expresses existence at the end of this sentence.'],
+  ['zh','picture-water','existence','有','there is',1,'The place comes before 有 and the thing present follows it.'],
+  ['zh','picture-book','ongoing action','在读','am reading',1,'在 before 读 presents the reading as ongoing.'],
+  ['zh','picture-house','location','里','inside',4,'里 follows the house and helps locate the action inside it.'],
+  ['zh','picture-sun','direction','从东边','from the east',1,'从 names the starting direction before the verb.'],
+  ['zh','picture-bank','purpose','存钱','deposit money',3,'The second verb phrase tells why she goes to the bank.'],
+  ['zh','zh-yesterday','time reference','昨天','yesterday',1,'昨天 comes before the verb here and sets the time.']
+];
+for (const [lang,passage,label,form,meaning,unit,note] of constructions) {
+  const extra=linked(lang,passage,pattern('construction',label,note),passage,form,meaning,[unit],[label]);
+  const src=extra.sources[0], part=src.parts[unit], suffix=part.slice(form.length);
+  if (unit===src.parts.length-1 && part.startsWith(form) && /^[.。…]+$/u.test(suffix)) {
+    src.parts=[...src.parts.slice(0,unit),form,suffix];
+  }
+  extra.id='nabu.reader.'+passage;
+  bundledPacks.push(extra);
+}

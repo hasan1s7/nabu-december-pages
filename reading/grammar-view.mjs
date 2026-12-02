@@ -146,7 +146,7 @@ export function grammarExplorer({getEvents, record, allow, returnTo}) {
   }
   query.addEventListener('input',paint); filter.addEventListener('change',paint);
   search.addEventListener('submit',e=>{e.preventDefault();paint();});
-  $('grammar-example').onclick=()=>{query.value='What’s the second-person singular of concentrated in Spanish?';filter.value='';paint();query.focus();};
+  $('grammar-example').onclick=()=>{query.value='';filter.value=filter.value || origin.c.language;paint();query.focus();};
   $('grammar-history').onclick=()=>visit('history');
   back.onclick=()=>{stack.pop();paint();(search.hidden ? out : query).focus();};
   $('grammar-return').onclick=()=>dialog.close();

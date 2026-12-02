@@ -1,0 +1,512 @@
+{
+  "cards": {
+    "w:老师": {
+      "id": "w:老师",
+      "form": "老师",
+      "roman": "lǎoshī",
+      "sense": "teacher",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:谢谢": {
+      "id": "w:谢谢",
+      "form": "谢谢",
+      "roman": "xièxie",
+      "sense": "thank you",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:茶": {
+      "id": "w:茶",
+      "form": "茶",
+      "roman": "chá",
+      "sense": "tea",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:面条": {
+      "id": "w:面条",
+      "form": "面条",
+      "roman": "miàntiáo",
+      "sense": "noodles",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:炒饭": {
+      "id": "w:炒饭",
+      "form": "炒饭",
+      "roman": "chǎofàn",
+      "sense": "fried rice",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:果汁": {
+      "id": "w:果汁",
+      "form": "果汁",
+      "roman": "guǒzhī",
+      "sense": "juice",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:水": {
+      "id": "w:水",
+      "form": "水",
+      "roman": "shuǐ",
+      "sense": "water",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:牛奶": {
+      "id": "w:牛奶",
+      "form": "牛奶",
+      "roman": "niúnǎi",
+      "sense": "milk",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:中国": {
+      "id": "w:中国",
+      "form": "中国",
+      "roman": "Zhōngguó",
+      "sense": "China",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:美国": {
+      "id": "w:美国",
+      "form": "美国",
+      "roman": "Měiguó",
+      "sense": "America",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:德国": {
+      "id": "w:德国",
+      "form": "德国",
+      "roman": "Déguó",
+      "sense": "Germany",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "w:加拿大": {
+      "id": "w:加拿大",
+      "form": "加拿大",
+      "roman": "Jiānádà",
+      "sense": "Canada",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "r:国·country": {
+      "id": "r:国·country",
+      "form": "国",
+      "roman": "guó",
+      "sense": "country",
+      "language": "zh-CN",
+      "direction": "zh-CN→en"
+    },
+    "ar:family:01": {
+      "id": "ar:family:01",
+      "form": "مرحبا",
+      "roman": "marḥaban",
+      "sense": "hello",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:02": {
+      "id": "ar:family:02",
+      "form": "صباح الخير",
+      "roman": "ṣabāḥ al-khayr",
+      "sense": "good morning",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:03": {
+      "id": "ar:family:03",
+      "form": "مساء الخير",
+      "roman": "masāʾ al-khayr",
+      "sense": "good evening",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:04": {
+      "id": "ar:family:04",
+      "form": "شكرا",
+      "roman": "shukran",
+      "sense": "thank you",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:05": {
+      "id": "ar:family:05",
+      "form": "عفوا",
+      "roman": "ʿafwan",
+      "sense": "you’re welcome",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:06": {
+      "id": "ar:family:06",
+      "form": "إلى اللقاء",
+      "roman": "ilā al-liqāʾ",
+      "sense": "goodbye",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:07": {
+      "id": "ar:family:07",
+      "form": "أهلا وسهلا",
+      "roman": "ahlan wa-sahlan",
+      "sense": "welcome",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:08": {
+      "id": "ar:family:08",
+      "form": "نعم",
+      "roman": "naʿam",
+      "sense": "yes",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:09": {
+      "id": "ar:family:09",
+      "form": "لا",
+      "roman": "lā",
+      "sense": "no",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:10": {
+      "id": "ar:family:10",
+      "form": "لا أعرف",
+      "roman": "lā aʿrif",
+      "sense": "I don’t know",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:11": {
+      "id": "ar:family:11",
+      "form": "لا أفهم",
+      "roman": "lā afham",
+      "sense": "I don’t understand",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:12": {
+      "id": "ar:family:12",
+      "form": "أنا بخير",
+      "roman": "anā bikhayr",
+      "sense": "I’m well",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:13": {
+      "id": "ar:family:13",
+      "form": "أنا جائع",
+      "roman": "anā jāʾiʿ",
+      "sense": "I’m hungry (male speaker)",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:14": {
+      "id": "ar:family:14",
+      "form": "أنا عطشان",
+      "roman": "anā ʿaṭshān",
+      "sense": "I’m thirsty (male speaker)",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:15": {
+      "id": "ar:family:15",
+      "form": "أريد ماء",
+      "roman": "urīdu māʾan",
+      "sense": "I want water",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:16": {
+      "id": "ar:family:16",
+      "form": "أحتاج إلى مساعدة",
+      "roman": "aḥtāju ilā musāʿada",
+      "sense": "I need help",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:17": {
+      "id": "ar:family:17",
+      "form": "أين المطبخ؟",
+      "roman": "ayna al-maṭbakh",
+      "sense": "where is the kitchen?",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:18": {
+      "id": "ar:family:18",
+      "form": "أين الحمام؟",
+      "roman": "ayna al-ḥammām",
+      "sense": "where is the bathroom?",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:19": {
+      "id": "ar:family:19",
+      "form": "كم الساعة؟",
+      "roman": "kam as-sāʿa",
+      "sense": "what time is it?",
+      "language": "ar",
+      "direction": "ar→en"
+    },
+    "ar:family:20": {
+      "id": "ar:family:20",
+      "form": "تصبح على خير",
+      "roman": "tuṣbiḥ ʿalā khayr",
+      "sense": "good night (to one man)",
+      "language": "ar",
+      "direction": "ar→en"
+    }
+  },
+  "sources": {
+    "s4": {
+      "id": "s4",
+      "title": "Thanking a teacher",
+      "lang": "zh-CN",
+      "kind": "Passage",
+      "text": "谢谢老师。",
+      "revision": "2dc5502750c08920953e3a8be20424a929f7ddb4b836c157afaa14e3d7e1bdbf",
+      "origin": "Patrick · Chinese Pilot 0.8 / SENT.s4",
+      "spans": [
+        {
+          "id": "w:谢谢",
+          "start": 0,
+          "end": 2,
+          "line": 0
+        },
+        {
+          "id": "w:老师",
+          "start": 2,
+          "end": 4,
+          "line": 0
+        }
+      ],
+      "pilotRevision": "6be497c929df8d02af9886c0a3129d81675a34826f5a0a5f94e51a7ae754b1e7"
+    },
+    "menu": {
+      "id": "menu",
+      "title": "A café menu",
+      "lang": "zh-CN",
+      "kind": "Menu",
+      "text": "茶　¥6\n面条　¥18\n炒饭　¥20\n果汁　¥9\n水　¥3\n牛奶　¥8",
+      "revision": "19b2bea1e350879a686878d6752054edea659e6e408583663f711353432b03e9",
+      "origin": "Nabu · authored Mandarin menu, v1",
+      "spans": [
+        {
+          "id": "w:茶",
+          "start": 0,
+          "end": 1,
+          "line": 0
+        },
+        {
+          "id": "w:面条",
+          "start": 5,
+          "end": 7,
+          "line": 1
+        },
+        {
+          "id": "w:炒饭",
+          "start": 12,
+          "end": 14,
+          "line": 2
+        },
+        {
+          "id": "w:果汁",
+          "start": 19,
+          "end": 21,
+          "line": 3
+        },
+        {
+          "id": "w:水",
+          "start": 25,
+          "end": 26,
+          "line": 4
+        },
+        {
+          "id": "w:牛奶",
+          "start": 30,
+          "end": 32,
+          "line": 5
+        }
+      ]
+    },
+    "film": {
+      "id": "film",
+      "title": "At the station",
+      "lang": "zh-CN",
+      "kind": "Timed subtitles",
+      "text": "我从中国来。\n她从德国来。",
+      "revision": "910fad3c055001cde0bbe0b566dbcb756da9ec564127d86f6e7c9bb5653f519d",
+      "origin": "Nabu · authored silent station clip, v1",
+      "spans": [
+        {
+          "id": "w:中国",
+          "start": 2,
+          "end": 4,
+          "line": 0
+        },
+        {
+          "id": "w:德国",
+          "start": 9,
+          "end": 11,
+          "line": 1
+        },
+        {
+          "id": "r:国·country",
+          "start": 10,
+          "end": 11,
+          "line": 1
+        }
+      ],
+      "times": [
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "media": "/station.mp4"
+    },
+    "family": {
+      "id": "family",
+      "title": "Twenty family phrases",
+      "lang": "ar",
+      "kind": "Phrase sheet",
+      "text": "مرحبا\nصباح الخير\nمساء الخير\nشكرا\nعفوا\nإلى اللقاء\nأهلا وسهلا\nنعم\nلا\nلا أعرف\nلا أفهم\nأنا بخير\nأنا جائع\nأنا عطشان\nأريد ماء\nأحتاج إلى مساعدة\nأين المطبخ؟\nأين الحمام؟\nكم الساعة؟\nتصبح على خير",
+      "revision": "0f98d52af726f2cdd52b13a73777bf8238620e02aadc446366643cd6569b0414",
+      "origin": "Nabu · authored Modern Standard Arabic phrase sheet, v1",
+      "spans": [
+        {
+          "id": "ar:family:01",
+          "start": 0,
+          "end": 5,
+          "line": 0
+        },
+        {
+          "id": "ar:family:02",
+          "start": 6,
+          "end": 16,
+          "line": 1
+        },
+        {
+          "id": "ar:family:03",
+          "start": 17,
+          "end": 27,
+          "line": 2
+        },
+        {
+          "id": "ar:family:04",
+          "start": 28,
+          "end": 32,
+          "line": 3
+        },
+        {
+          "id": "ar:family:05",
+          "start": 33,
+          "end": 37,
+          "line": 4
+        },
+        {
+          "id": "ar:family:06",
+          "start": 38,
+          "end": 48,
+          "line": 5
+        },
+        {
+          "id": "ar:family:07",
+          "start": 49,
+          "end": 59,
+          "line": 6
+        },
+        {
+          "id": "ar:family:08",
+          "start": 60,
+          "end": 63,
+          "line": 7
+        },
+        {
+          "id": "ar:family:09",
+          "start": 64,
+          "end": 66,
+          "line": 8
+        },
+        {
+          "id": "ar:family:10",
+          "start": 67,
+          "end": 74,
+          "line": 9
+        },
+        {
+          "id": "ar:family:11",
+          "start": 75,
+          "end": 82,
+          "line": 10
+        },
+        {
+          "id": "ar:family:12",
+          "start": 83,
+          "end": 91,
+          "line": 11
+        },
+        {
+          "id": "ar:family:13",
+          "start": 92,
+          "end": 100,
+          "line": 12
+        },
+        {
+          "id": "ar:family:14",
+          "start": 101,
+          "end": 110,
+          "line": 13
+        },
+        {
+          "id": "ar:family:15",
+          "start": 111,
+          "end": 119,
+          "line": 14
+        },
+        {
+          "id": "ar:family:16",
+          "start": 120,
+          "end": 136,
+          "line": 15
+        },
+        {
+          "id": "ar:family:17",
+          "start": 137,
+          "end": 148,
+          "line": 16
+        },
+        {
+          "id": "ar:family:18",
+          "start": 149,
+          "end": 160,
+          "line": 17
+        },
+        {
+          "id": "ar:family:19",
+          "start": 161,
+          "end": 171,
+          "line": 18
+        },
+        {
+          "id": "ar:family:20",
+          "start": 172,
+          "end": 184,
+          "line": 19
+        }
+      ]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "id": "nabu-multilingual-word-profiles-v1",
   "date": "2026-11-30",
   "label": "Vocabulary profiles and same-sense language switching",
-  "htmlSha256": "4366dd386b2f59c9939973e1944e829348c69e8a578940fbfa48cdc6360bcd6d",
+  "htmlSha256": "6c59f3956e558315e8301cfdcf43a8b8010fe506349325437618c7e8c497bbea",
   "previousRelease": "nabu-pages-occurrence-lookup-v1",
   "bridgeCommit": "842b2be50854bd3777b07bf7fd55c945f1b74fd2",
   "passages": 31,

@@ -1,0 +1,1184 @@
+{
+  "exit": {
+    "goal": {
+      "label": "One station sign",
+      "source": "exit",
+      "days": 1,
+      "outcome": "Find the exit before boarding."
+    },
+    "source": {
+      "id": "exit",
+      "title": "One station sign",
+      "lang": "es",
+      "kind": "Authored reading",
+      "text": "Busque la salida.",
+      "revision": "1e4883d829bd4093f95ae99f5a5207a100df0ba0a0831c211970657961bdadb4",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "es:exit:1",
+          "start": 10,
+          "end": 16,
+          "line": 0
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "es:exit:1",
+        "form": "salida",
+        "roman": "",
+        "sense": "exit",
+        "language": "es",
+        "direction": "es→en",
+        "examples": [
+          "La salida está a la derecha.",
+          "Siga la flecha hasta la salida."
+        ]
+      }
+    ],
+    "distractors": [
+      "entrance",
+      "platform"
+    ]
+  },
+  "invite": {
+    "goal": {
+      "label": "A weekend invitation",
+      "source": "invite",
+      "days": 2,
+      "outcome": "Work out when to arrive and what to bring."
+    },
+    "source": {
+      "id": "invite",
+      "title": "A weekend invitation",
+      "lang": "en",
+      "kind": "Authored reading",
+      "text": "See you at noon.\nPlease bring a jacket.",
+      "revision": "053a1f777752f67727570bab11ceea13cfe79a45b334bd06c108e1cb6b6038d5",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "en:invite:1",
+          "start": 11,
+          "end": 15,
+          "line": 0
+        },
+        {
+          "id": "en:invite:2",
+          "start": 24,
+          "end": 29,
+          "line": 1
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "en:invite:1",
+        "form": "noon",
+        "roman": "",
+        "sense": "twelve in the daytime",
+        "language": "en",
+        "direction": "en→en",
+        "examples": [
+          "Lunch starts at noon.",
+          "Meet us in the courtyard at noon."
+        ]
+      },
+      {
+        "id": "en:invite:2",
+        "form": "bring",
+        "roman": "",
+        "sense": "take something with you to a place",
+        "language": "en",
+        "direction": "en→en",
+        "examples": [
+          "Can you bring a cup?",
+          "Remember to bring the tickets."
+        ]
+      }
+    ],
+    "distractors": [
+      "to postpone",
+      "an address"
+    ]
+  },
+  "bakery": {
+    "goal": {
+      "label": "Four mornings at the bakery",
+      "source": "bakery",
+      "days": 4,
+      "outcome": "Read the counter labels and collect an order."
+    },
+    "source": {
+      "id": "bakery",
+      "title": "Four mornings at the bakery",
+      "lang": "fr",
+      "kind": "Authored reading",
+      "text": "Le pain est prêt.\nAvec ou sans beurre ?\nRetirez votre commande ici.",
+      "revision": "4a9c43ec18208361173df0762295033194443089a60082df5c3b8eb852b2fd42",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "fr:bakery:1",
+          "start": 3,
+          "end": 7,
+          "line": 0
+        },
+        {
+          "id": "fr:bakery:2",
+          "start": 31,
+          "end": 37,
+          "line": 1
+        },
+        {
+          "id": "fr:bakery:3",
+          "start": 54,
+          "end": 62,
+          "line": 2
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "fr:bakery:1",
+        "form": "pain",
+        "roman": "",
+        "sense": "bread",
+        "language": "fr",
+        "direction": "fr→en",
+        "examples": [
+          "Je voudrais du pain.",
+          "Il reste du pain sur la table."
+        ]
+      },
+      {
+        "id": "fr:bakery:2",
+        "form": "beurre",
+        "roman": "",
+        "sense": "butter",
+        "language": "fr",
+        "direction": "fr→en",
+        "examples": [
+          "Il faut du beurre pour la pâte.",
+          "Le beurre est au frais."
+        ]
+      },
+      {
+        "id": "fr:bakery:3",
+        "form": "commande",
+        "roman": "",
+        "sense": "order",
+        "language": "fr",
+        "direction": "fr→en",
+        "examples": [
+          "Votre commande est prête.",
+          "Je viens chercher ma commande."
+        ]
+      }
+    ],
+    "distractors": [
+      "delivery",
+      "ticket"
+    ]
+  },
+  "locker": {
+    "goal": {
+      "label": "A luggage locker",
+      "source": "locker",
+      "days": 5,
+      "outcome": "Follow the locker instructions on a five-day visit."
+    },
+    "source": {
+      "id": "locker",
+      "title": "A luggage locker",
+      "lang": "ja",
+      "kind": "Authored reading",
+      "text": "荷物を入れてください。\n鍵を取ってください。\n番号を確認してください。",
+      "revision": "a7ffbd31472c2c8377ed3c68039d02686e1e95c8b95cf6ea1eaccaca668aeb1a",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "ja:locker:1",
+          "start": 0,
+          "end": 2,
+          "line": 0
+        },
+        {
+          "id": "ja:locker:2",
+          "start": 12,
+          "end": 13,
+          "line": 1
+        },
+        {
+          "id": "ja:locker:3",
+          "start": 23,
+          "end": 25,
+          "line": 2
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "ja:locker:1",
+        "form": "荷物",
+        "roman": "nimotsu",
+        "sense": "luggage",
+        "language": "ja",
+        "direction": "ja→en",
+        "examples": [
+          "荷物はここに置いてください。",
+          "荷物を受け取りました。"
+        ]
+      },
+      {
+        "id": "ja:locker:2",
+        "form": "鍵",
+        "roman": "kagi",
+        "sense": "key",
+        "language": "ja",
+        "direction": "ja→en",
+        "examples": [
+          "鍵をなくしました。",
+          "これは私の鍵です。"
+        ]
+      },
+      {
+        "id": "ja:locker:3",
+        "form": "番号",
+        "roman": "bangō",
+        "sense": "number",
+        "language": "ja",
+        "direction": "ja→en",
+        "examples": [
+          "番号を書いてください。",
+          "部屋の番号を忘れました。"
+        ]
+      }
+    ],
+    "distractors": [
+      "change",
+      "ticket"
+    ]
+  },
+  "ferry": {
+    "goal": {
+      "label": "A week of ferry crossings",
+      "source": "ferry",
+      "days": 7,
+      "outcome": "Use pier notices to choose a crossing."
+    },
+    "source": {
+      "id": "ferry",
+      "title": "A week of ferry crossings",
+      "lang": "tr",
+      "kind": "Authored reading",
+      "text": "Bu iskele kapalı.\nBir bilet alın.\nSon vapur saat onda.\nBu sefer iptal edildi.",
+      "revision": "1570786f9fffd69f54306bbb8b302aa4ecc5a755cc8fd0ee3b605a7fe22e6eb7",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "tr:ferry:1",
+          "start": 3,
+          "end": 9,
+          "line": 0
+        },
+        {
+          "id": "tr:ferry:2",
+          "start": 22,
+          "end": 27,
+          "line": 1
+        },
+        {
+          "id": "tr:ferry:3",
+          "start": 38,
+          "end": 43,
+          "line": 2
+        },
+        {
+          "id": "tr:ferry:4",
+          "start": 58,
+          "end": 63,
+          "line": 3
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "tr:ferry:1",
+        "form": "iskele",
+        "roman": "",
+        "sense": "pier",
+        "language": "tr",
+        "direction": "tr→en",
+        "examples": [
+          "Yeni iskele nerede?",
+          "Bu iskele bugün açık."
+        ]
+      },
+      {
+        "id": "tr:ferry:2",
+        "form": "bilet",
+        "roman": "",
+        "sense": "ticket",
+        "language": "tr",
+        "direction": "tr→en",
+        "examples": [
+          "Bir bilet istiyorum.",
+          "Her yolcu için bir bilet gerekli."
+        ]
+      },
+      {
+        "id": "tr:ferry:3",
+        "form": "vapur",
+        "roman": "",
+        "sense": "ferry",
+        "language": "tr",
+        "direction": "tr→en",
+        "examples": [
+          "Bu vapur nereye gidiyor?",
+          "Bugün vapur çok kalabalık."
+        ]
+      },
+      {
+        "id": "tr:ferry:4",
+        "form": "sefer",
+        "roman": "",
+        "sense": "scheduled service",
+        "language": "tr",
+        "direction": "tr→en",
+        "examples": [
+          "İlk sefer saat yedide.",
+          "Bugün ek sefer var."
+        ]
+      }
+    ],
+    "distractors": [
+      "bridge",
+      "hour"
+    ]
+  },
+  "notice": {
+    "goal": {
+      "label": "A neighborhood noticeboard",
+      "source": "notice",
+      "days": 9,
+      "outcome": "Find the time and venue of a community meeting."
+    },
+    "source": {
+      "id": "notice",
+      "title": "A neighborhood noticeboard",
+      "lang": "he",
+      "kind": "Authored reading",
+      "text": "יש מפגש בשכונה.\nהמקום הוא ספרייה חדשה.\nכניסה חופשית.",
+      "revision": "5b2ccb02cae023bb00878aff3cabb647c77edbfb91988f175135007af0f05452",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "he:notice:1",
+          "start": 3,
+          "end": 7,
+          "line": 0
+        },
+        {
+          "id": "he:notice:2",
+          "start": 26,
+          "end": 32,
+          "line": 1
+        },
+        {
+          "id": "he:notice:3",
+          "start": 39,
+          "end": 44,
+          "line": 2
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "he:notice:1",
+        "form": "מפגש",
+        "roman": "mifgásh",
+        "sense": "meeting",
+        "language": "he",
+        "direction": "he→en",
+        "examples": [
+          "נקבע מפגש נוסף.",
+          "זה מפגש פתוח לכולם."
+        ]
+      },
+      {
+        "id": "he:notice:2",
+        "form": "ספרייה",
+        "roman": "sifriyá",
+        "sense": "library",
+        "language": "he",
+        "direction": "he→en",
+        "examples": [
+          "יש ספרייה ברחוב הזה.",
+          "אנחנו מחפשים ספרייה קרובה."
+        ]
+      },
+      {
+        "id": "he:notice:3",
+        "form": "כניסה",
+        "roman": "knisá",
+        "sense": "entry",
+        "language": "he",
+        "direction": "he→en",
+        "examples": [
+          "אין כניסה לאחר הסגירה.",
+          "כאן יש כניסה נוספת."
+        ]
+      }
+    ],
+    "distractors": [
+      "ticket",
+      "window"
+    ]
+  },
+  "flat": {
+    "goal": {
+      "label": "Ten days in a rented flat",
+      "source": "flat",
+      "days": 10,
+      "outcome": "Use the host’s instructions without translating the whole message."
+    },
+    "source": {
+      "id": "flat",
+      "title": "Ten days in a rented flat",
+      "lang": "pt",
+      "kind": "Authored reading",
+      "text": "A chave está na mesa.\nFeche a porta ao sair.\nDeixe o lixo lá fora.\nAs toalhas estão no armário.",
+      "revision": "55c00b75e12c39e2df22f6509484b6303f0d43bea105ed1b4807e8dd4706854d",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "pt:flat:1",
+          "start": 2,
+          "end": 7,
+          "line": 0
+        },
+        {
+          "id": "pt:flat:2",
+          "start": 30,
+          "end": 35,
+          "line": 1
+        },
+        {
+          "id": "pt:flat:3",
+          "start": 53,
+          "end": 57,
+          "line": 2
+        },
+        {
+          "id": "pt:flat:4",
+          "start": 70,
+          "end": 77,
+          "line": 3
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "pt:flat:1",
+        "form": "chave",
+        "roman": "",
+        "sense": "key",
+        "language": "pt",
+        "direction": "pt→en",
+        "examples": [
+          "Leve a chave da porta.",
+          "Deixei a chave na bolsa."
+        ]
+      },
+      {
+        "id": "pt:flat:2",
+        "form": "porta",
+        "roman": "",
+        "sense": "door",
+        "language": "pt",
+        "direction": "pt→en",
+        "examples": [
+          "A porta fica à esquerda.",
+          "Deixe a porta aberta."
+        ]
+      },
+      {
+        "id": "pt:flat:3",
+        "form": "lixo",
+        "roman": "",
+        "sense": "rubbish",
+        "language": "pt",
+        "direction": "pt→en",
+        "examples": [
+          "Hoje recolhem o lixo.",
+          "O saco de lixo está cheio."
+        ]
+      },
+      {
+        "id": "pt:flat:4",
+        "form": "toalhas",
+        "roman": "",
+        "sense": "towels",
+        "language": "pt",
+        "direction": "pt→en",
+        "examples": [
+          "Precisamos de toalhas limpas.",
+          "Há toalhas no quarto."
+        ]
+      }
+    ],
+    "distractors": [
+      "parcel",
+      "stairs"
+    ]
+  },
+  "workshop": {
+    "goal": {
+      "label": "A two-week workshop",
+      "source": "workshop",
+      "days": 14,
+      "outcome": "Follow the workshop timetable and identify what to bring."
+    },
+    "source": {
+      "id": "workshop",
+      "title": "A two-week workshop",
+      "lang": "de",
+      "kind": "Authored reading",
+      "text": "Der Kurs beginnt am Montag.\nDie Pause beginnt um elf.\nBringen Sie Ihr Werkzeug mit.\nDer Raum ist im Erdgeschoss.\nDie Anmeldung ist bis Freitag möglich.",
+      "revision": "1a44250e680e1f636f5c21165de7cedfa258b9ec3d40f7499b6b9aeaa4aba624",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "de:workshop:1",
+          "start": 4,
+          "end": 8,
+          "line": 0
+        },
+        {
+          "id": "de:workshop:2",
+          "start": 32,
+          "end": 37,
+          "line": 1
+        },
+        {
+          "id": "de:workshop:3",
+          "start": 70,
+          "end": 78,
+          "line": 2
+        },
+        {
+          "id": "de:workshop:4",
+          "start": 88,
+          "end": 92,
+          "line": 3
+        },
+        {
+          "id": "de:workshop:5",
+          "start": 117,
+          "end": 126,
+          "line": 4
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "de:workshop:1",
+        "form": "Kurs",
+        "roman": "",
+        "sense": "course",
+        "language": "de",
+        "direction": "de→en",
+        "examples": [
+          "Dieser Kurs ist ausgebucht.",
+          "Morgen endet der Kurs."
+        ]
+      },
+      {
+        "id": "de:workshop:2",
+        "form": "Pause",
+        "roman": "",
+        "sense": "break",
+        "language": "de",
+        "direction": "de→en",
+        "examples": [
+          "Nach der Pause geht es weiter.",
+          "Wir machen eine kurze Pause."
+        ]
+      },
+      {
+        "id": "de:workshop:3",
+        "form": "Werkzeug",
+        "roman": "",
+        "sense": "tools",
+        "language": "de",
+        "direction": "de→en",
+        "examples": [
+          "Das Werkzeug liegt im Schrank.",
+          "Hier fehlt das richtige Werkzeug."
+        ]
+      },
+      {
+        "id": "de:workshop:4",
+        "form": "Raum",
+        "roman": "",
+        "sense": "room",
+        "language": "de",
+        "direction": "de→en",
+        "examples": [
+          "Unser Raum ist heute frei.",
+          "Dieser Raum hat zwei Fenster."
+        ]
+      },
+      {
+        "id": "de:workshop:5",
+        "form": "Anmeldung",
+        "roman": "",
+        "sense": "registration",
+        "language": "de",
+        "direction": "de→en",
+        "examples": [
+          "Für den Kurs ist eine Anmeldung nötig.",
+          "Die Anmeldung beginnt morgen."
+        ]
+      }
+    ],
+    "distractors": [
+      "entrance",
+      "train"
+    ]
+  },
+  "campus": {
+    "goal": {
+      "label": "Three weeks of campus notices",
+      "source": "campus",
+      "days": 21,
+      "outcome": "Find classes, assignments and deadlines during orientation."
+    },
+    "source": {
+      "id": "campus",
+      "title": "Three weeks of campus notices",
+      "lang": "ko",
+      "kind": "Authored reading",
+      "text": "오늘 강의는 오후에 시작합니다.\n과제는 금요일까지 내세요.\n도서관은 아홉 시에 엽니다.\n교실은 이 층에 있습니다.\n신청 마감은 내일입니다.",
+      "revision": "fb4a2fac68c81c0d7c05cadb06af46b2399a4550e33e95b64a988fa820d0511f",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "ko:campus:1",
+          "start": 3,
+          "end": 5,
+          "line": 0
+        },
+        {
+          "id": "ko:campus:2",
+          "start": 18,
+          "end": 20,
+          "line": 1
+        },
+        {
+          "id": "ko:campus:3",
+          "start": 33,
+          "end": 36,
+          "line": 2
+        },
+        {
+          "id": "ko:campus:4",
+          "start": 49,
+          "end": 51,
+          "line": 3
+        },
+        {
+          "id": "ko:campus:5",
+          "start": 67,
+          "end": 69,
+          "line": 4
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "ko:campus:1",
+        "form": "강의",
+        "roman": "gang-ui",
+        "sense": "lecture",
+        "language": "ko",
+        "direction": "ko→en",
+        "examples": [
+          "새 강의가 열립니다.",
+          "내일 강의는 쉽니다."
+        ]
+      },
+      {
+        "id": "ko:campus:2",
+        "form": "과제",
+        "roman": "gwaje",
+        "sense": "assignment",
+        "language": "ko",
+        "direction": "ko→en",
+        "examples": [
+          "오늘 과제가 있습니다.",
+          "이번 과제는 짧습니다."
+        ]
+      },
+      {
+        "id": "ko:campus:3",
+        "form": "도서관",
+        "roman": "doseogwan",
+        "sense": "library",
+        "language": "ko",
+        "direction": "ko→en",
+        "examples": [
+          "도서관에서 만나요.",
+          "학교 도서관이 큽니다."
+        ]
+      },
+      {
+        "id": "ko:campus:4",
+        "form": "교실",
+        "roman": "gyosil",
+        "sense": "classroom",
+        "language": "ko",
+        "direction": "ko→en",
+        "examples": [
+          "새 교실을 찾았어요.",
+          "우리 교실은 밝아요."
+        ]
+      },
+      {
+        "id": "ko:campus:5",
+        "form": "마감",
+        "roman": "magam",
+        "sense": "deadline",
+        "language": "ko",
+        "direction": "ko→en",
+        "examples": [
+          "과제 마감이 다가옵니다.",
+          "오늘이 접수 마감입니다."
+        ]
+      }
+    ],
+    "distractors": [
+      "ticket",
+      "bus"
+    ]
+  },
+  "bookclub": {
+    "goal": {
+      "label": "A four-week reading circle",
+      "source": "bookclub",
+      "days": 28,
+      "outcome": "Follow the organizer’s notes for four meetings."
+    },
+    "source": {
+      "id": "bookclub",
+      "title": "A four-week reading circle",
+      "lang": "ru",
+      "kind": "Authored reading",
+      "text": "Первая глава короткая.\nГлавный герой возвращается домой.\nКто автор книги?\nСледующая встреча в субботу.\nПодготовьте один вопрос.\nПрочитайте отрывок вслух.",
+      "revision": "6a836b81808d2219dcc9f30b3927d380ad82f1d000143b4eb65249915272fcdc",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "ru:bookclub:1",
+          "start": 7,
+          "end": 12,
+          "line": 0
+        },
+        {
+          "id": "ru:bookclub:2",
+          "start": 31,
+          "end": 36,
+          "line": 1
+        },
+        {
+          "id": "ru:bookclub:3",
+          "start": 61,
+          "end": 66,
+          "line": 2
+        },
+        {
+          "id": "ru:bookclub:4",
+          "start": 84,
+          "end": 91,
+          "line": 3
+        },
+        {
+          "id": "ru:bookclub:5",
+          "start": 120,
+          "end": 126,
+          "line": 4
+        },
+        {
+          "id": "ru:bookclub:6",
+          "start": 139,
+          "end": 146,
+          "line": 5
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "ru:bookclub:1",
+        "form": "глава",
+        "roman": "glava",
+        "sense": "chapter",
+        "language": "ru",
+        "direction": "ru→en",
+        "examples": [
+          "Новая глава уже готова.",
+          "Эта глава о семье."
+        ]
+      },
+      {
+        "id": "ru:bookclub:2",
+        "form": "герой",
+        "roman": "geroy",
+        "sense": "main character",
+        "language": "ru",
+        "direction": "ru→en",
+        "examples": [
+          "Герой рассказа молчит.",
+          "Новый герой появляется в конце."
+        ]
+      },
+      {
+        "id": "ru:bookclub:3",
+        "form": "автор",
+        "roman": "avtor",
+        "sense": "author",
+        "language": "ru",
+        "direction": "ru→en",
+        "examples": [
+          "Автор пишет о городе.",
+          "Этот автор живёт в Москве."
+        ]
+      },
+      {
+        "id": "ru:bookclub:4",
+        "form": "встреча",
+        "roman": "vstrecha",
+        "sense": "meeting",
+        "language": "ru",
+        "direction": "ru→en",
+        "examples": [
+          "Наша встреча начинается в пять.",
+          "Сегодня первая встреча."
+        ]
+      },
+      {
+        "id": "ru:bookclub:5",
+        "form": "вопрос",
+        "roman": "vopros",
+        "sense": "question",
+        "language": "ru",
+        "direction": "ru→en",
+        "examples": [
+          "У меня есть вопрос.",
+          "Это трудный вопрос."
+        ]
+      },
+      {
+        "id": "ru:bookclub:6",
+        "form": "отрывок",
+        "roman": "otryvok",
+        "sense": "excerpt",
+        "language": "ru",
+        "direction": "ru→en",
+        "examples": [
+          "Этот отрывок очень короткий.",
+          "Я выбрал отрывок из романа."
+        ]
+      }
+    ],
+    "distractors": [
+      "train",
+      "exercise book"
+    ]
+  },
+  "market": {
+    "goal": {
+      "label": "A month of market lists",
+      "source": "market",
+      "days": 30,
+      "outcome": "Read stall labels across a month of shopping lists."
+    },
+    "source": {
+      "id": "market",
+      "title": "A month of market lists",
+      "lang": "sw",
+      "kind": "Authored reading",
+      "text": "Nunua ndizi tatu.\nOngeza mchele kwenye orodha.\nTafuta maharagwe mekundu.\nChukua nyanya nne.\nLeta chumvi kidogo.\nNunua vitunguu vikubwa.",
+      "revision": "4cdb16a6f4c0bf9f650b7ebacedc553e4d76fd3145c85cb3bbde9322b424da77",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "sw:market:1",
+          "start": 6,
+          "end": 11,
+          "line": 0
+        },
+        {
+          "id": "sw:market:2",
+          "start": 25,
+          "end": 31,
+          "line": 1
+        },
+        {
+          "id": "sw:market:3",
+          "start": 54,
+          "end": 63,
+          "line": 2
+        },
+        {
+          "id": "sw:market:4",
+          "start": 80,
+          "end": 86,
+          "line": 3
+        },
+        {
+          "id": "sw:market:5",
+          "start": 97,
+          "end": 103,
+          "line": 4
+        },
+        {
+          "id": "sw:market:6",
+          "start": 118,
+          "end": 126,
+          "line": 5
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "sw:market:1",
+        "form": "ndizi",
+        "roman": "",
+        "sense": "bananas",
+        "language": "sw",
+        "direction": "sw→en",
+        "examples": [
+          "Ninapenda ndizi zilizoiva.",
+          "Bei ya ndizi ni nzuri."
+        ]
+      },
+      {
+        "id": "sw:market:2",
+        "form": "mchele",
+        "roman": "",
+        "sense": "uncooked rice",
+        "language": "sw",
+        "direction": "sw→en",
+        "examples": [
+          "Mchele huu ni mzuri.",
+          "Nahitaji mchele zaidi."
+        ]
+      },
+      {
+        "id": "sw:market:3",
+        "form": "maharagwe",
+        "roman": "",
+        "sense": "beans",
+        "language": "sw",
+        "direction": "sw→en",
+        "examples": [
+          "Maharagwe haya ni makavu.",
+          "Tununue maharagwe leo."
+        ]
+      },
+      {
+        "id": "sw:market:4",
+        "form": "nyanya",
+        "roman": "",
+        "sense": "tomatoes",
+        "language": "sw",
+        "direction": "sw→en",
+        "examples": [
+          "Nyanya hizi zimeiva.",
+          "Ninaongeza nyanya kwenye mchuzi."
+        ]
+      },
+      {
+        "id": "sw:market:5",
+        "form": "chumvi",
+        "roman": "",
+        "sense": "salt",
+        "language": "sw",
+        "direction": "sw→en",
+        "examples": [
+          "Chumvi iko mezani.",
+          "Sahani hii inahitaji chumvi."
+        ]
+      },
+      {
+        "id": "sw:market:6",
+        "form": "vitunguu",
+        "roman": "",
+        "sense": "onions",
+        "language": "sw",
+        "direction": "sw→en",
+        "examples": [
+          "Vitunguu hivi ni vikubwa.",
+          "Tunahitaji vitunguu viwili."
+        ]
+      }
+    ],
+    "distractors": [
+      "ticket",
+      "cloth"
+    ]
+  },
+  "rehearsal": {
+    "goal": {
+      "label": "Six weeks of rehearsal notes",
+      "source": "rehearsal",
+      "days": 42,
+      "outcome": "Follow a conductor’s written notes through the concert."
+    },
+    "source": {
+      "id": "rehearsal",
+      "title": "Six weeks of rehearsal notes",
+      "lang": "it",
+      "kind": "Authored reading",
+      "text": "La prova inizia alle nove.\nSeguite il ritmo.\nRipetete la prima battuta.\nQui entra la seconda voce.\nIl coro entra dopo il piano.\nRispettate la pausa.\nIl concerto sarà sabato.",
+      "revision": "a16277be3249fcaaa9d569999ce53448359597d377a989cde067fee18dc59aa6",
+      "origin": "Nabu · authored scale example v1",
+      "spans": [
+        {
+          "id": "it:rehearsal:1",
+          "start": 3,
+          "end": 8,
+          "line": 0
+        },
+        {
+          "id": "it:rehearsal:2",
+          "start": 38,
+          "end": 43,
+          "line": 1
+        },
+        {
+          "id": "it:rehearsal:3",
+          "start": 63,
+          "end": 70,
+          "line": 2
+        },
+        {
+          "id": "it:rehearsal:4",
+          "start": 93,
+          "end": 97,
+          "line": 3
+        },
+        {
+          "id": "it:rehearsal:5",
+          "start": 102,
+          "end": 106,
+          "line": 4
+        },
+        {
+          "id": "it:rehearsal:6",
+          "start": 142,
+          "end": 147,
+          "line": 5
+        },
+        {
+          "id": "it:rehearsal:7",
+          "start": 152,
+          "end": 160,
+          "line": 6
+        }
+      ]
+    },
+    "cards": [
+      {
+        "id": "it:rehearsal:1",
+        "form": "prova",
+        "roman": "",
+        "sense": "rehearsal",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "Domani abbiamo una prova.",
+          "La prova generale è venerdì."
+        ]
+      },
+      {
+        "id": "it:rehearsal:2",
+        "form": "ritmo",
+        "roman": "",
+        "sense": "rhythm",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "Il ritmo cambia qui.",
+          "Questo ritmo è difficile."
+        ]
+      },
+      {
+        "id": "it:rehearsal:3",
+        "form": "battuta",
+        "roman": "",
+        "sense": "bar of music",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "La battuta finale è lenta.",
+          "Torniamo alla battuta cinque."
+        ]
+      },
+      {
+        "id": "it:rehearsal:4",
+        "form": "voce",
+        "roman": "",
+        "sense": "voice",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "La voce principale tace.",
+          "Ascoltate la prima voce."
+        ]
+      },
+      {
+        "id": "it:rehearsal:5",
+        "form": "coro",
+        "roman": "",
+        "sense": "choir",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "Il coro canta piano.",
+          "Oggi il coro prova da solo."
+        ]
+      },
+      {
+        "id": "it:rehearsal:6",
+        "form": "pausa",
+        "roman": "",
+        "sense": "rest in the music",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "Dopo la pausa entrano i violini.",
+          "La pausa dura due battiti."
+        ]
+      },
+      {
+        "id": "it:rehearsal:7",
+        "form": "concerto",
+        "roman": "",
+        "sense": "concert",
+        "language": "it",
+        "direction": "it→en",
+        "examples": [
+          "Il concerto comincia alle otto.",
+          "Dopo il concerto ci salutiamo."
+        ]
+      }
+    ],
+    "distractors": [
+      "platform",
+      "door"
+    ]
+  }
+}

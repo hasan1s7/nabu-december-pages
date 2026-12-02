@@ -26,8 +26,8 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <header class="topbar"><div class="topbar-inner"><div class="brand"><span class="brand-symbol" aria-hidden="true">n</span><span class="wordmark">nabu</span></div><div class="header-tools"><select class="locale-control" data-interface-language aria-label="Menus and meanings"></select><button id="import-session" class="quiet small">Import<span class="text-label"> session</span></button><button id="export-session" class="quiet small">Export<span class="text-label"> session</span></button><button id="reset" class="quiet small">Reset</button></div></div></header>
 <main>
 <section class="hero reader-hero" aria-labelledby="reader-heading">
-<div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Open a picture to read its word in a sentence. Tap the word for a clue, then try it in a new passage.</p><a class="bridge-link" id="intro-entry" href="#start">Find my first step</a> <a class="profile-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./vocabulary-map/">Vocabulary map</a> <a class="profile-link" href="./water/">Water word profile</a></div>
-<div class="picture-collection" role="group" aria-label="Illustrated Mandarin passages"><button type="button" class="picture picture-water" data-picture="water" aria-label="Open the water passage"><img src="./art/water.svg" alt="" width="72" height="72"><span>Water</span></button><button type="button" class="picture picture-book" data-picture="book" aria-label="Open the book passage"><img src="./art/book.svg" alt="" width="72" height="72"><span>Book</span></button><button type="button" class="picture picture-house" data-picture="house" aria-label="Open the house passage"><img src="./art/house.svg" alt="" width="72" height="72"><span>House</span></button><button type="button" class="picture picture-sun" data-picture="sun" aria-label="Open the sun passage"><img src="./art/sun.svg" alt="" width="72" height="72"><span>Sun</span></button><button type="button" class="picture picture-bank" data-picture="bank" aria-label="Open the bank passage"><img src="./art/bank.svg" alt="" width="72" height="72"><span>Bank</span></button></div>
+<div class="hero-copy"><h1 id="reader-heading">Keep the thread.</h1><p>Choose a passage in your language. Tap a word for a clue or explore how the sentence works.</p><a class="bridge-link" id="intro-entry" href="#start">Find my first step</a> <a class="profile-link" href="./sentences/">Try the sentence bridge</a> <a class="profile-link" href="./vocabulary-map/">Vocabulary map</a> <a class="profile-link" href="./water/">Water word profile</a></div>
+<div class="passage-picker"><label for="entry-language">Passage language</label><select id="entry-language"></select><label for="entry-passage">Passage</label><select id="entry-passage"></select><button type="button" id="entry-open">Open passage</button></div>
 </section>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <div id="storage-conflict" class="banner" hidden><strong id="conflict-title">This session changed in another tab.</strong><p class="small-copy" id="conflict-detail">Your work here is paused so neither version is overwritten.</p><div class="actions"><button id="conflict-export" class="small">Export this tab</button><button id="conflict-reload" class="small primary">Load saved session</button></div></div>
@@ -37,10 +37,11 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
 <section id="view-read" data-panel="read" aria-label="Reading workspace">
 <div class="workspace"><div class="reading-stack">
 <details class="panel passage-library"><summary>Browse passages <span class="catalog-size"><span id="catalog-total"></span> · <span id="language-total"></span></span></summary><div class="library-controls"><label class="control language-control">Language<select id="language-select" aria-label="Reading language"></select></label><label class="control search-wrap">Find a case<input id="case-search" type="search" placeholder="Search passages or clues" autocomplete="off"></label></div><div id="case-list" class="case-list"></div><p id="case-count" class="case-count"></p></details>
-<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><div class="reading-tools"><button id="guide-toggle" type="button" aria-expanded="false" aria-controls="reading-guide">See the pieces</button><button id="grammar-open" type="button" aria-haspopup="dialog">Look up grammar</button><div id="reading-guide" hidden></div></div><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a class="profile-link" href="./reading/">See the Arabic example</a> <a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><div id="reading-source" class="reading-source"></div></article>
+<article class="panel reading-card" aria-labelledby="reading-title"><div class="reading-heading"><div class="spread"><span id="reading-language" class="eyebrow"></span><span id="source-kind" class="chip"></span></div><h2 id="reading-title"></h2></div><p id="intro-tip" class="intro-first-tip" hidden></p><p id="passage" class="passage"><span id="passage-before"></span><button id="selected-word" class="word-button" aria-describedby="word-help-instruction" aria-expanded="false" aria-controls="help-content"></button><span id="passage-after"></span></p><section class="context-panel inline-clue" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title" tabindex="-1">In this sentence</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p class="small-copy">Tap the highlighted word, or select text in the passage to look it up.</p></div><div id="help-content" hidden><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section><div class="reading-tools"><button id="guide-toggle" type="button" aria-expanded="false" aria-controls="reading-guide">See the pieces</button><button id="grammar-open" type="button" aria-haspopup="dialog">Look up grammar</button><div id="reading-guide" hidden></div></div><div class="reading-actions"><div class="actions"><button id="try-check" class="primary">Try a new sentence</button><button id="save" aria-pressed="false">Save passage</button><button id="add-practice" aria-pressed="false">Add to practice</button></div></div><button id="look-up-selection" type="button" class="quiet small" hidden>Look up selection</button><p id="selection-result" role="status" hidden></p><a class="profile-link" href="./reading/">See the Arabic example</a> <a id="word-profile" class="profile-link" href="#word=food.water&amp;lang=en">Word profile</a><div id="reading-source" class="reading-source"></div></article>
+<section class="panel"><h3>Illustrated Mandarin passages</h3><div class="picture-collection" role="group" aria-label="Illustrated Mandarin passages"><button type="button" class="picture picture-water" data-picture="water" aria-label="Open the water passage"><img src="./art/water.svg" alt="" width="72" height="72"><span>Water</span></button><button type="button" class="picture picture-book" data-picture="book" aria-label="Open the book passage"><img src="./art/book.svg" alt="" width="72" height="72"><span>Book</span></button><button type="button" class="picture picture-house" data-picture="house" aria-label="Open the house passage"><img src="./art/house.svg" alt="" width="72" height="72"><span>House</span></button><button type="button" class="picture picture-sun" data-picture="sun" aria-label="Open the sun passage"><img src="./art/sun.svg" alt="" width="72" height="72"><span>Sun</span></button><button type="button" class="picture picture-bank" data-picture="bank" aria-label="Open the bank passage"><img src="./art/bank.svg" alt="" width="72" height="72"><span>Bank</span></button></div></section>
 <div class="panel queue-preview"><div class="callout"><div><h3 id="queue-preview-title">Practice stays optional.</h3><p id="queue-preview-description">Add a check when you want to come back to it.</p></div><button id="start-next" class="small" disabled>Try next due</button></div></div>
 </div><aside class="stack side-stack">
-<section class="panel context-panel" aria-labelledby="context-title"><div class="context-top"><h2 id="context-title">The useful clue</h2><span class="chip" id="context-language"></span></div><span id="word-help-instruction" class="visually-hidden" lang="en">Open a contextual clue.</span><div id="help-empty" class="context-empty"><p>The passage comes first.</p><p class="small-copy">Tap the highlighted word, or select text in the passage to look it up.</p></div><div id="help-content" hidden><a id="water-profile-link" class="water-inline" href="./water/" hidden>Water profile · recognize, recall, produce</a><img id="meaning-picture" class="meaning-picture" width="64" height="64" alt="" hidden><p id="gloss" class="gloss"></p><div class="cue"><strong id="cue"></strong></div><p id="explanation" class="context-explanation"></p><div class="actions context-actions"><button id="close-help" class="small primary">Keep reading</button><button id="copy-cue" class="quiet small">Copy clue</button></div><textarea id="copy-fallback" class="copy-fallback" aria-label="Clue to copy" readonly hidden></textarea></div></section>
+
 <details class="panel journey-detail"><summary>Reading activity</summary><div class="journey-top"><div><div class="eyebrow">Finding your rhythm</div><h2>Journey level</h2></div><div class="level-number"><b id="journey-level">1</b><span> / 4</span></div></div><div id="journey-progress" class="progress" role="progressbar" aria-label="Journey milestones" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><div id="journey-fill" class="progress-fill"></div></div><ul id="milestones" class="milestones"><li data-step="orient"><span class="check">○</span>Open a passage</li><li data-step="use_help"><span class="check">○</span>Explore a clue · optional</li><li data-step="try_practice"><span class="check">○</span>Try a response</li><li data-step="return"><span class="check">○</span>Return to your place</li></ul><p class="small-copy" style="margin-top:1rem">Tracks your actions. Every tool is available at every level.</p><p id="session-mini" class="session-mini"></p></details>
 <section class="panel"><h3>One response, kept in context.</h3><p class="small-copy" style="margin-top:.6rem">Help, uncertainty and earlier exposure stay attached to each check.</p><button id="open-evidence" class="quiet small" style="margin-top:.6rem">See reading evidence</button></section>
 </aside></div></section>
@@ -86,7 +87,7 @@ dialog{border:1px solid var(--line);border-radius:20px;padding:1.8rem;width:min(
   <form id="grammar-search">
     <label>Form, pattern, or question<input id="grammar-query" maxlength="512" type="search" autocomplete="off" dir="auto"></label>
     <label>Language<select id="grammar-language"></select></label>
-    <button type="button" id="grammar-example">Try “concentrated” in Spanish</button>
+    <button type="button" id="grammar-example">Browse examples in this language</button>
   </form>
   <button type="button" id="grammar-back" hidden>Back</button>
   <section id="grammar-content" tabindex="-1" aria-label="Grammar results"></section>
@@ -1794,7 +1795,17 @@ $('guide-toggle').addEventListener('click',()=>{
   guideCase=selectedCase;$('guide-toggle').textContent='Hide the pieces';$('guide-toggle').setAttribute('aria-expanded','true');paintGuide();
 });
 window.addEventListener('nabu-language',()=>{paintGuide();if(selectedView==='vocabulary')vocab.open(new URLSearchParams(location.hash.slice(1)));});
+function fillEntry(language, preferred) {
+  const options=CASES.filter(c=>c.language===language).map(c=>{
+    const option=new Option(c.passage.before+c.passage.target+c.passage.after,c.id);
+    option.lang=language;option.dir='auto';option.translate=false;return option;
+  });
+  $('entry-passage').replaceChildren(...options);
+  if (preferred) $('entry-passage').value=preferred;
+}
 function refreshPassage() {
+  $('entry-language').value=selectedCase.language;
+  fillEntry(selectedCase.language,selectedCase.id);
   if(guideCase!==selectedCase)closeGuide();
   $('guide-toggle').hidden=!forPassage(selectedCase);
   clearPassageSelection();
@@ -1820,6 +1831,10 @@ function refreshPassage() {
   $('explanation').textContent = c.explanation;
   $('help-empty').hidden = helpVisible; $('help-content').hidden = !helpVisible;
   const picture = document.querySelector('[data-picture][data-case="' + c.id + '"]');
+  document.querySelectorAll('[data-picture]').forEach(tile => {
+    if (tile === picture) tile.setAttribute('aria-current','true');
+    else tile.removeAttribute('aria-current');
+  });
   const illustration = $('meaning-picture');
   illustration.hidden = !(helpVisible && picture);
   if (!illustration.hidden) illustration.src = picture.querySelector('img').src;
@@ -2053,7 +2068,8 @@ function render() {
 function showHelp() {
   if (!emit('help_opened', { source:selectedCase.source })) return;
   helpVisible = true; refreshPassage(); announceAction('The clue is here. Keep reading whenever you’re ready.');
-  if (innerWidth <= 760) $('context-title').scrollIntoView({ block:'start', behavior:'auto' });
+  $('context-title').focus({preventScroll:true});
+  $('context-title').scrollIntoView({block:'nearest',behavior:'auto'});
 }
 function pauseCheckForRecovery() {
   releaseCheck();
@@ -2403,6 +2419,10 @@ $('grammar-open').addEventListener('click',()=>{
   if (!state.currentSource && !emit('source_opened',{source:selectedCase.source})) return;
   grammar.open(selectedCase,span || guideFocus);
 });
+for (const l of LANGUAGE_REGISTRY) if (CASES.some(c=>c.language===l.id))
+  $('entry-language').add(new Option(l.nativeName+' · '+l.name,l.id));
+$('entry-language').onchange=()=>fillEntry($('entry-language').value);
+$('entry-open').onclick=()=>chooseCase(CASES.find(c=>c.id===$('entry-passage').value),{focus:true});
 const restored = await restoreOnLoad();
 refreshPassage(); renderCaseList(); setView(selectedView,false);
 if (!followLink({restoring:restored}) && !restored && !storageConflict) {

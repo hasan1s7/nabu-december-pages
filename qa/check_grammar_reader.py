@@ -12,6 +12,31 @@ class Grammar(unittest.TestCase):
     tearDown = SessionEdges.tearDown
     page = SessionEdges.page
 
+    def test_read_lookup_and_return_in_every_language(self):
+        p = self.page('#read=fr-negation')
+        p.set_viewport_size({'width': 390, 'height': 820})
+        languages = p.locator('#entry-language option').evaluate_all('opts=>opts.map(o=>o.value)')
+        for lang in languages:
+            with self.subTest(language=lang):
+                p.locator('#entry-language').select_option(lang)
+                selected = p.locator('#entry-passage').input_value()
+                p.locator('#entry-open').click()
+                expect(p.locator('#passage')).to_have_attribute('lang', lang)
+                original = p.locator('#passage').text_content()
+                p.locator('#selected-word').click()
+                expect(p.locator('.reading-card #help-content')).to_be_visible()
+                p.locator('#close-help').click()
+                p.locator('#grammar-open').click()
+                expect(p.locator('#grammar-content h3')).to_have_text('In this passage')
+                p.locator('#grammar-example').click()
+                expect(p.locator('#grammar-language')).to_have_value(lang)
+                p.locator('#grammar-content li button').first.click()
+                p.locator('#grammar-return').click()
+                expect(p.locator('#selected-word')).to_be_focused()
+                self.assertEqual(p.locator('#passage').text_content(), original)
+                self.assertEqual(p.evaluate('NabuLocal.getSelection().caseId'), selected)
+        self.assertEqual(p.evaluate('NabuLocal.getState().evidence'), [])
+
     def test_question_pattern_report_and_map(self):
         p = self.page('#read=es-letter')
         p.set_viewport_size({'width': 360, 'height': 800})
@@ -39,7 +64,7 @@ class Grammar(unittest.TestCase):
         self.assertEqual(p.evaluate('NabuLocal.getSelection().caseId'), 'es-letter')
         p.reload()
         self.assertEqual(p.evaluate('NabuLocal.getState().evidence'), [])
-        self.assertEqual(p.evaluate('NabuLocal.getState().helpEvents'), [])
+        self.assertEqual(p.evaluate('NabuLocal.getState().helpEvents.map(h=>h.kind)'), ['grammar_context'])
         events = p.evaluate('NabuLocal.exportRecord().events')
         self.assertEqual(sum(e['event']['type'] == 'conversation_use' for e in events), 1)
         p.goto(self.base+'vocabulary-map/')

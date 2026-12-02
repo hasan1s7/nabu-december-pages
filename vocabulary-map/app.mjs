@@ -1,3 +1,4 @@
+import {attachReaderExpressions} from './reader-grammar.mjs';
 import {wordGuide} from '../reading/profile.mjs';
 import {renderOccurrenceProfile} from './occurrence-profile.mjs';
 import {LANGUAGES, DEMO_MODEL, DEMO_NODES, DEMO_PROFILES, DEMO_TOPICS, profileEvents, loadDemoCatalog} from './demo-data.mjs';
@@ -21,6 +22,7 @@ if(accountMode){
   ({occurrenceModel}=await import('./occurrence-model.mjs'));
 }
 if (!accountMode) {
+  attachReaderExpressions($('readerExpressions'));
   try { await loadDemoCatalog(); }
   catch (error) {
     $('loadingState').querySelector('strong').textContent='The vocabulary catalog could not load.';

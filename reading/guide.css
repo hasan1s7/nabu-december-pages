@@ -7,3 +7,27 @@
 .guide-text button{color:inherit;cursor:pointer;border:1px solid transparent;background:transparent;border-radius:.45rem;font-family:inherit}
 .guide-text button[aria-pressed=true]{background:#d7eee2;color:#133d30;border-color:#347258}
 .guide-text button:focus-visible{outline:2px solid #30775b;outline-offset:2px}
+
+#grammar-dialog {box-sizing:border-box;width:min(42rem,94vw);max-height:88vh;overflow:auto;padding:1.25rem;color:#183d31;background:#fafbf6;border:1px solid #abc1b4;border-radius:1rem}
+#grammar-dialog::backdrop {background:#122b2380}
+#grammar-dialog > header,#grammar-dialog > footer {position:static;display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+#grammar-dialog > header {padding:0 0 .85rem;border-bottom:1px solid #ccd9d2}
+#grammar-dialog footer {border-top:1px solid #ccd9d2;padding-top:1rem}
+#grammar-dialog h3 {font-size:1.35rem;margin:.75rem 0 .25rem}
+#grammar-dialog h4 {margin:1rem 0 .4rem}
+#grammar-dialog button,#grammar-dialog summary {cursor:pointer}
+#grammar-dialog label {display:grid;gap:.25rem;min-width:0}
+#grammar-dialog input,#grammar-dialog select {box-sizing:border-box;width:100%;font:inherit}
+#grammar-search:not([hidden]) {display:grid;grid-template-columns:minmax(0,2fr) minmax(7rem,1fr);align-items:end;gap:.65rem;margin:.85rem 0}
+#grammar-example {grid-column:1/-1;justify-self:start}
+#grammar-content {margin:1rem 0;overflow-wrap:anywhere}
+#grammar-content li {display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem;padding:.4rem 0}
+.grammar-results {padding:0;margin:.25rem 0;list-style:none}
+.grammar-sentence {font-size:1.35rem;white-space:pre-wrap;margin:.6rem 0}
+.grammar-sentence mark {background:#d5e9d8;color:inherit}
+#grammar-content .guide-text.original button {padding-inline:0;min-width:0;min-height:0;border:0;border-radius:0}
+#grammar-status:empty {display:none}
+@media(max-width:440px){#grammar-search:not([hidden]){grid-template-columns:1fr}}
+#readerExpressions {padding:.55rem 1rem;background:#fafbf6;color:#183d31;border:1px solid #ccd9d2;border-radius:.6rem}
+#readerExpressions summary {cursor:pointer}
+#readerExpressions small {display:block}

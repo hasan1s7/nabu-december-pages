@@ -78,3 +78,15 @@ installed, run `python qa/check_aligned.py Aligned`, `python qa/check_reader.py`
 `python -m unittest discover -s qa -p check_session_edges.py`.
 Point NABU_CHROMIUM (or check_reader's --chromium flag) at your Chromium
 executable if using a system browser.
+
+## Form and grammar lookup
+
+In **Read**, choose **Look up grammar**. Try “What’s the second-person singular of concentrated in Spanish?” Open **te concentraste**, then **tú · preterite**, and choose **te fijaste**. **Back** retraces the examples. **Return to reader** restores the original selection. In the French passage, choose **See the pieces**, select **does not**, then open grammar to inspect both *ne* and *pas*.
+
+A form links to other readings of its term and other terms using its pattern. Each example preserves its own source sentence and explicit translation links. **I used this in conversation** records a self-report for that reading. The map’s **My reader expressions** shows the browser reader’s lookups and reports. Recognition, recall and production keep their existing assessment rules.
+
+The 14 bundled languages contain authored examples. Add another language in **Add a language pack** using [the Finnish JSON example](reading/example-finnish.json). Packs stay in the current browser tab across reloads. Exported reader activity retains the exact selected source spans even when the pack is unavailable elsewhere.
+
+Each pack declares its language and gloss language, a stable ID, a revision, patterns, sources and readings. Each source’s pieces concatenate verbatim. The translation lists phrases in display order and points to zero or more source-piece indices. Source pieces with no direct translation can remain unreferenced. Each reading binds a term sense and pattern to one source and its selected piece indices. Update the revision when the authored content changes. Optional `queries` and `features` supply search aliases. A pack can add `questionFrames` containing `{language}`, `{feature}` and `{term}` in any order, and `languageNames` for localized names. Uncovered questions return an empty result.
+
+Run `node --test qa/check_grammar.mjs` and `NABU_CHROMIUM=/path/to/chromium python qa/check_grammar_reader.py Grammar` to replay the grammar cases and browser walkthroughs.

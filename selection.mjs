@@ -12,3 +12,19 @@ export function passageSelection(passage, selection) {
   const end = start + text.length;
   return passage.textContent.slice(start, end) === text ? { start, end, text } : null;
 }
+
+// Rebuild a selection after the reader has rendered new text nodes at the same source.
+export function restorePassageSelection(passage, selection, span) {
+  if (!selection || passage.textContent.slice(span.start, span.end) !== span.text) return false;
+  const doc=passage.ownerDocument, nodes=doc.createTreeWalker(passage, NodeFilter.SHOW_TEXT), range=doc.createRange();
+  let node, offset=0, started=false;
+  while ((node=nodes.nextNode())) {
+    const end=offset+node.length;
+    if (!started && span.start < end) {range.setStart(node,span.start-offset);started=true;}
+    if (started && span.end <= end) {
+      range.setEnd(node,span.end-offset);selection.removeAllRanges();selection.addRange(range);return true;
+    }
+    offset=end;
+  }
+  return false;
+}

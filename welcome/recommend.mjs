@@ -37,7 +37,12 @@ if (typeof Intl.DisplayNames === 'function') {
   }
 }
 export function englishListed(known) {
-  return known.some(language => englishNames.has(language.toLocaleLowerCase()));
+  return known.some(language => {
+    if (englishNames.has(language.toLocaleLowerCase())) return true;
+    if (!/^en-/i.test(language)) return false;
+    try { return new Intl.Locale(language).language === 'en'; }
+    catch { return false; }
+  });
 }
 export function validPreferences(p, languages) {
   return Boolean(p && Object.keys(p).length === 5 &&

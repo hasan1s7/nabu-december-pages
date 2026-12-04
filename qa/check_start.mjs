@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { motives, levels, goals, recommend, validPreferences } from '../welcome/recommend.mjs';
+import { motives, levels, goals, recommend, validPreferences, englishListed } from '../welcome/recommend.mjs';
 
 // Load the reader's shipped catalog rather than maintaining a parallel fixture.
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -49,3 +49,12 @@ const attempt = {source:target.source, itemId:target.item.id, itemRevision:targe
 assert.equal(recommend(check, cases, [attempt]).mode, 'read');
 assert.equal(recommend(check, cases, [{...attempt, source:{...attempt.source, anchor:'another'}}]).mode, 'check');
 console.log('PASS motivation, language support, unsupported targets, validated self-report and exact-item freshness');
+
+for (const value of ['en-US', 'EN-gb', 'en-Latn-CA', 'inglés', 'English']) {
+  assert(englishListed([value]), value);
+}
+for (const value of ['en-', 'en-???', 'engagement', 'english-speaking', 'fr-CA', '中文']) {
+  assert(!englishListed([value]), value);
+}
+assert(!englishListed([]));
+console.log('PASS English language tags, localized names, invalid prefixes and omitted support language');

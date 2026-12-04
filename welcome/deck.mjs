@@ -79,14 +79,14 @@ export function createDeck({languages, cases, getPreferences, getAttempts, onLau
     }
     source.append(element('p', pick.instruction));
     fields.append(source);
-    if (draft.known.length && !englishListed(draft.known)) {
+    if ((draft.known.length || pick.mode === 'check') && !englishListed(draft.known)) {
       fields.append(element('p', 'Clues and check questions are in English.', 'intro-note'));
-      if (pick.mode === 'check') {
-        const sourceFirst = element('button', 'Read the original passage first', 'intro-alternative');
-        sourceFirst.type = 'button';
-        sourceFirst.addEventListener('click', () => { dialog.close(); onLaunch(draft, {...pick, mode:'read'}); });
-        fields.append(sourceFirst);
-      }
+    }
+    if (pick.mode === 'check') {
+      const sourceFirst = element('button', 'Read the original passage first', 'intro-alternative');
+      sourceFirst.type = 'button';
+      sourceFirst.addEventListener('click', () => { dialog.close(); onLaunch(draft, {...pick, mode:'read'}); });
+      fields.append(sourceFirst);
     }
     $('intro-next').textContent = pick.label;
   }

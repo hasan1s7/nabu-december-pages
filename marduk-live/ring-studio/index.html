@@ -56,4 +56,4 @@ $('png').onclick=()=>{render();canv.toBlob(b=>b&&download(b,'Alexandra_Ring.png'
 $('glb').onclick=()=>{const lines=['# Alexandra Ring Studio - concept mesh, illustrative only','o Alexandra_Engagement_Ring'];let ix=1;for(const f of faces){for(const p of f.p)lines.push('v '+p.map(n=>n.toFixed(5)).join(' '));lines.push('f '+ix+' '+(ix+1)+' '+(ix+2));ix+=3}download(new Blob([lines.join('\n')],{type:'text/plain'}),'Alexandra_Ring.obj');toast('OBJ model exported')};
 try{rebuild();size();$('loading').remove();window.__ringStudioReady=true;window.__ringStudioState=cfg;window.__ringStudioFaceCount=()=>faces.length}catch(e){console.error(e);$('loading').style.display='none';$('error').style.display='block';$('error').textContent='Ring rendering failed: '+e.message}
 })();
-</script><script src="../love-mode.js?v=20261203-2" defer></script></body></html>
+</script><script src="../love-mode.js?v=20261203-gifs-1" defer></script></body></html>

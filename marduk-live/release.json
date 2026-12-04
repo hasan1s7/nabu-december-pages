@@ -1,0 +1,32 @@
+{
+  "build": "marduk-alexandra-pages-20261203-v2",
+  "hosting": "GitHub Pages",
+  "routes": [
+    "./",
+    "for-alexa/",
+    "ring-studio/",
+    "reference/"
+  ],
+  "features": [
+    "original-powerpuff-couple",
+    "phineas-and-ferb-artwork",
+    "spongebob-artwork",
+    "falling-rose-petals",
+    "interactive-hearts-invention-bubbles",
+    "persistent-study-mode",
+    "reduced-motion"
+  ],
+  "source_base": "fe591cb7b887af95fea770dfc5a1291769183ab6",
+  "files": {
+    "assets/phineas-ferb.jpg": "e9c1d68bac91457431099161b4f1199cbe37a356ae3906bf7b014ea4a84c02b4",
+    "assets/powerpuff.webp": "a67ad6d0c51498c5e2522bf0f03a815ef43fe9a6d263a9b1c786a011a5880fac",
+    "assets/spongebob.webp": "ea970c8e08fb3427d3fb102844ff5b98ae7037058a7d48521d3f434eb2c158dc",
+    "for-alexa/index.html": "919ac0cc110c5b07fac13f23821eb7bc48a5313851522a1ded5c818dcf581820",
+    "for-alexa/powerpuff.webp": "a67ad6d0c51498c5e2522bf0f03a815ef43fe9a6d263a9b1c786a011a5880fac",
+    "index.html": "4673dfc331e6c870163208c71f42d86202fa689868ddc0d90ec69f76d36a4097",
+    "love-mode.css": "4ca9c9f5b139da3515adf2d3db8bc682ab4100e2732dfb5d3611b8c5e117befa",
+    "love-mode.js": "eb6d7cf350350a16fb48406a824988de9692f747ba246b0a832094b50d465732",
+    "reference/index.html": "bf744684820f8bbf3335d14478ca7cc3443c7aaf1fa1211bc65526d3c0280d84",
+    "ring-studio/index.html": "96c1170b547f528624c392e6645487084b8c5468357aa95fcd1292799448b767"
+  }
+}

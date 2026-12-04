@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff5f8">
+  <meta name="description" content="A little world for Alexandra: love notes, your ring studio, and a quiet place to study.">
+  <title>Marduk — For Alexandra</title>
+  <style>
+    :root{color-scheme:light;--ink:#3d2535;--muted:#735c6a;--rose:#a52d60;--line:#ecd6df;--paper:#fff9fb}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}
+    a{color:inherit}
+    header{padding:18px max(24px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#fff}
+    .logo{font:34px Georgia,serif;letter-spacing:-1.5px;text-decoration:none}
+    nav{display:flex;gap:6px;flex-wrap:wrap}
+    nav a{text-decoration:none;font-size:14px;padding:12px 14px;border-radius:20px}
+    nav a:hover,nav a[aria-current="page"]{background:#fff0f5;color:var(--rose)}
+    .home-intro{max-width:1200px;margin:auto;padding:36px 24px 18px;text-align:center}
+    .eyebrow{color:var(--rose);font-size:13px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin:0 0 12px}
+    h1{font:clamp(32px,5vw,56px)/1.12 Georgia,serif;letter-spacing:-1.5px;margin:0 0 14px;font-weight:400}
+    h1 em{color:var(--rose);font-weight:400}
+    .home-intro p:last-child{max-width:650px;margin:0 auto;color:var(--muted);line-height:1.7}
+    #marduk-love-home{max-width:1120px;margin:0 auto;padding:0}
+    .home-links{max-width:1120px;margin:30px auto 0;padding:0 24px 100px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .home-card{background:white;border:1px solid var(--line);border-radius:20px;padding:25px;text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:transform .18s,box-shadow .18s}
+    .home-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px #55213d0d}
+    .home-card .symbol{font-size:24px;color:var(--rose);line-height:1}
+    .home-card h2{font:26px Georgia,serif;margin:0;font-weight:400}
+    .home-card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0}
+    .home-card .cta{margin-top:auto;padding-top:7px;color:var(--rose);font-size:14px;font-weight:650}
+    footer{border-top:1px solid var(--line);padding:24px max(24px,calc((100vw - 1152px)/2)) 90px;font-size:13px;color:var(--muted);line-height:1.7}
+    a:focus-visible{outline:3px solid #ad3867;outline-offset:4px}
+    .no-js{max-width:650px;margin:24px auto;padding:24px;text-align:center;border:1px solid var(--line);border-radius:20px}
+    .no-js img{width:min(280px,100%);border-radius:18px}
+    @media(max-width:680px){header{padding:16px 18px;gap:8px}nav{gap:0;width:100%;justify-content:space-between}nav a{font-size:13px;padding:10px 7px}.home-intro{padding:28px 20px 12px}.home-intro p:last-child{font-size:15px}.home-links{grid-template-columns:1fr;padding:0 16px 85px;gap:12px}.home-card{padding:22px}#marduk-love-home{padding:0}}
+    @media(prefers-reduced-motion:reduce){.home-card{transition:none}.home-card:hover{transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="./" aria-label="Marduk home">marduk.</a>
+    <nav aria-label="Main navigation">
+      <a href="./" aria-current="page">Home</a>
+      <a href="ring-studio/">Ring Studio</a>
+      <a href="for-alexa/">For Alexa ♡</a>
+      <a href="reference/">Clinical Atlas</a>
+    </nav>
+  </header>
+  <main>
+    <section class="home-intro">
+      <p class="eyebrow">Hasan & Alexandra</p>
+      <h1>A little world, <em>just for you.</em></h1>
+      <p>I made this for you, baby. Your ring, my letter, a place to study, and a little love whenever you need it.</p>
+    </section>
+    <div id="marduk-love-home"></div>
+    <noscript><section class="no-js"><img src="assets/powerpuff.webp" alt="Hasan and Alexandra as a Powerpuff couple"><h2>For my favorite future nurse ♡</h2><p>The cartoons and petals come to life with JavaScript. Your letter and the links below are always here.</p></section></noscript>
+    <section class="home-links" aria-label="Your Marduk spaces">
+      <a class="home-card" href="ring-studio/"><span class="symbol" aria-hidden="true">◇</span><h2>Your ring, your way</h2><p>Turn it around, try a different stone, and make your favorite little details yours.</p><span class="cta">Open the Ring Studio</span></a>
+      <a class="home-card" href="for-alexa/"><span class="symbol" aria-hidden="true">♡</span><h2>In silence and in speech</h2><p>My letter to you. Tap the rose, find a favorite chapter, and leave a note in the margin.</p><span class="cta">Read your letter</span></a>
+      <a class="home-card" href="reference/"><span class="symbol" aria-hidden="true">✳</span><h2>For your study days</h2><p>A place to explore the clinical reference. Study mode puts the petals and surprises away.</p><span class="cta">Open the Clinical Atlas</span></a>
+    </section>
+  </main>
+  <footer>Made for Alexandra, with love. ♡<br>Ring geometry is illustrative. Clinical resources are educational.</footer>
+  <script src="love-mode.js?v=20261203-2" defer></script>
+</body>
+</html>

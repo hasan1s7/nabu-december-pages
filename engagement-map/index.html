@@ -127,7 +127,7 @@ function backdrop(){
 function makePositions(){
   const {w,h}=sky; const top=h<340?.255:.235,bot=h<340?.665:.69;
   for(const m of modes){const left=['reading','listening'].includes(m.id),upper=['reading','writing'].includes(m.id);positions[m.id]=[w*(left?.14:.86),h*(upper?top:bot)];}
-  positions.lens=[w*.54,h*.50];positions.belt=[w*.45,h*.765];
+  positions.lens=[w*.54,h*.50];positions.belt=[w*.45,h*(w<450?.715:.765)];
 }
 function curve(g,d,stroke,width,alpha,dash=''){
   el('path',{d,fill:'none',stroke,'stroke-width':width,opacity:alpha,'stroke-dasharray':dash},g);
@@ -197,7 +197,7 @@ function mapData(){
     for(const pct of [0,25,50,75,100]){const x=lerp(left,right,pct/100);curve(grid,'M'+f(x)+' '+f(y-5)+'v11','#adc0b9',.8,.66);el('text',{x,y:y+20,'text-anchor':'middle',class:'axisValue'},notes,String(pct));}
     el('text',{x:left,y:y+39,class:'axislabel'},notes,'Consume');el('text',{x:right,y:y+39,'text-anchor':'end',class:'axislabel'},notes,'Produce');
   }
-  const low=h*.869, rack=el('g',{},grid),base=w*.075,room=Math.min(w*.19,104);
+  const low=h*(w<450?.828:.869), rack=el('g',{},grid),base=w*.075,room=Math.min(w*.19,104);
   curve(rack,'M'+f(base-6)+' '+f(low)+'H'+f(base+room+5),'#8c9b9a',.55,.46);
   el('text',{x:base+room+12,y:low+3,class:'tagline'},rack, w<480?'Outside scale':'Outside language turns');
   const used=[],counts=new Map(),peakCount=Math.max(...actual.map(r=>actual.filter(n=>n.position===r.position).length));
